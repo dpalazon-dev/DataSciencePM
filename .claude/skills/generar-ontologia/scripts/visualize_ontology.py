@@ -38,6 +38,11 @@ def to_mermaid(ont):
     for e in ont["edges"]:
         u, v = nid(e["parent"]), nid(e["child"])
         lines.append(f"    {u} -->|{e['weight']}| {v}")
+    # relaciones no taxonómicas como aristas discontinuas etiquetadas
+    for r in ont.get("relations", []):
+        h, t = nid(r["head"]), nid(r["tail"])
+        safe_rel = str(r["relation"]).replace('"', "'")
+        lines.append(f"    {h} -.->|{safe_rel}| {t}")
     return "\n".join(lines)
 
 
@@ -75,13 +80,21 @@ def main():
     with open(args.out_mmd, "w", encoding="utf-8") as f:
         f.write(to_mermaid(ont))
     tree = to_tree(ont)
+    rels = ont.get("relations", [])
     with open(args.out_md, "w", encoding="utf-8") as f:
         f.write(f"# Ontología: {ont.get('root', '(sin raíz)')}\n\n")
-        f.write(f"{len(ont['nodes'])} nodos · {len(ont['edges'])} relaciones is-a\n\n")
+        summary = f"{len(ont['nodes'])} nodos · {len(ont['edges'])} relaciones is-a"
+        if rels:
+            summary += f" · {len(rels)} relaciones no taxonómicas"
+        f.write(summary + "\n\n")
         f.write("```mermaid\n")
         f.write(to_mermaid(ont))
-        f.write("\n```\n\n## Árbol\n\n")
+        f.write("\n```\n\n## Árbol taxonómico (is-a)\n\n")
         f.write(tree + "\n")
+        if rels:
+            f.write("\n## Relaciones no taxonómicas (heterarquía)\n\n")
+            for r in sorted(rels, key=lambda x: -x.get("weight", 0)):
+                f.write(f"- {r['head']} —{r['relation']}→ {r['tail']}  (w={r.get('weight', 1)})\n")
     print(f"[visualize] Mermaid -> {args.out_mmd}")
     print(f"[visualize] Árbol Markdown -> {args.out_md}")
 

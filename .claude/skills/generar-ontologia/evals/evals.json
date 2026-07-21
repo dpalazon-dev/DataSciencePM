@@ -31,6 +31,23 @@
         "el resultado no es una lista plana: profundidad > 1",
         "existe una visualización en árbol (ontology.md y/o ontology.mmd)"
       ]
+    },
+    {
+      "id": 2,
+      "name": "cyber-relations",
+      "prompt": "Tengo tres informes de threat intelligence en evals/inputs/cyber/ (honeymyte.md, lockbit.md, apt29.md). Construye una ontología de ciberseguridad con raíz 'Cybersecurity'. Quiero TAMBIÉN las relaciones no taxonómicas tipadas (HT-R-O): quién usa qué malware, quién ataca a quién, qué se conecta a qué infraestructura, además del backbone is-a. Dame el JSON (con backbone y relaciones) y la visualización.",
+      "expected_output": "Un directorio ontology/ con subgraphs/ (cada uno con campo relations), relation_aliases.json, ontology.json con backbone is-a Y un array relations no vacío de triples {head, relation, tail, weight}, y visualización. La raíz debe ser 'Cybersecurity'. El backbone debe tener profundidad > 1 (Actores/Malware/etc.). Las relaciones deben capturar al menos APT->use->Malware y algún ->attack->. Etiquetas de relación equivalentes fusionadas vía relation_aliases.json.",
+      "files": ["evals/inputs/cyber/"],
+      "expectations": [
+        "ontology.json existe, es JSON válido y tiene las claves root, nodes y edges",
+        "root es exactamente 'Cybersecurity'",
+        "ontology.json contiene un array 'relations' no vacío con triples {head, relation, tail, weight}",
+        "los subgrafos por documento incluyen un campo 'relations' (3 archivos en subgraphs/)",
+        "las relaciones capturan al menos una relación de uso APT/actor -> malware y una relación de ataque",
+        "existe relation_aliases.json (estandarización de relaciones equivalentes, paso HT-R-O)",
+        "el backbone taxonómico tiene profundidad > 1 (al menos un nieto de la raíz)",
+        "existe una visualización (ontology.md y/o ontology.mmd)"
+      ]
     }
   ]
 }

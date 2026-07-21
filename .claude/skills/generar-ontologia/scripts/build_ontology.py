@@ -1,16 +1,22 @@
 #!/usr/bin/env python3
 """
 build_ontology.py — Agrega subgrafos por documento en una ontología taxonómica
-y la poda con las reglas de OLLM (Lo et al., NeurIPS 2024).
+(backbone is-a) y, opcionalmente, una heterarquía de relaciones NO taxonómicas.
+
+Base: método OLLM (Lo et al., NeurIPS 2024) para la agregación + poda del backbone
+taxonómico. Extensión: relaciones no taxonómicas tipadas (head, relation, tail) al
+estilo del paradigma HT-R-O de LLM4Onto (Ouyang et al.) — la heterarquía H_R de la
+formalización de OL de LLMs4OL (Babaei Giglou et al., ISWC 2023).
 
 Entrada: subgrafos por documento (uno por doc), cada uno con `paths` linealizados
-raíz -> ... -> concepto. Salida: ontología agregada (nodos + aristas is-a con peso)
-tras aplicar la poda determinista.
+raíz -> ... -> concepto y, opcionalmente, `relations` (triples nivel-tipo). Salida:
+ontología agregada (nodos + aristas is-a con peso + relaciones no taxonómicas con
+peso) tras aplicar la poda determinista al backbone.
 
-El peso de una arista sigue el paper: w(u,v) = nº de SUBGRAFOS que contienen (u,v),
-no el nº de ocurrencias. La frecuencia entre documentos es la señal.
+El peso sigue el paper: w = nº de SUBGRAFOS que contienen el elemento (arista o
+relación), no el nº de ocurrencias. La frecuencia entre documentos es la señal.
 
-Poda (en orden, Sección 3.2 del paper):
+Poda del backbone taxonómico (en orden, Sección 3.2 de OLLM):
   1. Self-loop: elimina aristas (u,u).
   2. Inverse-edge: si existen (u,v) y (v,u), conserva solo la de mayor peso.
   3. Absolute threshold: elimina aristas con peso < cuantil alpha (ruido global).
@@ -19,6 +25,11 @@ Poda (en orden, Sección 3.2 del paper):
      ascendente; poda los hijos cuyo peso acumulado normalizado <= beta (cola débil
      frente a sus hermanos). Análogo a top-p sampling.
   5. Cleanup: elimina nodos sin aristas entrantes ni salientes.
+
+Relaciones no taxonómicas (opcional, no se podan con las reglas del backbone):
+  se agregan por frecuencia, se canonizan head/tail con --aliases y la etiqueta de
+  relación con --relation-aliases (fusión de relaciones semánticamente idénticas,
+  el paso de estandarización de HT-R-O), y se filtran con --min-rel-weight.
 
 Uso:
   python build_ontology.py --subgraphs DIR_O_ARCHIVO --root "Raíz" [opciones] --out ontology.json
@@ -73,6 +84,21 @@ def _edges_from_subgraph(sg):
     return edges
 
 
+def _relations_from_subgraph(sg):
+    """Devuelve el conjunto de triples no taxonómicos (head, relation, tail).
+
+    Formato en el subgrafo: `relations`: [{"head": tipo, "relation": etiqueta,
+    "tail": tipo}, ...]. Son relaciones a nivel de tipo/ontología (ya elevadas
+    desde el texto por el paso HT-R-O), no a nivel de mención de entidad.
+    """
+    rels = set()
+    for r in sg.get("relations", []):
+        h, rel, t = r.get("head"), r.get("relation"), r.get("tail")
+        if h and rel and t:
+            rels.add((h, rel, t))
+    return rels
+
+
 def _apply_aliases(label, aliases):
     return aliases.get(label, label)
 
@@ -89,6 +115,25 @@ def build(subgraphs, aliases=None, root=None):
     if root:
         root = _apply_aliases(root, aliases)
     return dict(weight), root
+
+
+def build_relations(subgraphs, node_aliases=None, rel_aliases=None):
+    """Agrega relaciones no taxonómicas. peso = nº de subgrafos con el triple.
+
+    Canoniza head/tail con node_aliases y la etiqueta de relación con rel_aliases
+    (fusión de relaciones semánticamente idénticas: el paso de estandarización de
+    HT-R-O, p.ej. 'uses'/'utiliza'/'employs' -> 'uses').
+    """
+    node_aliases = node_aliases or {}
+    rel_aliases = rel_aliases or {}
+    weight = defaultdict(int)
+    for sg in subgraphs:
+        rels = _relations_from_subgraph(sg)
+        canon = {(_apply_aliases(h, node_aliases), rel_aliases.get(rel, rel),
+                  _apply_aliases(t, node_aliases)) for (h, rel, t) in rels}
+        for tr in canon:
+            weight[tr] += 1
+    return dict(weight)
 
 
 # ---------- Poda (Sección 3.2) ----------
@@ -159,25 +204,41 @@ def prune_orphans(weight):
     return {e: w for e, w in weight.items() if e[0] in alive and e[1] in alive}
 
 
-def to_ontology(weight, root, params, stats_pre):
-    nodes = sorted({n for e in weight for n in e})
+def to_ontology(weight, root, params, stats_pre, rel_weight=None):
+    nodes = set()
+    for e in weight:
+        nodes.update(e)
     edges = [{"parent": u, "child": v, "weight": w} for (u, v), w in sorted(weight.items())]
     # detección de ciclos (informativa, no bloqueante — el paper permite ciclos)
     cycles = _detect_cycles({(u, v) for (u, v) in weight}, root)
-    return {
-        "root": root,
-        "nodes": nodes,
-        "edges": edges,
-        "params": params,
-        "stats": {
-            **stats_pre,
-            "nodes_final": len(nodes),
-            "edges_final": len(edges),
-            "has_cycles": bool(cycles),
-            "example_cycle": cycles[0] if cycles else None,
-            "roots_detected": _roots(weight),
-        },
+
+    relations = []
+    rel_endpoints_off_backbone = set()
+    if rel_weight:
+        for (h, rel, t), w in sorted(rel_weight.items()):
+            relations.append({"head": h, "relation": rel, "tail": t, "weight": w})
+            nodes.update((h, t))
+            for endpoint in (h, t):
+                if endpoint not in {n for e in weight for n in e}:
+                    rel_endpoints_off_backbone.add(endpoint)
+
+    nodes = sorted(nodes)
+    stats = {
+        **stats_pre,
+        "nodes_final": len(nodes),
+        "edges_final": len(edges),
+        "has_cycles": bool(cycles),
+        "example_cycle": cycles[0] if cycles else None,
+        "roots_detected": _roots(weight),
     }
+    out = {"root": root, "nodes": nodes, "edges": edges}
+    if rel_weight is not None:
+        out["relations"] = relations
+        stats["relations_final"] = len(relations)
+        stats["relation_endpoints_off_backbone"] = sorted(rel_endpoints_off_backbone)
+    out["params"] = params
+    out["stats"] = stats
+    return out
 
 
 def _roots(weight):
@@ -218,16 +279,23 @@ def _detect_cycles(edges, root):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--subgraphs", required=True, help="Directorio de .json, un .json (lista) o un .jsonl")
-    ap.add_argument("--aliases", help="JSON {label: canonical} para deduplicación semántica")
+    ap.add_argument("--aliases", help="JSON {label: canonical} para deduplicación semántica de nodos")
     ap.add_argument("--root", help="Etiqueta del concepto raíz")
     ap.add_argument("--alpha", type=float, default=0.0, help="Cuantil para umbral absoluto (0=sin poda)")
     ap.add_argument("--min-weight", type=int, default=None, help="Peso mínimo absoluto (alternativa a --alpha)")
     ap.add_argument("--beta", type=float, default=0.0, help="Top-p por padre para umbral relativo (0=sin poda)")
+    ap.add_argument("--relations", action="store_true",
+                    help="Agrega también relaciones NO taxonómicas (campo `relations` de los subgrafos)")
+    ap.add_argument("--relation-aliases",
+                    help="JSON {relacion: canonica} para fusionar relaciones semánticamente idénticas (HT-R-O)")
+    ap.add_argument("--min-rel-weight", type=int, default=None,
+                    help="Peso mínimo para conservar una relación no taxonómica")
     ap.add_argument("--out", default="ontology.json", help="Ruta de salida de la ontología")
     args = ap.parse_args()
 
     subgraphs = _load_subgraphs(args.subgraphs)
     aliases = json.load(open(args.aliases, encoding="utf-8")) if args.aliases else {}
+    rel_aliases = json.load(open(args.relation_aliases, encoding="utf-8")) if args.relation_aliases else {}
 
     weight, root = build(subgraphs, aliases, args.root)
     stats_pre = {
@@ -242,8 +310,16 @@ def main():
     weight = prune_relative(weight, beta=args.beta)
     weight = prune_orphans(weight)
 
-    params = {"alpha": args.alpha, "min_weight": args.min_weight, "beta": args.beta}
-    ontology = to_ontology(weight, root, params, stats_pre)
+    rel_weight = None
+    if args.relations:
+        rel_weight = build_relations(subgraphs, aliases, rel_aliases)
+        stats_pre["relations_raw"] = len(rel_weight)
+        if args.min_rel_weight is not None:
+            rel_weight = {tr: w for tr, w in rel_weight.items() if w >= args.min_rel_weight}
+
+    params = {"alpha": args.alpha, "min_weight": args.min_weight, "beta": args.beta,
+              "relations": bool(args.relations), "min_rel_weight": args.min_rel_weight}
+    ontology = to_ontology(weight, root, params, stats_pre, rel_weight)
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
@@ -252,7 +328,14 @@ def main():
     s = ontology["stats"]
     print(f"[build_ontology] {s['n_subgraphs']} subgrafos -> "
           f"{s['nodes_raw']} nodos/{s['edges_raw']} aristas (bruto) -> "
-          f"{s['nodes_final']} nodos/{s['edges_final']} aristas (podado)")
+          f"{s['nodes_final']} nodos/{s['edges_final']} aristas is-a (podado)")
+    if rel_weight is not None:
+        print(f"[build_ontology] relaciones no taxonómicas: "
+              f"{s.get('relations_raw', 0)} (bruto) -> {s.get('relations_final', 0)} (filtrado)")
+        off = s.get("relation_endpoints_off_backbone") or []
+        if off:
+            print(f"[build_ontology] AVISO: {len(off)} extremos de relación no están en el backbone "
+                  f"taxonómico, p.ej. {off[:3]} — revisa nombres o añádelos a la taxonomía.")
     if s["roots_detected"] and s["roots_detected"] != ([root] if root else []):
         print(f"[build_ontology] AVISO: raíces detectadas {s['roots_detected']} "
               f"(esperada: {root!r}) — revisa nodos huérfanos de la cima.")
