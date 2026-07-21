@@ -2,23 +2,23 @@
 
 Every file in `knowledge/` is one ontology node. This document defines the contract those
 files follow, so that the knowledge store can be read by humans, rendered on GitHub, and
-sliced programmatically by the planned `dspm i <variant>` installer.
+processed by tooling.
 
 ## Design constraints
 
-The schema is driven by two consumers, and where they conflict the installer wins:
+The schema serves two consumers:
 
 1. **A human browsing** the repo or a vault — wants prose, headings, working links.
-2. **`dspm i <variant>`** installing a slice into a new project — wants uniform, filterable
-   metadata, self-contained nodes, and a cheap index that does not require opening bodies.
+2. **Tooling** — indexing the store, validating it, and regenerating structural fields from
+   the ontology graph; wants uniform metadata and nodes that stand on their own.
 
-Three consequences:
+Consequences:
 
 - **Frontmatter is identical across all node types.** Tooling parses one shape.
 - **Bodies differ by type.** A methodology and a role have genuinely different structure;
   forcing one template produces empty sections.
-- **`summary` lives in frontmatter**, so indexes and installer manifests can be built
-  without reading a single body.
+- **`summary` lives in frontmatter**, so indexes can be built without opening bodies.
+- **Nodes are self-contained**, carrying enough context to be read in isolation.
 
 ## File layout
 
@@ -49,7 +49,6 @@ summary: >
   and still the most widely used lifecycle in practice.
 aliases: [Cross-Industry Standard Process for Data Mining]
 related: [semma, kdd, tdsp]
-variants: [general, project-management]
 maturity: stable
 sources:
   - https://www.datascience-pm.com/crisp-dm-2/
@@ -67,7 +66,6 @@ sources:
 | `summary` | string | One sentence. Definitional, not promotional. Feeds indexes. |
 | `aliases` | list of strings | Expansions and synonyms. Empty list if none. |
 | `related` | list of ids | Non-taxonomic links. **Generated** — see below. |
-| `variants` | list of strings | Which `dspm i` variants include this node. Drives slicing. |
 | `maturity` | enum | `stub` · `draft` · `stable`. |
 | `sources` | list of URLs | Provenance: the crawled records this node was distilled from. |
 

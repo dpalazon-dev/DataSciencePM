@@ -43,7 +43,6 @@ antes de generar: la taxonomía saldrá calcada del material que entre.
     frontmatter son desnormalizaciones **generadas**, nunca editadas a mano.
   - **Enlaces relativos markdown**, no wikilinks: el almacén se instala en proyectos que no
     son bóvedas de Obsidian, y GitHub renderiza los wikilinks rotos.
-  - **`variants`** en el frontmatter es lo que permite a `dspm i <variante>` rebanar.
 - **Granularidad objetivo: ~70 nodos** (fina, no consolidada). 74 artículos no dan 74 nodos:
   el mapeo registro↔nodo es muchos-a-muchos en ambas direcciones. Fina porque el objetivo es
   instalar rebanadas, y consolidar después es fácil mientras que partir un nodo escrito no.
@@ -57,10 +56,16 @@ antes de generar: la taxonomía saldrá calcada del material que entre.
 
 ## ⏳ PENDIENTE
 
-- **Definir el catálogo de `variants`.** El frontmatter ya reserva el campo, pero no está
-  decidido qué variantes existen ni qué nodo entra en cuál. Se necesita antes de que
-  `dspm i` tenga sentido.
 - **Confirmar si faltan CSVs** (ver aviso arriba).
+
+## 🔒 APLAZADO — no tocar todavía
+
+- **`dspm i <variante>` y todo lo que dependa de él.** Se define **lo último**, cuando exista
+  la ontología y los markdowns. Decisión del usuario (2026-07-21): no dejar que una
+  herramienta futura y sin definir condicione el esquema.
+  - Se retiró del frontmatter el campo `variants`, que existía solo para alimentarlo.
+  - Añadirlo después es barato: es una clave plana de frontmatter, se puede inyectar en N
+    archivos sin tocar ningún cuerpo. No es motivo para decidir ahora.
 
 ## Flujo previsto
 

@@ -7,8 +7,8 @@ data science projects from scratch.
 
 ## Status
 
-Work in progress. The repository currently holds only planning notes. The knowledge content
-is produced in two stages:
+Work in progress. The repository currently holds planning notes and the per-node schema; no
+knowledge content has been generated yet. That content is produced in two stages:
 
 1. **Ontology induction** — a taxonomy of concepts (topics → subtopics → concepts /
    methodologies) plus optional typed relations, learned from web-scraped sources.
@@ -31,11 +31,14 @@ is produced in two stages:
 ## Planned structure
 
 ```
-knowledge/     # markdown per concept, fixed schema (WIP)
+knowledge/     # markdown per node, one file per ontology node (WIP)
+knowledge/SCHEMA.md   # the contract every knowledge node follows
 ontology/      # generated ontology graph: nodes + is-a edges (+ typed relations) (WIP)
 tools/         # dspm bootstrap script and variants (future)
 NOTES.md       # working plan and pending decisions
 ```
+
+The per-node contract is specified in [knowledge/SCHEMA.md](knowledge/SCHEMA.md).
 
 ## Notes
 
