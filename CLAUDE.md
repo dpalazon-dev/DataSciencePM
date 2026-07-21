@@ -47,9 +47,12 @@ These are settled decisions with reasons behind them. Read NOTES.md before overr
 - **Content is written in English.** Conversation with the user is in Spanish, and
   [NOTES.md](NOTES.md) is kept in Spanish as a working log. Everything that ships as
   knowledge — README, schema, node files — is English.
-- **`knowledge/` is flat.** One file per node, `knowledge/<id>.md`, no topic subdirectories.
-  The taxonomy will be re-induced and revised; taxonomy-shaped folders would relocate files
-  and break every relative link on each pass. Structure belongs in `ontology/`.
+- **`knowledge/` is six guides, one per top-level ontology branch** — not one file per
+  concept. A file per node would mean 192 files, most of them a few sentences: a cloud of
+  fragments, not a store. Concepts are headings with stable anchors, so
+  `life-cycle-models.md#crisp-dm` is as precise as a dedicated file would have been while
+  keeping the reader in context. A seventh guide would mean the ontology grew a seventh
+  branch, never a manual decision. Full contract in [knowledge/SCHEMA.md](knowledge/SCHEMA.md).
 - **`ontology/` is the single source of truth for structure.** The `parents` and `related`
   frontmatter fields in node files are generated denormalizations. Never hand-edit them —
   change the graph and regenerate.
@@ -65,21 +68,30 @@ These are settled decisions with reasons behind them. Read NOTES.md before overr
   Code skill, deliberately removed from this repo in `c69821c`. The repo hosts the output,
   not the tool. Do not re-add it.
 
-## Working with node files
+## Working with the guides
 
 The full contract is in [knowledge/SCHEMA.md](knowledge/SCHEMA.md). The parts most easily
 got wrong:
 
-- **Frontmatter is uniform across all node types; bodies are not.** There are six types —
-  `topic`, `subtopic`, `methodology`, `role`, `practice`, `concept` — each with its own
-  section list. `role` exists because the corpus has a large, clean cluster of role
-  articles; it is not a generic ontology type.
-- **Provenance is many-to-many, so `sources` is a list.** Several crawled articles can
-  collapse into one node (CRISP-DM has three); one article can feed many nodes (a "10
-  metrics" listicle feeds ten). Node count is decoupled from record count — 74 usable
-  articles are expected to yield roughly 70 nodes at the intended granularity.
-- **"X vs Y" articles are not nodes.** They are a source genre, distilled into the
-  distinctions section of both nodes they compare and listed in `sources` on both.
+- **The ontology supplies the outline.** Heading levels map to graph depth, and sections are
+  ordered by edge weight — heaviest first — so CRISP-DM (28 articles) precedes KDDS (2)
+  without anyone deciding by taste. Never invent a section the graph lacks or drop one it
+  has; change the graph and regenerate.
+- **Section length follows evidence.** A concept backed by 28 articles earns paragraphs; one
+  backed by 2 earns two sentences. Padding a thin section to match a thick one manufactures
+  confidence the corpus does not support.
+- **Concept type shapes the beats, not the file.** methodology, role, practice and concept
+  each have their own beats after the opening definition. `role` exists because the corpus
+  has a large clean cluster of role articles; it is not a generic ontology type.
+- **A multi-parent concept is written once**, under its best-supported parent, and linked by
+  anchor from the others.
+- **Typed relations are the cross-references.** The 19 that cross a branch are the links
+  between guides, and they are why six files read as one store.
+- **Provenance is many-to-many.** Several articles collapse into one concept (CRISP-DM has
+  three); one article feeds many (a "10 metrics" listicle feeds ten). Each guide closes with
+  a concept-to-articles table.
+- **"X vs Y" articles are not sections.** They are a source genre, distilled into the
+  distinctions beat of both concepts they compare and listed under both in Sources.
 
 ## Conventions
 

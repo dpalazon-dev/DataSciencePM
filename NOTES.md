@@ -65,9 +65,11 @@ errónea: faltaba un crawl distinto, de otros dominios.)
     frontmatter son desnormalizaciones **generadas**, nunca editadas a mano.
   - **Enlaces relativos markdown**, no wikilinks: el almacén se instala en proyectos que no
     son bóvedas de Obsidian, y GitHub renderiza los wikilinks rotos.
-- **Granularidad objetivo: ~70 nodos** (fina, no consolidada). 74 artículos no dan 74 nodos:
-  el mapeo registro↔nodo es muchos-a-muchos en ambas direcciones. Fina porque el objetivo es
-  instalar rebanadas, y consolidar después es fácil mientras que partir un nodo escrito no.
+- ~~**Granularidad objetivo: ~70 nodos**~~ — **superada dos veces.** Era una conjetura previa
+  a ver la inducción; la cobertura documental fijó el grafo en 192 conceptos, y después la
+  granularidad del *almacén* se separó de la del *grafo*: 192 conceptos, 6 guías. Ver
+  «Cambio de granularidad» más abajo. El mapeo registro↔concepto sigue siendo muchos-a-muchos
+  en ambas direcciones, que era la parte correcta de la nota original.
 - **Skill `generar-ontologia`: NO va en el repo.** Es una herramienta del Claude Code
   personal del usuario (la tiene instalada en local, entregada como `.skill`). El repo
   aloja el **conocimiento generado** (ontología + markdowns), no la herramienta que lo
@@ -193,8 +195,31 @@ capas, ego) antes de aceptarlo.
   `learn.microsoft.com/.../data-science-process/lifecycle` pero el crawler trajo «Plan for
   AI adoption — Cloud Adoption Framework». El subgrafo es válido pero trata de otra cosa.
   TDSP no se pierde: está cubierto por `tdsp.md` del sitio primario.
-- **Generar los markdowns** conforme a [knowledge/SCHEMA.md](knowledge/SCHEMA.md) desde
-  `ontology.json`.
+- **Generar las seis guías** conforme a [knowledge/SCHEMA.md](knowledge/SCHEMA.md), desde
+  `ontology.json` (estructura) y el corpus scrapeado (contenido).
+
+## 🔄 CAMBIO DE GRANULARIDAD DEL ALMACÉN (2026-07-21)
+
+**Antes:** un markdown por nodo de la ontología → 192 archivos.
+**Ahora:** seis guías, una por rama de primer nivel, con los conceptos como encabezados
+anclados.
+
+**Por qué.** 192 archivos son una nube de fragmentos, la mayoría de tres frases. Quien busca
+CRISP-DM lo quiere junto a los modelos con los que compite, no solo en su archivo. Lo único
+que compraba el archivo-por-nodo era direccionabilidad, y **las anclas la dan igual**:
+`life-cycle-models.md#crisp-dm` es tan preciso como `crisp-dm.md` y deja al lector dentro de
+un documento coherente.
+
+Señal que debí leer antes: el corpus son 79 artículos. Convertirlos en 192 fragmentos para
+después querer reunificarlos indica que la granularidad estaba mal desde el principio.
+
+**Reparto medido** (conceptos / artículos de respaldo): Life Cycle Models 42/47 · Project
+Practices 42/~30 · Agile 37/34 · Teams and Roles 35/30 · AI and ML PM 22/17 · Product
+Management 15/11.
+
+**La ontología cambia de papel:** deja de ser el índice de archivos y pasa a ser el andamiaje
+— jerarquía → secciones, peso de arista → orden, relaciones tipadas → referencias cruzadas
+(las 19 que cruzan rama son los enlaces entre guías), subgrafos → procedencia.
 
 ## 🔒 APLAZADO — no tocar todavía
 

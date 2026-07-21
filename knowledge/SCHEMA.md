@@ -1,168 +1,152 @@
-# Per-node markdown schema
+# Knowledge store schema
 
-Every file in `knowledge/` is one ontology node. This document defines the contract those
-files follow, so that the knowledge store can be read by humans, rendered on GitHub, and
-processed by tooling.
+`knowledge/` holds **six guides**, one per top-level branch of the ontology, plus an index.
+This document is the contract they follow.
 
-## Design constraints
+## Why six files and not one per concept
 
-The schema serves two consumers:
+An earlier version of this schema specified one markdown file per ontology node. That would
+have produced 192 files, most of them a few sentences long — a cloud of fragments rather
+than a knowledge store. A reader looking up CRISP-DM wants it in context with the process
+models it competes with, not alone in its own file.
 
-1. **A human browsing** the repo or a vault — wants prose, headings, working links.
-2. **Tooling** — indexing the store, validating it, and regenerating structural fields from
-   the ontology graph; wants uniform metadata and nodes that stand on their own.
+Addressability is what a file-per-node was really buying, and **anchors buy it without the
+fragmentation**: `life-cycle-models.md#crisp-dm` is exactly as precise as `crisp-dm.md`
+would have been, and it lands the reader inside a coherent document.
 
-Consequences:
+The corpus is a further argument. It is 79 articles; distilling them into 192 fragments and
+then wanting to reunify is a sign the granularity was wrong.
 
-- **Frontmatter is identical across all node types.** Tooling parses one shape.
-- **Bodies differ by type.** A methodology and a role have genuinely different structure;
-  forcing one template produces empty sections.
-- **`summary` lives in frontmatter**, so indexes can be built without opening bodies.
-- **Nodes are self-contained**, carrying enough context to be read in isolation.
-
-## File layout
+## Files
 
 ```
-knowledge/<id>.md
+knowledge/README.md                          index across the six guides
+knowledge/life-cycle-models.md               42 concepts
+knowledge/project-practices.md               42
+knowledge/agile-and-iterative-methods.md     37
+knowledge/teams-and-roles.md                 35
+knowledge/ai-and-ml-project-management.md    22
+knowledge/product-management.md              15
 ```
 
-Flat, one file per node, no topic subdirectories. The taxonomy lives in `ontology/`, not in
-the directory tree. This is deliberate: the taxonomy is re-induced and revised, and
-taxonomy-shaped folders would relocate files and break every relative link on each run.
-Filenames stay stable for the life of the node.
-
-`<id>` is a lowercase kebab-case slug and is the node's stable identity. Renaming an `id` is
-a breaking change.
+One file per first-level branch of `ontology/ontology.json`. Filenames are the kebab-case
+slug of the branch label. Adding a seventh guide means the ontology grew a seventh branch —
+never a manual decision.
 
 ## Frontmatter
 
-Required on every node, in this order:
+Per guide, not per concept:
 
 ```yaml
 ---
-id: crisp-dm
-title: CRISP-DM
-type: methodology
-parents: [process-models]
+id: life-cycle-models
+title: Life Cycle Models
 summary: >
-  A six-phase process model for data mining and data science projects, published in 1999
-  and still the most widely used lifecycle in practice.
-aliases: [Cross-Industry Standard Process for Data Mining]
-related: [semma, kdd, tdsp]
-maturity: stable
-sources:
-  - https://www.datascience-pm.com/crisp-dm-2/
-  - https://www.datascience-pm.com/crisp-dm-still-most-popular/
-  - https://www.datascience-pm.com/crisp-dm-for-data-science-teams-5-actions-to-consider/
+  Process models and life cycles for data science work — CRISP-DM, SEMMA, TDSP, OSEMN and
+  the phase vocabulary they share.
+concepts: 42
+sources: 47
+maturity: draft
 ---
 ```
 
-| Field | Type | Notes |
-| --- | --- | --- |
-| `id` | string | Stable slug; must equal the filename without `.md`. |
-| `title` | string | Human-readable display name. |
-| `type` | enum | `topic` · `subtopic` · `methodology` · `role` · `practice` · `concept`. |
-| `parents` | list of ids | Backbone edge, upward. **Generated** — see below. |
-| `summary` | string | One sentence. Definitional, not promotional. Feeds indexes. |
-| `aliases` | list of strings | Expansions and synonyms. Empty list if none. |
-| `related` | list of ids | Non-taxonomic links. **Generated** — see below. |
-| `maturity` | enum | `stub` · `draft` · `stable`. |
-| `sources` | list of URLs | Provenance: the crawled records this node was distilled from. |
+| Field | Notes |
+| --- | --- |
+| `id` | Slug; equals the filename without `.md`. |
+| `title` | The branch label from the ontology, verbatim. |
+| `summary` | One sentence. Definitional, not promotional. |
+| `concepts` | Ontology concepts covered. **Generated** — count from the graph. |
+| `sources` | Distinct corpus articles drawn on. **Generated.** |
+| `maturity` | `stub` · `draft` · `stable`. |
 
-### `parents` and `related` are generated, not hand-written
+## Structure
 
-`ontology/` is the single source of truth for graph structure. These two fields are
-denormalized copies, regenerated from the graph on build so that a node file carries its own
-context when installed in isolation. Editing them by hand desynchronizes the two
-representations — change the graph instead.
+The ontology supplies the outline. Never invent a section the graph does not have, and
+never omit one it does.
 
-### Provenance is many-to-many
+| Markdown | Ontology |
+| --- | --- |
+| `#` | the branch — one per guide, matches `title` |
+| `##` | its children (level 2) |
+| `###` | their children (level 3) |
 
-`sources` is a list because the record-to-node mapping runs both ways. Several crawled
-articles can collapse into one node (CRISP-DM has three). One article can feed many nodes
-(a "10 metrics" listicle feeds ten). Node count is therefore decoupled from record count.
+Heading text is the concept label **verbatim**, so the anchor is derived deterministically:
+GitHub lowercases it, turns spaces into hyphens and drops the rest, giving
+`CRISP-ML(Q)` → `#crisp-mlq`. Renaming a concept in the ontology renames its anchor, which
+is correct — it is a rename.
 
-## Bodies by type
+**Order sections by edge weight, heaviest first.** The graph already records how many
+documents support each parent-child edge; that ordering puts CRISP-DM (28 articles) above
+Knowledge Discovery in Data Science (2) without anyone deciding by taste. Ties break
+alphabetically.
 
-Sections appear in the order given. Omit a section only when it genuinely does not apply;
-prefer a short honest section to a padded one. `See also` closes every non-index node and
-renders `related` as relative links.
+**A concept with more than one parent is written once**, under its best-supported parent,
+and referenced from the others by anchor link. The ontology's `parents` list says which.
 
-### `topic` / `subtopic` — index nodes
+## Section length follows evidence
 
-```markdown
-## Scope
-## Contents      <- generated child index
-## Where to start
-```
+The guides are not uniform, and should not be. A concept backed by 28 articles earns
+several paragraphs; one backed by 2 earns two or three sentences. Padding a thin section to
+match a thick one manufactures confidence the corpus does not support.
 
-### `methodology`
+`ontology/ontology.json` carries the edge weights and `ontology/subgraphs/` records which
+articles mention each concept, so the budget is knowable before writing.
 
-```markdown
-## Overview
-## When to use
-## When not to use
-## Phases
-## Inputs and outputs
-## Trade-offs
-## Adoption checklist
-## See also
-```
+## Section shape by concept type
 
-### `role`
+Every section opens with a **definitional sentence** — what the thing is, no throat-clearing.
+After that the beats depend on what kind of concept it is:
 
-```markdown
-## Purpose
-## Responsibilities
-## Skills
-## Interfaces        <- who this role works with, and on what
-## Distinctions      <- versus adjacent roles
-## Anti-patterns
-## See also
-```
+| Type | Beats after the definition |
+| --- | --- |
+| **methodology** | when to use · when not to · phases · trade-offs |
+| **role** | purpose · responsibilities · how it differs from adjacent roles |
+| **practice** | the practice as an imperative · rationale · how to apply · exceptions |
+| **concept** | why it matters · distinctions · pitfalls |
 
-### `practice`
+These are beats, not headings. A short section covers them in a paragraph; a long one may
+give them their own `####`. Do not emit an empty beat — omit it.
+
+## Typed relations become cross-references
+
+The 93 typed relations in the ontology are the store's connective tissue. Render them as a
+compact line closing the section:
 
 ```markdown
-## Practice          <- one imperative sentence
-## Rationale
-## How to apply
-## Signals you are not doing it
-## Exceptions
-## See also
+**Related** — has phase: [Business Understanding](#business-understanding) ·
+uses: [Scrum](agile-and-iterative-methods.md#scrum) ·
+compares with: [SEMMA](#semma)
 ```
 
-### `concept`
+Same guide → anchor link. Different guide → relative file link plus anchor. The 19 relations
+that cross a branch are exactly the links between guides, and they are the reason the six
+files read as one store rather than six leaflets.
+
+## Provenance
+
+Every guide ends with a table mapping each concept to the corpus articles it was distilled
+from. Keeping it at the foot rather than under each section keeps the prose readable while
+leaving every claim traceable.
 
 ```markdown
-## Definition
-## Why it matters
-## Key distinctions
-## In practice
-## Pitfalls
-## See also
+## Sources
+
+| Concept | Articles |
+| --- | --- |
+| CRISP-DM | [What is CRISP DM?](https://www.datascience-pm.com/crisp-dm-2/) · … |
 ```
 
-## Comparison articles are not nodes
+Provenance is many-to-many: several articles collapse into one concept (CRISP-DM has three),
+and one article feeds many concepts (a "10 metrics" listicle feeds ten).
 
-Source articles of the form "X vs Y" are a genre, not an ontology node. They are distilled
-into the `Key distinctions` section of a `concept` node, or the `Distinctions` section of a
-`role` node — feeding both sides of the comparison, and listed in `sources` on both.
+## Conventions
 
-## Linking
-
-Relative markdown links only:
-
-```markdown
-See also:
-- [SEMMA](semma.md)
-- [Data Science Life Cycle](data-science-life-cycle.md)
-```
-
-Not wikilinks. The store is meant to be installed into projects that are not Obsidian
-vaults, and this repository renders on GitHub, where `[[wikilinks]]` appear as broken plain
-text. Relative links work in GitHub, Obsidian, and any plain editor.
-
-## Language
-
-Content is written in English.
+- **Content is written in English.**
+- **Relative markdown links, never wikilinks.** The store installs into projects that are
+  not Obsidian vaults, and this repository renders on GitHub, where `[[wikilinks]]` appear
+  as broken plain text.
+- **"X vs Y" source articles are not sections.** They are a genre, distilled into the
+  distinctions beat of both concepts they compare and listed under both in Sources.
+- **`ontology/` remains the single source of truth for structure.** Section order, nesting
+  and cross-references are generated from it. Change the graph and regenerate; never
+  restructure a guide by hand.
