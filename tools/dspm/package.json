@@ -1,0 +1,11 @@
+{
+  "name": "dspm",
+  "version": "0.1.0",
+  "description": "Scaffold a data science project and install the guides its CLAUDE.md routes to",
+  "type": "module",
+  "bin": { "dspm": "./bin/dspm.js" },
+  "engines": { "node": ">=20" },
+  "files": ["bin", "src"],
+  "scripts": { "test": "node --test test/" },
+  "license": "MIT"
+}

@@ -343,6 +343,55 @@ Management 15/11.
 — jerarquía → secciones, peso de arista → orden, relaciones tipadas → referencias cruzadas
 (las 19 que cruzan rama son los enlaces entre guías), subgrafos → procedencia.
 
+## 🛠️ `tools/dspm` — construido (2026-07-22)
+
+Deja de estar aplazado (ver sección siguiente, ya obsoleta). **Node, no Rust:** no había
+toolchain de Rust ni Go en la máquina, y el consumidor de `dspm` es un proyecto de data
+science. Decisión del usuario tras ver las opciones. **Cero dependencias** — Node 20+ trae
+`parseArgs`, `readline/promises` y `fetch`, así que funciona desde el clon sin `npm install`
+y el repo no gana un `node_modules`.
+
+**Tres decisiones cerradas por el usuario:**
+
+1. **Guías: clon primero, GitHub raw de respaldo.** (Yo recomendaba embeberlas; el usuario
+   mantuvo su propuesta.) La descarga se anuncia, nunca es silenciosa.
+2. **CLI mínimo, setup bien guiado.** Consecuencia directa: `--variant` **no existe**. El
+   árbol es uno solo —el de `project-structure.md`, que prescribe explícitamente no
+   inventarlo— y lo que se decide en el diálogo es metodología y framework.
+3. **Interactivo si hay TTY, flags si no.** El modo no interactivo no es degradado: `dspm`
+   lo va a lanzar un agente dentro de un proyecto muy a menudo.
+
+**Lo que hace distinto a un scaffolder cualquiera:** no define nada por su cuenta. El árbol
+de carpetas se **parsea** del bloque cercado de `project-structure.md`; la tabla de enrutado,
+de `knowledge/README.md`; las fases de CRISP-DM, de la tabla de `phases.md`. La invariante
+«el árbol no se inventa» pasa de promesa a mecánica: edita la guía y cambia el scaffold.
+
+Además convierte en ficheros las dos reglas que la guía marca innegociables —
+`data/{raw,processed}/.gitignore` y un README en `Sample_Data/` — en vez de dejarlas como
+consejo. Y pregunta el charter **antes** de crear una sola carpeta, porque es lo que manda la
+guía que instala.
+
+**Comandos:** `init` (entrevista y scaffold) · `sync` (refresca guías y re-renderiza el
+enrutador) · `phase` (lista o mueve). El bloque de `CLAUDE.md` va entre
+`<!-- dspm:start -->` / `<!-- dspm:end -->`: re-ejecutar reemplaza, nunca duplica, y no toca
+lo que el proyecto escribió alrededor. Con un solo marcador se niega a adivinar y falla.
+
+**Tres bugs cazados al probarlo, que valen la pena recordar:**
+
+- `project.md` prometía «dspm does not touch this» bajo *Notes* y `save()` reescribía el
+  fichero entero. `dspm phase` habría sido un comando destructivo. Ahora todo lo que va
+  debajo de `## Notes` se preserva literal.
+- Las etiquetas (`CRISP-DM`, `Data Driven Scrum`) se guardaban en frontmatter pero no se
+  releían → `undefined` en la tabla tras el primer `phase`. Ahora solo se persiste el id y
+  la etiqueta se resuelve; una fuente de verdad, no dos.
+- `toISOString()` es UTC y adelantaba la fecha un día por la noche.
+
+**Tests:** `node --test tools/dspm/test/`, 9 casos. Cubren lo que puede fallar de verdad —
+que el scaffold siga coincidiendo con la guía, que re-ejecutar no apile bloques ni se coma
+las notas, que la entrevista mapee bien. `ask.js` tiene una **costura de driver** porque
+falsear un TTY sobre un pipe no es fiel: readline entra en modo terminal y se traga toda la
+entrada en la primera pregunta. Se prueba mi lógica, no readline.
+
 ## 🔒 APLAZADO — no tocar todavía
 
 - **`dspm i <variante>` y todo lo que dependa de él.** Se define **lo último**, cuando exista

@@ -4,18 +4,23 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repository is
 
-A knowledge store on Data Science Project Management, not a software project. There is no
-build, no test suite and no application code. The deliverable is structured markdown.
+A knowledge store on Data Science Project Management, plus the tool that installs it. The
+deliverable is structured markdown; the code exists only to put it in a project.
 
-Content was produced by a two-stage pipeline, both stages run:
+Three stages, all run:
 
 1. **Ontology induction** — a taxonomy induced from a web-scraped corpus into `ontology/`:
    192 concepts, 204 is-a edges, 93 typed relations, from 79 documents.
 2. **Knowledge distillation** — **six guides** in `knowledge/`, one per top-level branch,
    following the contract in [knowledge/SCHEMA.md](knowledge/SCHEMA.md). Not one file per
    node; see the invariant below for why.
+3. **Installation** — `tools/dspm`, a zero-dependency Node CLI that scaffolds a project and
+   installs the guides. See [tools/dspm/README.md](tools/dspm/README.md).
 
-What remains is `tools/dspm`, the installer the guides were written for.
+Checks, both of which should pass before committing:
+
+- `python scripts/check_guides.py` — guide length, frontmatter, anchor health, links
+- `node --test tools/dspm/test/` — the installer
 
 ## The corpus
 

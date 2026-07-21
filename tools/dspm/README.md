@@ -1,0 +1,68 @@
+# dspm
+
+Scaffolds a data science project and installs the six guides its `CLAUDE.md` routes to.
+
+```
+node bin/dspm.js init ../my-project
+```
+
+No dependencies and no install step: Node 20+ ships everything it uses.
+
+## Commands
+
+| Command | Does |
+| --- | --- |
+| `dspm init [path]` | Interview, then scaffold the project and install the guides |
+| `dspm sync [path]` | Refresh the guides and re-render the `CLAUDE.md` router block |
+| `dspm phase [name]` | Show the phases, or move to one |
+
+Flags — `--name`, `--model`, `--framework`, `--guides <path>`, `--yes` — exist so a
+non-interactive caller can answer the same questions. `--model` is one of `crisp-dm`,
+`crisp-ml-q`, `tdsp`, `domino`; `--framework` one of `data-driven-scrum`, `scrum`,
+`kanban`, `none`.
+
+## What it writes
+
+```
+<project>/
+  CLAUDE.md              created, or a marked block spliced into yours
+  .claude/dspm/          the six guides verbatim, plus project.md
+  Docs/Project/          Charter.md (from the interview), Exit Report.md
+  <the tree>             parsed from project-structure.md, not defined here
+```
+
+## Four decisions worth knowing
+
+**The block in `CLAUDE.md` is a router, not a dump.** Pasting six guides would cost roughly
+30k tokens and spend a project's context before any work began — which is why the guides
+were held to 2,500 words each in the first place. The block says *when to read which file*.
+It sits between `<!-- dspm:start -->` and `<!-- dspm:end -->`, so re-running replaces it and
+never touches what the project wrote around it.
+
+**The folder tree is parsed out of `project-structure.md`.** It is not defined in this
+package. The repository's rule is that the scaffold is not invented, and a rule kept by a
+comment is a rule that drifts; parsing the guide's own fenced block makes the tool unable to
+disagree with the guide. Same for the routing table, which comes from `knowledge/README.md`,
+and CRISP-DM's phase list, which comes from the table in `phases.md`.
+
+**The charter is asked before any folder is created.** `project-structure.md` opens with
+"write the charter before creating any folder", so a tool that scaffolds first and asks what
+the project is afterwards would teach the opposite of the guide it installs. A
+non-interactive run cannot invent those answers, so it writes the charter with `TODO`
+markers and says so — an unfinished charter should look unfinished.
+
+**Guides come from a local clone first, GitHub second.** A clone is inspectable, is what the
+user reviewed, and works offline. The download exists so the tool is usable without one, and
+it is announced rather than done silently. Override with `--guides <path>` or `DSPM_GUIDES`.
+
+## Tests
+
+```
+npm test          # or: node --test test/
+```
+
+They cover what can actually go wrong: that the scaffold still matches the guide it is
+parsed from, that re-running does not stack router blocks or eat the team's notes, and that
+the interview maps answers onto the right fields. Readline is not under test — `ask.js` has
+a driver seam the tests script instead, because faking a TTY on a pipe tests Node rather
+than dspm.
