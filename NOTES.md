@@ -184,6 +184,56 @@ lee como árbol; las relaciones son 93 anotaciones mayoritariamente locales, y s
 correcta es una tabla. Se descartaron tres intentos de vista de grafo (circle packing,
 capas, ego) antes de aceptarlo.
 
+## 🧹 LIMPIEZA PENDIENTE DE LA ONTOLOGÍA (2026-07-21)
+
+Descubierta al escribir las seis guías. **Escribir las guías resultó ser el mejor validador
+que ha tenido la ontología**, porque obliga a decir algo sustantivo sobre cada concepto —
+algo que ninguna métrica del grafo puede comprobar. Seis agentes trabajando en paralelo y sin
+verse llegaron a los mismos hallazgos.
+
+**1. Nodos contenedor sin referente en el corpus.** Ningún artículo los nombra; existen
+porque los agentes de Fase 1 los inventaron para agrupar y sobrevivieron a la poda por
+respaldo formal (dos documentos «respaldan» la arista sin que ninguno use la etiqueta):
+
+`Process Models` · `Life Cycle Concepts` · `Agile Practices` · `Agile Frameworks` ·
+`Process Model Phases` · `Data Driven Scrum Activities` · `Data Driven Scrum Events` ·
+`Data Driven Scrum Artifacts` · `Iteration Practices` · `Project Deliverables` ·
+`Project Planning` · `Team Process Categories` · `Product Management Practices` ·
+`Project Management Practices`
+
+Ojo: **son útiles como estructura** aunque no se nombren — dan las secciones de las guías. La
+decisión no es borrarlos sin más, sino marcarlos como organizativos y no exigirles prosa.
+
+**2. Alias de rol que la deduplicación no cazó.** Mi detector de Fase 2 buscaba solapamiento
+de hijos o parecido de cadena, y estos no comparten ninguna de las dos cosas — solo son lo
+mismo si lees los artículos:
+
+| Un solo referente | Etiquetas en el grafo |
+|---|---|
+| Facilitador del proceso | `Process Expert` · `Scrum Master` · `Process Master` · `Agile Coach` |
+| Ingeniero de ML | `Machine Learning Engineer` · `Data Science Developer` |
+| Arquitecto | `Data Architect` · `Data Science Architect` |
+| Ciclo de vida | `Data Science Workflow` es sinónimo de `Data Science Life Cycle` |
+
+**3. Conceptos más delgados de lo que el grafo sugiere.** `Model Types` (la única mención lo
+excluye explícitamente del alcance), `AI Governance Framework` (es una segunda definición de
+Responsible AI, no una cosa aparte).
+
+**4. Defectos de las fuentes, ya resueltos en las guías pero no en el grafo.**
+`data-science-life-cycle.md` llama «Validation» a la quinta fase de CRISP-DM contra todas las
+demás fuentes; `data-science-management.md` se contradice solo entre cinco y seis fases; la
+errata «Obtain, **Scrum**, Explore…» de OSEMN apareció dos veces, cazada de forma
+independiente en inducción y en redacción.
+
+**Criterio nuevo para una ronda 4.** Las rondas 1-3 preguntaban «¿son dos etiquetas el mismo
+concepto?». La ronda 4 debe preguntar **«¿tiene este nodo un referente en el texto, o es solo
+un cajón?»** — y tratar cada respuesta distinto: fusionar los alias, marcar los contenedores
+como organizativos.
+
+⚠️ Si se toca el grafo, **las seis guías se escribieron contra él**: `MAPPING.md` y las anclas
+de `knowledge/` dependen de las etiquetas actuales. Regenerar mapa y anclas después, y correr
+`scripts/check_guides.py`.
+
 ## ⏳ PENDIENTE
 
 - **Dos extremos de relación fuera del backbone**, revisados y aceptados: `People Management`
