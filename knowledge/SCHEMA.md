@@ -1,50 +1,56 @@
 # Knowledge store schema
 
-`knowledge/` holds **six guides**, one per top-level branch of the ontology, plus an index.
-This document is the contract they follow.
+`knowledge/` holds **six guides**. They are the artefact `tools/dspm` installs into a new
+data science project, and the artefact that project's `CLAUDE.md` references. This document
+is the contract they follow.
 
-## Why six files and not one per concept
+## Who reads these
 
-An earlier version of this schema specified one markdown file per ontology node. That would
-have produced 192 files, most of them a few sentences long — a cloud of fragments rather
-than a knowledge store. A reader looking up CRISP-DM wants it in context with the process
-models it competes with, not alone in its own file.
+An AI coding agent working inside a data science project, and the person working alongside
+it. Not a browser of an encyclopedia.
 
-Addressability is what a file-per-node was really buying, and **anchors buy it without the
-fragmentation**: `life-cycle-models.md#crisp-dm` is exactly as precise as `crisp-dm.md`
-would have been, and it lands the reader inside a coherent document.
+That single fact settles most of what follows:
 
-The corpus is a further argument. It is 79 articles; distilling them into 192 fragments and
-then wanting to reunify is a sign the granularity was wrong.
+- **Length is a hard constraint, not a preference.** Six guides at 8,000 words each is
+  ~75k tokens. A project that references all of them has spent its context before any work
+  begins. Each guide targets **1,500–2,500 words** and is capped at 2,500.
+- **The register is prescriptive.** Not "CRISP-DM has six phases" but "do not start data
+  work until the business objective is written down and agreed". State what to do, what to
+  produce, and when to stop.
+- **Each guide loads independently.** A project may reference one without the others, so a
+  guide never assumes a sibling has been read. Cross-references are links, not dependencies.
 
-## Files
+## The six guides
 
-```
-knowledge/README.md                          index across the six guides
-knowledge/life-cycle-models.md               42 concepts
-knowledge/project-practices.md               42
-knowledge/agile-and-iterative-methods.md     37
-knowledge/teams-and-roles.md                 35
-knowledge/ai-and-ml-project-management.md    22
-knowledge/product-management.md              15
-```
+Cut by what someone setting up a project needs to decide, not by the shape of the corpus.
 
-One file per first-level branch of `ontology/ontology.json`. Filenames are the kebab-case
-slug of the branch label. Adding a seventh guide means the ontology grew a seventh branch —
-never a manual decision.
+| File | Answers |
+| --- | --- |
+| `methodology.md` | Which life cycle to follow, and how to combine it with an agile framework |
+| `phases.md` | What to do and what to produce in each phase |
+| `project-structure.md` | Folder layout, artefacts, documentation, reproducibility |
+| `roles-and-collaboration.md` | Who does what, how the team is structured, which ceremonies |
+| `practices.md` | Metrics, risk, quality, ethics, maturity |
+| `ai-assisted-delivery.md` | Running AI/GenAI projects and working with AI assistants |
+
+`knowledge/README.md` indexes them and states what each is for, so an agent can pick without
+loading all six.
+
+Six is not arbitrary and not fixed by the ontology's six branches — the mapping from branch
+to guide is deliberately many-to-many, recorded in `MAPPING.md`. A seventh guide is
+warranted when a question a project must answer has no home; not because the graph grew.
 
 ## Frontmatter
 
-Per guide, not per concept:
-
 ```yaml
 ---
-id: life-cycle-models
-title: Life Cycle Models
+id: methodology
+title: Choosing and running a data science life cycle
 summary: >
-  Process models and life cycles for data science work — CRISP-DM, SEMMA, TDSP, OSEMN and
-  the phase vocabulary they share.
-concepts: 42
+  Pick a process model, decide how much agile to wrap around it, and know when a
+  lighter or heavier method is the right call.
+applies_to: [any data science project]
+concepts: 31
 sources: 47
 maturity: draft
 ---
@@ -53,91 +59,62 @@ maturity: draft
 | Field | Notes |
 | --- | --- |
 | `id` | Slug; equals the filename without `.md`. |
-| `title` | The branch label from the ontology, verbatim. |
-| `summary` | One sentence. Definitional, not promotional. |
-| `concepts` | Ontology concepts covered. **Generated** — count from the graph. |
+| `title` | A sentence describing the job, not a category name. |
+| `summary` | One sentence. What the reader can decide after reading it. |
+| `applies_to` | When this guide is worth loading. Used by the installer and by the reader. |
+| `concepts` | Ontology concepts covered. **Generated.** |
 | `sources` | Distinct corpus articles drawn on. **Generated.** |
 | `maturity` | `stub` · `draft` · `stable`. |
 
-## Structure
+## Body
 
-The ontology supplies the outline. Never invent a section the graph does not have, and
-never omit one it does.
+Open with an **At a glance** block: three to six bullets carrying the guide's operative
+advice. An agent that reads only this block should still act correctly. Everything after it
+is elaboration.
 
-| Markdown | Ontology |
-| --- | --- |
-| `#` | the branch — one per guide, matches `title` |
-| `##` | its children (level 2) |
-| `###` | their children (level 3) |
+Then `##` sections per decision or phase, with `###` only where a section genuinely
+subdivides. Heading text stays stable, since anchors are the addressing mechanism:
+`methodology.md#crisp-dm` must keep working once a project references it.
 
-Heading text is the concept label **verbatim**, so the anchor is derived deterministically:
-GitHub lowercases it, turns spaces into hyphens and drops the rest, giving
-`CRISP-ML(Q)` → `#crisp-mlq`. Renaming a concept in the ontology renames its anchor, which
-is correct — it is a rename.
+Close with **Sources**, a compact list of the corpus articles behind the guide.
 
-**Order sections by edge weight, heaviest first.** The graph already records how many
-documents support each parent-child edge; that ordering puts CRISP-DM (28 articles) above
-Knowledge Discovery in Data Science (2) without anyone deciding by taste. Ties break
-alphabetically.
+## What the ontology is for now
 
-**A concept with more than one parent is written once**, under its best-supported parent,
-and referenced from the others by anchor link. The ontology's `parents` list says which.
+It stopped being the file index. It is the scaffolding that keeps the guides honest:
 
-## Section length follows evidence
+- **Coverage.** `MAPPING.md` records which ontology concepts each guide must cover, so
+  nothing in the graph is silently dropped and nothing is invented outside it.
+- **Ordering and emphasis.** Edge weight is how many source documents support a concept.
+  CRISP-DM (28 articles) leads its section; KDDS (2) gets a clause. **Section length follows
+  evidence** — padding a thin topic to match a thick one manufactures confidence the corpus
+  does not have.
+- **Cross-references.** The 93 typed relations, and especially the 19 that cross a branch,
+  are the links between guides.
+- **Provenance.** `ontology/subgraphs/` records which articles mention each concept.
 
-The guides are not uniform, and should not be. A concept backed by 28 articles earns
-several paragraphs; one backed by 2 earns two or three sentences. Padding a thin section to
-match a thick one manufactures confidence the corpus does not support.
+## Install contract
 
-`ontology/ontology.json` carries the edge weights and `ontology/subgraphs/` records which
-articles mention each concept, so the budget is knowable before writing.
+`tools/dspm` copies the guides into a target project and wires them up. What it writes:
 
-## Section shape by concept type
-
-Every section opens with a **definitional sentence** — what the thing is, no throat-clearing.
-After that the beats depend on what kind of concept it is:
-
-| Type | Beats after the definition |
-| --- | --- |
-| **methodology** | when to use · when not to · phases · trade-offs |
-| **role** | purpose · responsibilities · how it differs from adjacent roles |
-| **practice** | the practice as an imperative · rationale · how to apply · exceptions |
-| **concept** | why it matters · distinctions · pitfalls |
-
-These are beats, not headings. A short section covers them in a paragraph; a long one may
-give them their own `####`. Do not emit an empty beat — omit it.
-
-## Typed relations become cross-references
-
-The 93 typed relations in the ontology are the store's connective tissue. Render them as a
-compact line closing the section:
-
-```markdown
-**Related** — has phase: [Business Understanding](#business-understanding) ·
-uses: [Scrum](agile-and-iterative-methods.md#scrum) ·
-compares with: [SEMMA](#semma)
+```
+<project>/
+  .claude/dspm/            the six guides, verbatim
+  <scaffolding>            folders and starter files for the chosen variant
+  CLAUDE.md                created, or appended to between markers
 ```
 
-Same guide → anchor link. Different guide → relative file link plus anchor. The 19 relations
-that cross a branch are exactly the links between guides, and they are the reason the six
-files read as one store rather than six leaflets.
+Rules the guides must satisfy for this to work:
 
-## Provenance
+- **Self-contained.** No links outside `.claude/dspm/` except to public URLs. A relative
+  link to `../../ontology/` would dangle once installed.
+- **Verbatim copy.** The installer does not rewrite guide content. What is reviewed here is
+  what lands in the project.
+- **Marked insertion.** The `CLAUDE.md` block is delimited so re-running the installer
+  replaces it instead of duplicating it, and never touches text the project owns.
 
-Every guide ends with a table mapping each concept to the corpus articles it was distilled
-from. Keeping it at the foot rather than under each section keeps the prose readable while
-leaving every claim traceable.
-
-```markdown
-## Sources
-
-| Concept | Articles |
-| --- | --- |
-| CRISP-DM | [What is CRISP DM?](https://www.datascience-pm.com/crisp-dm-2/) · … |
-```
-
-Provenance is many-to-many: several articles collapse into one concept (CRISP-DM has three),
-and one article feeds many concepts (a "10 metrics" listicle feeds ten).
+A **variant** selects the scaffolding profile, not the guides. All six are always installed,
+which is affordable precisely because they are short — the earlier per-node design would
+have forced slicing.
 
 ## Conventions
 
@@ -146,7 +123,6 @@ and one article feeds many concepts (a "10 metrics" listicle feeds ten).
   not Obsidian vaults, and this repository renders on GitHub, where `[[wikilinks]]` appear
   as broken plain text.
 - **"X vs Y" source articles are not sections.** They are a genre, distilled into the
-  distinctions beat of both concepts they compare and listed under both in Sources.
-- **`ontology/` remains the single source of truth for structure.** Section order, nesting
-  and cross-references are generated from it. Change the graph and regenerate; never
-  restructure a guide by hand.
+  distinction that matters for the decision at hand.
+- **Never restructure a guide by hand to fit prose.** Coverage comes from `MAPPING.md`;
+  change the mapping, not the guide's silence.

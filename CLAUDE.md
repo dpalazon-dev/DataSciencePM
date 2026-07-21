@@ -59,11 +59,16 @@ These are settled decisions with reasons behind them. Read NOTES.md before overr
 - **Relative markdown links, never wikilinks.** The store is meant to be installed into
   projects that are not Obsidian vaults, and this repository is public on GitHub, where
   `[[wikilinks]]` render as broken plain text.
-- **`dspm i <variant>` is deferred and must not shape anything.** The README mentions it
-  under Vision; it is a future installer that does not exist and is to be designed last,
-  once the ontology and the nodes exist. Do not add fields, abstractions or constraints
-  because the installer might one day want them. A `variants` frontmatter field was added
-  for it and then removed for exactly this reason.
+- **`tools/dspm` is the point of the repository, and it does shape the guides.** This
+  reverses an earlier invariant, deliberately. While the installer was an undefined
+  someday-tool it was right to keep it from dictating the schema, and a speculative
+  `variants` field was removed on those grounds. It is no longer speculative: the repo
+  exists to scaffold a data science project and drop guides into it that the project's
+  `CLAUDE.md` references. Design for that consumer.
+- **The consumer is an AI agent working in a project, so length is a hard constraint.** Six
+  guides at 8,000 words is ~75k tokens and eats a project's context before work starts.
+  Guides target 1,500–2,500 words, are prescriptive rather than encyclopedic, and each loads
+  independently.
 - **The `generar-ontologia` skill does not live here.** It is the user's personal Claude
   Code skill, deliberately removed from this repo in `c69821c`. The repo hosts the output,
   not the tool. Do not re-add it.
