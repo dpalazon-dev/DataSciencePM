@@ -234,6 +234,78 @@ como organizativos.
 de `knowledge/` dependen de las etiquetas actuales. Regenerar mapa y anclas después, y correr
 `scripts/check_guides.py`.
 
+## 🔍 AUDITORÍA DE LAS SEIS GUÍAS (2026-07-22)
+
+Primera lectura completa de la prosa por una sola persona. Hasta ahora nadie las había leído
+enteras: las escribieron seis subagentes en paralelo y solo estaban verificadas
+estructuralmente.
+
+**La prosa aguanta.** Prescriptiva de verdad, densa, sin relleno ni hedging, con el registro
+que manda SCHEMA.md. La duplicación literal entre guías es casi nula — el solape de
+9-gramas es bibliografía compartida, no texto repetido. Que seis agentes sin verse
+produjeran esto no era esperable.
+
+**Lo roto estaba debajo: el 61% de las referencias cruzadas aterrizaba mal (35 de 57).**
+`check_guides.py` decía «all internal links resolve» y era cierto — el ancla existía, pero
+en otro sitio. `methodology.md#crisp-dm` abría en *At a glance*;
+`methodology.md#agile-data-science`, en la bibliografía.
+
+Dos causas en `add_concept_anchors.py`, ambas arregladas:
+
+1. **No miraba los slugs de los encabezados.** `## CRISP-DM` ya produce `#crisp-dm`; el
+   script inyectaba un segundo `#crisp-dm`. **15 IDs duplicados**, y como el navegador
+   resuelve el primero del documento, la copia inservible capturaba todos los enlaces
+   entrantes. `check_guides.py` no podía verlo: acumulaba las anclas en un `set`.
+2. **Anclaba en la primera mención, no donde se discute.** La primera mención de cualquier
+   concepto prominente es una viñeta de *At a glance*, que resume la guía entera y no dice
+   nada de ese concepto.
+
+Reglas nuevas: si un encabezado ya da el slug, no se emite ancla (19 conceptos); la sección
+dueña es la que más lo menciona, con el **encabezado pesando por encima de la frecuencia**
+(«Appoint a product owner» gana a la tabla de variantes, que repite más las palabras); *At a
+glance* y *Sources* nunca son elegibles. Y las anclas se **regeneran**, no se acumulan: el
+script las borra todas antes de colocar, así que es idempotente.
+
+**Resultado: 0 duplicados, 0 aterrizajes erróneos, 116 anclas colocadas + 19 delegadas a
+encabezados.**
+
+⚠️ **Esto bloqueaba `tools/dspm`, no era cosmético.** El enrutador que va en el `CLAUDE.md`
+del proyecto destino es una tabla de `guía#ancla`. Con las anclas rotas nacía degradado y se
+perdía entero el valor de direccionar por concepto.
+
+**Otros defectos, corregidos:**
+
+- `methodology.md` — «add modern engineering practice … **which predates none of it**»:
+  roto y del revés. Es CRISP-DM quien precede a esas prácticas.
+- `practices.md` — el ancla `vertical-slicing` emitida dos veces en la misma sección.
+- Tres conceptos que otras guías enlazaban pero que la prosa nunca nombraba
+  (`feasibility assessment`, `minimum viable product`, `agile data science`). Arreglado
+  nombrándolos, no re-plantando el ancla: si no aparece, es un hueco de cobertura real.
+- **Deriva ortográfica:** `roles-and-collaboration.md` iba en americano (28 `-ize`) contra
+  las otras cinco en británico. 26 palabras normalizadas, sin tocar las URLs. Ojo: las
+  etiquetas de la ontología son americanas (`Centralized Data Science Team`), así que el
+  matcher se hizo tolerante `-ise`/`-ize` — la ortografía de la prosa ya no puede esconder
+  un concepto de su propia ancla. `roles-and-collaboration` pasó a 40/40 de cobertura: los
+  tres «ausentes» eran falsos positivos del matcher viejo.
+
+**`check_guides.py` endurecido.** Sección `ANCHOR HEALTH` nueva, que falla con IDs
+duplicados y con anclas aparcadas en *At a glance* o *Sources*. Las dos cosas dejan todos los
+enlaces resolviendo, que es justo por lo que pasaron desapercibidas. Además importa el
+matcher de `add_concept_anchors` en vez de tener el suyo, más débil: tener dos fue lo que
+produjo los tres falsos positivos.
+
+**Cobertura: informativa, no bloqueante.** Lo que falta son mayoritariamente los nodos
+contenedor de la ronda 4 pendiente. Hacerla fallar dejaría el verificador en rojo por un
+defecto del grafo, no de la prosa.
+
+### Decisión editorial abierta
+
+`practices.md` § *Grade your own process* repite las cinco preguntas de madurez y los costes
+del ad hoc de `methodology.md` § *Process maturity*. MAPPING.md asigna `Process Maturity` y
+`Ad Hoc Data Science` **solo a methodology**. Son ~250 palabras en conceptos ajenos, y
+`practices.md` está clavada en el tope de 2.500. Contra recortarlo: SCHEMA.md exige que cada
+guía cargue sola y no presuponga que se ha leído una hermana. Sin resolver.
+
 ## ⏳ PENDIENTE
 
 - **Dos extremos de relación fuera del backbone**, revisados y aceptados: `People Management`

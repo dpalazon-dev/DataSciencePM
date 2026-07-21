@@ -12,10 +12,6 @@ maturity: draft
 
 ## At a glance
 
-<a id="data-preparation"></a>
-<a id="deployment"></a>
-<a id="modeling"></a>
-
 - **Do not start data work until three things are written down: the business objective, a
   measurable business success criterion, and the technical goal that maps to it.** If you
   cannot write all three, the project is not ready. Say so — that is a finding, not a delay.
@@ -35,10 +31,7 @@ maturity: draft
 
 ## Process model phases
 
-<a id="business-understanding"></a>
 <a id="data-engineering"></a>
-<a id="data-understanding"></a>
-<a id="evaluation"></a>
 <a id="exploration-and-validation"></a>
 <a id="explore"></a>
 <a id="interpret"></a>

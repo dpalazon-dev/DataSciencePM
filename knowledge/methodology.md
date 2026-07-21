@@ -12,16 +12,6 @@ maturity: draft
 
 ## At a glance
 
-<a id="crisp-dm"></a>
-<a id="osemn"></a>
-<a id="semma"></a>
-<a id="waterfall"></a>
-<a id="data-driven-scrum"></a>
-<a id="kanban"></a>
-<a id="scrum"></a>
-<a id="data-science-life-cycle"></a>
-<a id="coordination-framework"></a>
-
 - **Default to CRISP-DM implemented loosely, plus one agile coordination framework.** A
   life cycle alone never says when to loop back or what to work on next; a framework alone
   never says which steps exist. Teams that combine both see the best results.
@@ -44,6 +34,8 @@ maturity: draft
 
 <a id="ai-life-cycle"></a>
 <a id="machine-learning-life-cycle"></a>
+<a id="data-science-life-cycle"></a>
+<a id="coordination-framework"></a>
 
 A **data science life cycle** — also called a methodology or a workflow — is the ordered
 set of steps taken to deliver a project. A **coordination framework** is how the team
@@ -92,7 +84,7 @@ How to run it:
   loop back or how to prioritise, has no stakeholder communication strategy, and ends at
   deployment with no operations phase. Combine it with a coordination framework, name the
   roles, set expectations explicitly, and add modern engineering practice — version
-  control, CI/CD, cloud infrastructure — which predates none of it.
+  control, CI/CD, cloud infrastructure — none of which existed when it was written.
 
 The known counter-evidence is worth holding onto: in a controlled experiment the CRISP-DM
 teams were the last to start coding and did not understand the coding challenges ahead of
@@ -101,6 +93,8 @@ them. That is the trade to manage — run it loosely and get to code early.
 ## Alternatives to CRISP-DM
 
 <a id="crisp-mlq"></a>
+<a id="osemn"></a>
+<a id="semma"></a>
 <a id="team-data-science-process-tdsp"></a>
 
 **TDSP** (Team Data Science Process) is roughly CRISP-DM plus Scrum: five stages ending in
@@ -150,9 +144,11 @@ between them, which is an incremental model and closer to agile than to the orig
 
 ## Agile frameworks
 
-Agile here means three things: work on small incremental deliverables, share and evaluate
-each increment with stakeholders, and re-prioritise from what the last increment taught
-you. Adopt the principles first and a framework second — teams that install a framework
+<a id="agile-data-science"></a>
+
+**Agile data science** means three things: work on small incremental deliverables, share and
+evaluate each increment with stakeholders, and re-prioritise from what the last increment
+taught you. Adopt the principles first and a framework second — teams that install a framework
 without a reason are the same teams that apply a software process to a data science
 problem, and data science is not software engineering. Estimation, feasibility, progress
 tracking and "knowing it works" all behave differently.
@@ -183,8 +179,6 @@ first, consider dedicating early sprints to architectural groundwork, and actual
 a Scrum Master.
 
 ### Kanban
-
-<a id="process-maturity"></a>
 
 Two principles: visualise the workflow on a [board](practices.md#kanban-board), and
 minimise work in progress with [WIP limits](practices.md#work-in-progress-limit). It
@@ -267,12 +261,6 @@ levels, Domino's four-level DSMM — measure an organisation's ability to exploi
 team's process, and should not be used to decide how to run a project.
 
 ## Sources
-
-<a id="domino-data-science-life-cycle"></a>
-<a id="data-science-workflow"></a>
-<a id="agile-data-science"></a>
-<a id="hybrid-approaches"></a>
-<a id="ad-hoc-data-science"></a>
 
 - [Data Science Methodologies and Frameworks Guide](https://www.datascience-pm.com/data-science-methodologies/)
 - [What is CRISP-DM?](https://www.datascience-pm.com/crisp-dm-2/)

@@ -12,8 +12,6 @@ maturity: draft
 
 ## At a glance
 
-<a id="reproducibility"></a>
-
 - **Write the charter before creating any folder.** A project that cannot state its objective,
   its stakeholders, its value measure and its risks in one document is not ready to be scaffolded.
 - **Adopt a standard directory structure and keep it.** TDSP's project template is the reference:
@@ -31,10 +29,7 @@ maturity: draft
 ## Decide what the project is before you scaffold it
 
 <a id="feasibility-assessment"></a>
-<a id="project-planning"></a>
-
 <a id="machine-learning-canvas"></a>
-<a id="data-quality"></a>
 
 Answer these before writing a line of code, and put the answers in the charter: what the
 business is requesting versus what it needs; who *all* the stakeholders are; what the simplest
@@ -48,7 +43,7 @@ solution, a defined approach. Do not adopt a checklist as-is: some items are alw
 extreme. Fully specifying every detail before starting means never starting; winging it does
 not scale.
 
-Assess feasibility explicitly, as part of business understanding (see
+Run an explicit **feasibility assessment** as part of business understanding (see
 [Business understanding](phases.md#business-understanding)). The most useful question is
 **"how costly are wrong predictions?"** — the answer decides whether the ML project is viable
 at all. Inventory your data assets and evaluate their quality before committing to a use case;
@@ -157,6 +152,7 @@ detailed plan from start to finish — it will need to change sooner than you ex
 
 ## Artefacts the iteration produces
 
+<a id="backlog-item"></a>
 <a id="task-board"></a>
 <a id="increment"></a>
 <a id="sprint-backlog"></a>
@@ -192,6 +188,7 @@ per column, and — a useful addition — a *confirmed done* column the product 
 ## Data management
 
 <a id="data-drift"></a>
+<a id="data-quality"></a>
 
 Record provenance beside the data. For each data set, document: what data is used and why it was
 selected over alternatives; how it was obtained; known issues; its shape (mean, median, mode,
@@ -268,9 +265,6 @@ data sheet describing collection procedures, it is the core of model documentati
 setting. Then adapt: these are starting points, and your project will deviate from all of them.
 
 ## Sources
-
-<a id="data-science-project-roadmap"></a>
-<a id="data-science-documentation"></a>
 
 - [Azure TDSP project template](https://github.com/Azure/Azure-TDSP-ProjectTemplate)
 - [What is TDSP?](https://www.datascience-pm.com/tdsp/)

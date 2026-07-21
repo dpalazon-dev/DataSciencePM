@@ -12,8 +12,6 @@ maturity: draft
 
 ## At a glance
 
-<a id="responsible-ai"></a>
-
 - **Before deployment, name who is accountable for the model's decisions, and record what the model must not be used for.** Responsible AI is a governance framework, not an intention. A team that merely wants an ethical outcome produces none.
 - **A GenAI project keeps the phases of a classical one and changes the work inside them.** The lever on output quality moves from features and algorithms to prompts, retrieval data and model choice. Evaluation moves from a metric to a judgement, so decide who judges before you build.
 - **Fix the evaluation criterion before modelling starts and the monitoring plan before deployment.** Both are cheap to write early and unaffordable to argue about late.
@@ -70,6 +68,8 @@ Validate that incoming data matches the schema and ranges established at trainin
 
 ### Model performance monitoring and degradation
 
+<a id="model-performance-monitoring"></a>
+
 Software works or does not; a model is probabilistic, so you cannot ask whether it "is working". **Monitor performance continuously against thresholds instead.** Track the prediction quality on served data, watching for both sudden drops and slow leaks. Track the age of the model: performance degrades as the world moves away from the training data, which is the ordinary condition of a deployed model rather than a defect. Track numerical stability and computational cost as well; the latter is also your cloud bill.
 
 Decide in advance what an alert does. In a fully automated setup, a detected performance loss or distribution shift triggers the training pipeline; otherwise it pages a human. Either way, monitoring is what tells you to retrain — see [Deployment](phases.md#deployment) for what the phase must hand over, and [Modeling](phases.md#modeling) for the retraining loop it feeds.
@@ -83,6 +83,8 @@ Governance is the part of operations that makes a model accountable: controlling
 ## Responsible AI, explainability and ethics
 
 <a id="explainable-ai"></a>
+<a id="responsible-ai"></a>
+<a id="black-box-model"></a>
 
 Responsible AI means models that are fair and, where appropriate, transparent — and, more usefully, it is the framework that raises the right question at the right time. Adopt one, because good intentions have repeatedly failed at organisations with no shortage of expertise.
 
@@ -110,8 +112,6 @@ This guide is installed in a project where an AI assistant does some of the work
 **A note on dating.** The material behind this section comes from the first years of widely available chat models. Treat any specific claim about what such a model can or cannot do as provisional and re-check it against the assistant actually in the room; treat the division of labour above as the durable part.
 
 ## Sources
-
-<a id="model-governance"></a>
 
 - [The GenAI Life Cycle](https://www.datascience-pm.com/the-genai-life-cycle/)
 - [Managing Generative AI Projects](https://www.datascience-pm.com/managing-generative-ai-projects/)

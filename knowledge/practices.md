@@ -12,8 +12,6 @@ maturity: draft
 
 ## At a glance
 
-<a id="deployment-gap"></a>
-
 - **Agree the success metric before modelling starts, and write down what result would make you kill the project.** Re-measure at every stakeholder review; if the numbers are grim, cut losses early.
 - **Model performance is one metric family out of ten.** A model with good precision that the business cannot act on has failed.
 - **Identify every stakeholder, not just the requester.** The best-documented cause of failure is solving the wrong problem, confidently.
@@ -50,6 +48,7 @@ Write the value proposition down before anything is built: what problem, why it 
 
 ## Name the risks and the documented failure modes
 
+<a id="deployment-gap"></a>
 <a id="model-bias"></a>
 
 The base rates are bad: 85% of big data projects fail (Gartner, 2017), 87% of data science projects never reach production (VentureBeat, 2019). Four documented causes account for most of it.
@@ -80,23 +79,24 @@ Poor ethical outcomes rarely come from bad actors, but from well-intentioned peo
 
 ## Quality assurance and regulatory compliance
 
+<a id="quality-assurance"></a>
+<a id="regulatory-compliance"></a>
+
 Treat QA as per-phase, not as a testing stage at the end. For each phase, state the requirements and constraints (performance, data quality, robustness), instantiate the tasks, name the risks that would undermine them — bias, overfitting, lack of reproducibility — and choose the method that mitigates each: cross-validation, unit tests on data, documenting process and results. Skipping coordinated cleaning and QA checks produces erroneous results.
 
 In a regulated domain, establish the approval chain before choosing a delivery style, and involve compliance and security people in the first week rather than at deployment. Regulation is tiered by risk; high-risk systems carry obligations for robustness, accuracy, documentation and logging, training-data quality, non-discrimination, traceability, transparency, human oversight and conformity testing. One pharmaceutical team runs a few two-week sprints then months of waterfall-style testing with sign-offs, because sprints cannot prove results to the certainty their regulator demands. Governance is worth having unregulated too when business risk is high.
 
 ## Slice vertically and ship an MVP
 
-<a id="minimum-viable-product-mvp"></a>
-<a id="vertical-slicing"></a>
-
 <a id="horizontal-slicing"></a>
+<a id="minimum-viable-product-mvp"></a>
 <a id="vertical-slicing"></a>
 
 **Horizontal slicing** builds one layer at a time — all the data collection, then all the modelling — and defers both value and learning to the end. **Vertical slicing** delivers a thin end-to-end piece: the stakeholder gets value sooner, their feedback can kill non-value-add work or reveal a new value stream, and the team can evaluate a basic model early enough to abandon a technical dead end. It is what makes [agile data science](methodology.md#agile-data-science) work in practice.
 
 If a broad layer such as bulk data collection or infrastructure setup is genuinely more efficient done in full, build it as a horizontal base in a "sprint 0" and stack vertical slices on top. Optimise for sufficiency and speed — the best model can come later. Ask the stakeholder to break their request into small individually valuable deliverables and rank them, work them in that order, and ask for feedback on each. Slice as thin as you can, and staff the team with every skill needed to finish a whole slice. Vertical slicing is the wrong call for technical proofs of concept with no business stakeholder, academic research, and approval-gated regulated environments.
 
-An **MVP** is the version that yields the most validated learning about real-world performance and impact for the least effort. Take what you currently think it is, halve it three times, and ship that. "Validated learning" means observing impact, ideally through an experiment such as an A/B test against the existing heuristic — not a head-nod at a demo. "Real-world" excludes backtests. "Effort" includes risk and the time of engineers, stakeholders and product people, not just data scientists. To de-scope, ask: what is the smallest subset of the problem that still teaches me something; would business rules do instead of a model; can this be batch, or even a one-off CSV; can I check results manually instead of building monitoring. Do not oversimplify past the point where you can learn, and never ship harm.
+A **minimum viable product (MVP)** is the version that yields the most validated learning about real-world performance and impact for the least effort. Take what you currently think it is, halve it three times, and ship that. "Validated learning" means observing impact, ideally through an experiment such as an A/B test against the existing heuristic — not a head-nod at a demo. "Real-world" excludes backtests. "Effort" includes risk and the time of engineers, stakeholders and product people, not just data scientists. To de-scope, ask: what is the smallest subset of the problem that still teaches me something; would business rules do instead of a model; can this be batch, or even a one-off CSV; can I check results manually instead of building monitoring. Do not oversimplify past the point where you can learn, and never ship harm.
 
 ## Write the work down as stories
 
@@ -129,8 +129,6 @@ Score your team against five questions. Is there a defined life cycle used by ev
 Match the process to the **project type**. Exploratory research resists estimation — you cannot schedule insights, so scope time for research rather than time-boxing the open problem, then bring in project management and engineering once it is well-defined and estimable. That split suits mature research teams, but it is itself a horizontal division that defers value. Analytics projects, where the team knows up front it can deliver, carry lighter process — but the boundary blurs, so pick a framework that survives the project becoming the other kind.
 
 ## Sources
-
-<a id="project-metrics"></a>
 
 - Risk and failure: [why projects fail](https://www.datascience-pm.com/project-failures/), [10 questions before starting](https://www.datascience-pm.com/10-questions-to-ask-before-starting-a-data-science-project/), [the deployment gap](https://ml-ops.org/content/motivation), [lessons from 20 teams](https://www.datascience-pm.com/lessons-from-20-data-science-teams/)
 - Metrics: [10 project metrics](https://www.datascience-pm.com/10-data-science-metrics/), [phase zero and the ML canvas](https://ml-ops.org/content/phase-zero)

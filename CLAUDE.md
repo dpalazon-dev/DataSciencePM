@@ -7,14 +7,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 A knowledge store on Data Science Project Management, not a software project. There is no
 build, no test suite and no application code. The deliverable is structured markdown.
 
-Content is produced by a two-stage pipeline:
+Content was produced by a two-stage pipeline, both stages run:
 
-1. **Ontology induction** — a taxonomy is induced from a web-scraped corpus and written to
-   `ontology/`.
-2. **Knowledge distillation** — one markdown file per ontology node is written to
-   `knowledge/`, following the contract in [knowledge/SCHEMA.md](knowledge/SCHEMA.md).
+1. **Ontology induction** — a taxonomy induced from a web-scraped corpus into `ontology/`:
+   192 concepts, 204 is-a edges, 93 typed relations, from 79 documents.
+2. **Knowledge distillation** — **six guides** in `knowledge/`, one per top-level branch,
+   following the contract in [knowledge/SCHEMA.md](knowledge/SCHEMA.md). Not one file per
+   node; see the invariant below for why.
 
-Neither stage has run yet. `knowledge/` currently holds only the schema.
+What remains is `tools/dspm`, the installer the guides were written for.
 
 ## The corpus
 
@@ -56,6 +57,12 @@ These are settled decisions with reasons behind them. Read NOTES.md before overr
 - **`ontology/` is the single source of truth for structure.** The `parents` and `related`
   frontmatter fields in node files are generated denormalizations. Never hand-edit them —
   change the graph and regenerate.
+- **Concept anchors in the guides are generated too.** `<a id="...">` tags come from
+  `scripts/add_concept_anchors.py`, which strips and re-places all of them on every run.
+  Hand-adding one is pointless — the next run deletes it. If a concept has no anchor, the
+  guide does not name it: fix the prose, not the anchor. Run `scripts/check_guides.py`
+  after; it fails on duplicate ids and on anchors parked in `At a glance` or `Sources`,
+  because both leave every link resolving while sending the reader to the wrong place.
 - **Relative markdown links, never wikilinks.** The store is meant to be installed into
   projects that are not Obsidian vaults, and this repository is public on GitHub, where
   `[[wikilinks]]` render as broken plain text.

@@ -12,14 +12,18 @@ that gap is visible rather than invisible.
 
 from __future__ import annotations
 
-import json
 import re
 import sys
 from pathlib import Path
 
+# One matcher, two consumers. When this file kept its own simpler version, normalising
+# "Centralized" to "Centralised" in one guide made three concepts look uncovered that
+# were covered — the checker reported a defect it had itself invented.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from add_concept_anchors import INELIGIBLE, mention, plain  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 KNOWLEDGE = ROOT / "knowledge"
-ONT = ROOT / "ontology"
 
 GUIDES = [
     "methodology", "phases", "project-structure",
@@ -43,7 +47,7 @@ def github_slug(heading: str) -> str:
 
 
 def main() -> int:
-    texts, anchors, front = {}, {}, {}
+    texts, anchors, front, defined = {}, {}, {}, {}
     missing_files = []
     for g in GUIDES:
         p = KNOWLEDGE / f"{g}.md"
@@ -52,15 +56,24 @@ def main() -> int:
             continue
         t = p.read_text(encoding="utf-8")
         texts[g] = t
+        # Every id the file defines, in document order, with where it sits. Order matters:
+        # when an id is defined twice, a browser resolves the *first* one, so a stray
+        # duplicate near the top silently captures every inbound link.
         seen: dict[str, int] = {}
-        slugs = set()
-        for _, h in HEADING.findall(t):
-            base = github_slug(h)
-            n = seen.get(base, 0)
-            slugs.add(base if n == 0 else f"{base}-{n}")
-            seen[base] = n + 1
-        slugs.update(EXPLICIT_ANCHOR.findall(t))
-        anchors[g] = slugs
+        section = "(top)"
+        defs: list[tuple[str, int, str, str]] = []
+        for n, line in enumerate(t.split("\n"), 1):
+            h = HEADING.match(line)
+            if h:
+                section = h.group(2)
+                base = github_slug(section)
+                k = seen.get(base, 0)
+                defs.append((base if k == 0 else f"{base}-{k}", n, "heading", section))
+                seen[base] = k + 1
+            for a in EXPLICIT_ANCHOR.findall(line):
+                defs.append((a, n, "anchor", section))
+        defined[g] = defs
+        anchors[g] = {d[0] for d in defs}
         m = FRONTMATTER.search(t)
         front[g] = m.group(1) if m else ""
 
@@ -94,7 +107,33 @@ def main() -> int:
         print(f"  {g:26s} {'ok' if ok else 'MISSING ' + str(absent) or ''}"
               + ("" if gid == g else f"  id mismatch: {gid!r}"))
 
+    print("\n=== ANCHOR HEALTH ===")
+    # Existence is not correctness. Both failures below leave every link resolving, so
+    # the previous version of this script reported a clean run while 35 of 57 cross-guide
+    # references landed on a summary block or in the bibliography.
+    health = 0
+    for g in GUIDES:
+        first: dict[str, tuple[int, str, str]] = {}
+        for aid, line, kind, section in defined[g]:
+            if aid in first:
+                w_line, w_kind, w_sec = first[aid]
+                print(f"  {g}.md: #{aid} defined twice — "
+                      f"L{w_line} ({w_kind} in {w_sec!r}) wins over "
+                      f"L{line} ({kind} in {section!r})")
+                health += 1
+            else:
+                first[aid] = (line, kind, section)
+        for aid, (line, kind, section) in first.items():
+            if kind == "anchor" and github_slug(section) in INELIGIBLE:
+                print(f"  {g}.md: #{aid} sits in {section!r} (L{line}) — "
+                      f"a reader following it lands on a summary, not on the subject")
+                health += 1
+    problems += health
+    if health == 0:
+        print("  every anchor is unique and sits on a section that discusses it")
+
     print("\n=== INTERNAL LINKS ===")
+    broken = 0
     for g in GUIDES:
         for label, target in LINK.findall(texts[g]):
             if target.startswith(("http://", "https://", "mailto:")):
@@ -103,18 +142,21 @@ def main() -> int:
             if file_part and not file_part.endswith(".md"):
                 print(f"  {g}: odd target {target!r}")
                 problems += 1
+                broken += 1
                 continue
             dest = g if not file_part else file_part[:-3]
             if dest not in anchors:
                 print(f"  {g}: links to unknown guide {file_part!r}  [{label}]")
                 problems += 1
+                broken += 1
                 continue
             if anchor and anchor not in anchors[dest]:
                 near = [a for a in anchors[dest] if anchor.split("-")[0] in a][:3]
                 print(f"  {g}: BROKEN #{anchor} in {dest}.md  [{label}]"
                       + (f"   did you mean: {', '.join(near)}" if near else ""))
                 problems += 1
-    if problems == 0:
+                broken += 1
+    if broken == 0:
         print("  all internal links resolve")
 
     print("\n=== CONCEPT COVERAGE ===")
@@ -129,14 +171,17 @@ def main() -> int:
         if m and current in assigned and m.group(1) != "Concept":
             assigned[current].append(m.group(1))
     for g in GUIDES:
-        low = texts[g].lower()
-        absent = [c for c in assigned[g] if c.lower() not in low]
-        # a concept may legitimately appear without its parenthetical acronym
-        absent = [c for c in absent
-                  if re.sub(r"\s*\([^)]*\)", "", c).lower() not in low]
+        body = [plain(l) for l in texts[g].split("\n")]
+        absent = [c for c in assigned[g]
+                  if not any(mention(c).search(l) for l in body)]
         pct = 100 * (len(assigned[g]) - len(absent)) / max(1, len(assigned[g]))
         print(f"  {g:26s} {len(assigned[g])-len(absent):>3}/{len(assigned[g]):<3} "
               f"({pct:.0f}%)" + (f"  absent: {', '.join(absent[:6])}" if absent else ""))
+    # Deliberately not a failure. Most of what is absent are the container nodes the
+    # ontology invented to group things and that no article names — the round-4 cleanup
+    # NOTES.md describes. Failing on it would keep the checker red for a defect that
+    # lives in the graph, not in the prose.
+    print("  (informational: most absences are the ontology's container nodes)")
 
     print(f"\n{'PROBLEMS: ' + str(problems) if problems else 'ALL CHECKS PASS'}")
     return 1 if problems else 0
