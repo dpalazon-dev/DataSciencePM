@@ -1,0 +1,2700 @@
+{
+ "familyOrder": [
+  "composition",
+  "use",
+  "comparison",
+  "sequence"
+ ],
+ "familyOf": {
+  "has phase": "composition",
+  "part of": "composition",
+  "uses": "use",
+  "performed by": "use",
+  "produces": "use",
+  "applies to": "use",
+  "compares with": "comparison",
+  "alternative to": "comparison",
+  "precedes": "sequence",
+  "causes": "sequence",
+  "requires": "use",
+  "extends": "comparison",
+  "prevents": "sequence",
+  "also known as": "comparison"
+ },
+ "nodes": {
+  "AI Product Manager": {
+   "branch": "AI and ML Project Management",
+   "degree": 1,
+   "out": 1,
+   "in": 0,
+   "families": [
+    "use"
+   ],
+   "component": 4
+  },
+  "Ad Hoc Process": {
+   "branch": "Project Practices",
+   "degree": 1,
+   "out": 1,
+   "in": 0,
+   "families": [
+    "comparison"
+   ],
+   "component": 5
+  },
+  "Agile Data Science": {
+   "branch": "Agile and Iterative Methods",
+   "degree": 1,
+   "out": 1,
+   "in": 0,
+   "families": [
+    "use"
+   ],
+   "component": 2
+  },
+  "Backlog Management": {
+   "branch": "Product Management",
+   "degree": 1,
+   "out": 1,
+   "in": 0,
+   "families": [
+    "use"
+   ],
+   "component": 6
+  },
+  "Black Box Model": {
+   "branch": "AI and ML Project Management",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "use"
+   ],
+   "component": 7
+  },
+  "Business Understanding": {
+   "branch": "Life Cycle Models",
+   "degree": 5,
+   "out": 2,
+   "in": 3,
+   "families": [
+    "composition",
+    "sequence",
+    "use"
+   ],
+   "component": 0
+  },
+  "CRISP-DM": {
+   "branch": "Life Cycle Models",
+   "degree": 16,
+   "out": 11,
+   "in": 5,
+   "families": [
+    "comparison",
+    "composition",
+    "use"
+   ],
+   "component": 0
+  },
+  "CRISP-ML(Q)": {
+   "branch": "Life Cycle Models",
+   "degree": 1,
+   "out": 1,
+   "in": 0,
+   "families": [
+    "use"
+   ],
+   "component": 1
+  },
+  "Capability-Based Iteration": {
+   "branch": "Agile and Iterative Methods",
+   "degree": 2,
+   "out": 1,
+   "in": 1,
+   "families": [
+    "composition",
+    "use"
+   ],
+   "component": 0
+  },
+  "Centralized Data Science Consultants": {
+   "branch": "Teams and Roles",
+   "degree": 1,
+   "out": 1,
+   "in": 0,
+   "families": [
+    "comparison"
+   ],
+   "component": 8
+  },
+  "Continuous Training": {
+   "branch": "AI and ML Project Management",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "use"
+   ],
+   "component": 1
+  },
+  "Daily Scrum": {
+   "branch": "Agile and Iterative Methods",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "composition"
+   ],
+   "component": 0
+  },
+  "Data Analyst": {
+   "branch": "Teams and Roles",
+   "degree": 1,
+   "out": 1,
+   "in": 0,
+   "families": [
+    "comparison"
+   ],
+   "component": 3
+  },
+  "Data Driven Scrum": {
+   "branch": "Agile and Iterative Methods",
+   "degree": 7,
+   "out": 6,
+   "in": 1,
+   "families": [
+    "comparison",
+    "composition",
+    "use"
+   ],
+   "component": 0
+  },
+  "Data Engineering": {
+   "branch": "Life Cycle Models",
+   "degree": 5,
+   "out": 5,
+   "in": 0,
+   "families": [
+    "composition",
+    "sequence"
+   ],
+   "component": 1
+  },
+  "Data Ingestion": {
+   "branch": "Life Cycle Models",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "composition"
+   ],
+   "component": 1
+  },
+  "Data Monitoring": {
+   "branch": "AI and ML Project Management",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "use"
+   ],
+   "component": 1
+  },
+  "Data Preparation": {
+   "branch": "Life Cycle Models",
+   "degree": 3,
+   "out": 1,
+   "in": 2,
+   "families": [
+    "composition",
+    "sequence"
+   ],
+   "component": 0
+  },
+  "Data Product Manager": {
+   "branch": "Product Management",
+   "degree": 1,
+   "out": 1,
+   "in": 0,
+   "families": [
+    "comparison"
+   ],
+   "component": 9
+  },
+  "Data Product Owner": {
+   "branch": "Product Management",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "comparison"
+   ],
+   "component": 9
+  },
+  "Data Science Life Cycle": {
+   "branch": "Life Cycle Models",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "comparison"
+   ],
+   "component": 5
+  },
+  "Data Science Manager": {
+   "branch": "Teams and Roles",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "use"
+   ],
+   "component": 10
+  },
+  "Data Science Project Failure": {
+   "branch": "Project Practices",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "sequence"
+   ],
+   "component": 11
+  },
+  "Data Scientist": {
+   "branch": "Teams and Roles",
+   "degree": 2,
+   "out": 1,
+   "in": 1,
+   "families": [
+    "comparison"
+   ],
+   "component": 3
+  },
+  "Data Splitting": {
+   "branch": "Life Cycle Models",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "composition"
+   ],
+   "component": 1
+  },
+  "Data Understanding": {
+   "branch": "Life Cycle Models",
+   "degree": 3,
+   "out": 1,
+   "in": 2,
+   "families": [
+    "composition",
+    "sequence"
+   ],
+   "component": 0
+  },
+  "Data Wrangling": {
+   "branch": "Life Cycle Models",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "composition"
+   ],
+   "component": 1
+  },
+  "Decentralized Data Science Team": {
+   "branch": "Teams and Roles",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "comparison"
+   ],
+   "component": 8
+  },
+  "Deployment": {
+   "branch": "Life Cycle Models",
+   "degree": 3,
+   "out": 0,
+   "in": 3,
+   "families": [
+    "composition",
+    "sequence"
+   ],
+   "component": 0
+  },
+  "Deployment Gap": {
+   "branch": "Project Practices",
+   "degree": 1,
+   "out": 1,
+   "in": 0,
+   "families": [
+    "sequence"
+   ],
+   "component": 11
+  },
+  "Development Phase": {
+   "branch": "Life Cycle Models",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "sequence"
+   ],
+   "component": 12
+  },
+  "Development Team": {
+   "branch": "Teams and Roles",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "use"
+   ],
+   "component": 0
+  },
+  "Evaluation": {
+   "branch": "Life Cycle Models",
+   "degree": 3,
+   "out": 1,
+   "in": 2,
+   "families": [
+    "composition",
+    "sequence"
+   ],
+   "component": 0
+  },
+  "Explainable AI": {
+   "branch": "AI and ML Project Management",
+   "degree": 1,
+   "out": 1,
+   "in": 0,
+   "families": [
+    "use"
+   ],
+   "component": 7
+  },
+  "Exploration and Validation": {
+   "branch": "Life Cycle Models",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "composition"
+   ],
+   "component": 1
+  },
+  "Explore": {
+   "branch": "Life Cycle Models",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "composition"
+   ],
+   "component": 0
+  },
+  "Feasibility Assessment": {
+   "branch": "Project Practices",
+   "degree": 1,
+   "out": 1,
+   "in": 0,
+   "families": [
+    "composition"
+   ],
+   "component": 0
+  },
+  "Horizontal Slicing": {
+   "branch": "Agile and Iterative Methods",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "comparison"
+   ],
+   "component": 2
+  },
+  "Increment": {
+   "branch": "Agile and Iterative Methods",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "use"
+   ],
+   "component": 0
+  },
+  "Interpret": {
+   "branch": "Life Cycle Models",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "composition"
+   ],
+   "component": 0
+  },
+  "Iteration": {
+   "branch": "Agile and Iterative Methods",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "composition"
+   ],
+   "component": 0
+  },
+  "Kanban": {
+   "branch": "Agile and Iterative Methods",
+   "degree": 4,
+   "out": 3,
+   "in": 1,
+   "families": [
+    "comparison",
+    "use"
+   ],
+   "component": 0
+  },
+  "Kanban Board": {
+   "branch": "Agile and Iterative Methods",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "use"
+   ],
+   "component": 0
+  },
+  "Knowledge Discovery in Databases (KDD)": {
+   "branch": "Life Cycle Models",
+   "degree": 2,
+   "out": 1,
+   "in": 1,
+   "families": [
+    "comparison"
+   ],
+   "component": 0
+  },
+  "Machine Learning Canvas": {
+   "branch": "Project Practices",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "use"
+   ],
+   "component": 0
+  },
+  "Machine Learning Life Cycle": {
+   "branch": "Life Cycle Models",
+   "degree": 2,
+   "out": 1,
+   "in": 1,
+   "families": [
+    "composition",
+    "use"
+   ],
+   "component": 1
+  },
+  "Machine Learning Operations (MLOps)": {
+   "branch": "AI and ML Project Management",
+   "degree": 4,
+   "out": 3,
+   "in": 1,
+   "families": [
+    "composition",
+    "use"
+   ],
+   "component": 1
+  },
+  "Minimum Viable Product (MVP)": {
+   "branch": "Agile and Iterative Methods",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "use"
+   ],
+   "component": 4
+  },
+  "Model Deployment": {
+   "branch": "Life Cycle Models",
+   "degree": 4,
+   "out": 2,
+   "in": 2,
+   "families": [
+    "composition",
+    "sequence"
+   ],
+   "component": 1
+  },
+  "Model Engineering": {
+   "branch": "Life Cycle Models",
+   "degree": 6,
+   "out": 5,
+   "in": 1,
+   "families": [
+    "composition",
+    "sequence"
+   ],
+   "component": 1
+  },
+  "Model Evaluation": {
+   "branch": "AI and ML Project Management",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "composition"
+   ],
+   "component": 1
+  },
+  "Model Governance": {
+   "branch": "AI and ML Project Management",
+   "degree": 1,
+   "out": 1,
+   "in": 0,
+   "families": [
+    "composition"
+   ],
+   "component": 1
+  },
+  "Model Packaging": {
+   "branch": "Life Cycle Models",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "composition"
+   ],
+   "component": 1
+  },
+  "Model Performance Degradation": {
+   "branch": "AI and ML Project Management",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "use"
+   ],
+   "component": 1
+  },
+  "Model Performance Monitoring": {
+   "branch": "AI and ML Project Management",
+   "degree": 4,
+   "out": 2,
+   "in": 2,
+   "families": [
+    "composition",
+    "sequence",
+    "use"
+   ],
+   "component": 1
+  },
+  "Model Serving": {
+   "branch": "Life Cycle Models",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "composition"
+   ],
+   "component": 1
+  },
+  "Model Testing": {
+   "branch": "Life Cycle Models",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "composition"
+   ],
+   "component": 1
+  },
+  "Model Training": {
+   "branch": "Life Cycle Models",
+   "degree": 2,
+   "out": 0,
+   "in": 2,
+   "families": [
+    "composition",
+    "sequence"
+   ],
+   "component": 1
+  },
+  "Modeling": {
+   "branch": "Life Cycle Models",
+   "degree": 4,
+   "out": 1,
+   "in": 3,
+   "families": [
+    "composition",
+    "sequence"
+   ],
+   "component": 0
+  },
+  "OSEMN": {
+   "branch": "Life Cycle Models",
+   "degree": 6,
+   "out": 6,
+   "in": 0,
+   "families": [
+    "comparison",
+    "composition"
+   ],
+   "component": 0
+  },
+  "Obtain": {
+   "branch": "Life Cycle Models",
+   "degree": 2,
+   "out": 1,
+   "in": 1,
+   "families": [
+    "composition",
+    "sequence"
+   ],
+   "component": 0
+  },
+  "People Management": {
+   "branch": null,
+   "degree": 1,
+   "out": 1,
+   "in": 0,
+   "families": [
+    "use"
+   ],
+   "component": 10
+  },
+  "Process Expert": {
+   "branch": "Teams and Roles",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "use"
+   ],
+   "component": 0
+  },
+  "Product Backlog": {
+   "branch": "Agile and Iterative Methods",
+   "degree": 2,
+   "out": 0,
+   "in": 2,
+   "families": [
+    "use"
+   ],
+   "component": 0
+  },
+  "Product Increment": {
+   "branch": "Agile and Iterative Methods",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "composition"
+   ],
+   "component": 0
+  },
+  "Product Owner": {
+   "branch": "Teams and Roles",
+   "degree": 3,
+   "out": 1,
+   "in": 2,
+   "families": [
+    "use"
+   ],
+   "component": 0
+  },
+  "Project Charter": {
+   "branch": "Project Practices",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "use"
+   ],
+   "component": 0
+  },
+  "Research Phase": {
+   "branch": "Life Cycle Models",
+   "degree": 1,
+   "out": 1,
+   "in": 0,
+   "families": [
+    "sequence"
+   ],
+   "component": 12
+  },
+  "SEMMA": {
+   "branch": "Life Cycle Models",
+   "degree": 5,
+   "out": 4,
+   "in": 1,
+   "families": [
+    "comparison"
+   ],
+   "component": 0
+  },
+  "Scrub": {
+   "branch": "Life Cycle Models",
+   "degree": 2,
+   "out": 0,
+   "in": 2,
+   "families": [
+    "composition",
+    "sequence"
+   ],
+   "component": 0
+  },
+  "Scrum": {
+   "branch": "Agile and Iterative Methods",
+   "degree": 10,
+   "out": 6,
+   "in": 4,
+   "families": [
+    "comparison",
+    "composition",
+    "use"
+   ],
+   "component": 0
+  },
+  "Scrum Master": {
+   "branch": "Teams and Roles",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "use"
+   ],
+   "component": 0
+  },
+  "Software Engineer": {
+   "branch": null,
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "comparison"
+   ],
+   "component": 3
+  },
+  "Sprint": {
+   "branch": "Agile and Iterative Methods",
+   "degree": 7,
+   "out": 5,
+   "in": 2,
+   "families": [
+    "composition",
+    "use"
+   ],
+   "component": 0
+  },
+  "Sprint Backlog": {
+   "branch": "Agile and Iterative Methods",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "use"
+   ],
+   "component": 0
+  },
+  "Sprint Planning": {
+   "branch": "Agile and Iterative Methods",
+   "degree": 2,
+   "out": 1,
+   "in": 1,
+   "families": [
+    "composition",
+    "use"
+   ],
+   "component": 0
+  },
+  "Sprint Retrospective": {
+   "branch": "Agile and Iterative Methods",
+   "degree": 2,
+   "out": 0,
+   "in": 2,
+   "families": [
+    "composition",
+    "sequence"
+   ],
+   "component": 0
+  },
+  "Sprint Review": {
+   "branch": "Agile and Iterative Methods",
+   "degree": 2,
+   "out": 1,
+   "in": 1,
+   "families": [
+    "composition",
+    "sequence"
+   ],
+   "component": 0
+  },
+  "Task Board": {
+   "branch": "Agile and Iterative Methods",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "use"
+   ],
+   "component": 0
+  },
+  "Team Data Science Process (TDSP)": {
+   "branch": "Life Cycle Models",
+   "degree": 6,
+   "out": 6,
+   "in": 0,
+   "families": [
+    "comparison",
+    "composition",
+    "use"
+   ],
+   "component": 0
+  },
+  "User Story": {
+   "branch": "Agile and Iterative Methods",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "use"
+   ],
+   "component": 6
+  },
+  "Vertical Slicing": {
+   "branch": "Agile and Iterative Methods",
+   "degree": 2,
+   "out": 1,
+   "in": 1,
+   "families": [
+    "comparison",
+    "use"
+   ],
+   "component": 2
+  },
+  "Waterfall": {
+   "branch": "Life Cycle Models",
+   "degree": 3,
+   "out": 0,
+   "in": 3,
+   "families": [
+    "comparison"
+   ],
+   "component": 0
+  },
+  "Work In Progress Limit": {
+   "branch": "Agile and Iterative Methods",
+   "degree": 1,
+   "out": 0,
+   "in": 1,
+   "families": [
+    "use"
+   ],
+   "component": 0
+  }
+ },
+ "adjacency": {
+  "AI Product Manager": [
+   {
+    "other": "Minimum Viable Product (MVP)",
+    "relation": "produces",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Ad Hoc Process": [
+   {
+    "other": "Data Science Life Cycle",
+    "relation": "alternative to",
+    "family": "comparison",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Agile Data Science": [
+   {
+    "other": "Vertical Slicing",
+    "relation": "uses",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Backlog Management": [
+   {
+    "other": "User Story",
+    "relation": "uses",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Black Box Model": [
+   {
+    "other": "Explainable AI",
+    "relation": "applies to",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Business Understanding": [
+   {
+    "other": "CRISP-DM",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 10
+   },
+   {
+    "other": "Data Understanding",
+    "relation": "precedes",
+    "family": "sequence",
+    "direction": "out",
+    "weight": 4
+   },
+   {
+    "other": "Team Data Science Process (TDSP)",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 2
+   },
+   {
+    "other": "Feasibility Assessment",
+    "relation": "part of",
+    "family": "composition",
+    "direction": "in",
+    "weight": 2
+   },
+   {
+    "other": "Machine Learning Canvas",
+    "relation": "uses",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "CRISP-DM": [
+   {
+    "other": "Business Understanding",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 10
+   },
+   {
+    "other": "Data Preparation",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 10
+   },
+   {
+    "other": "Deployment",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 10
+   },
+   {
+    "other": "Evaluation",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 9
+   },
+   {
+    "other": "Data Understanding",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 8
+   },
+   {
+    "other": "Modeling",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 8
+   },
+   {
+    "other": "SEMMA",
+    "relation": "compares with",
+    "family": "comparison",
+    "direction": "in",
+    "weight": 4
+   },
+   {
+    "other": "Waterfall",
+    "relation": "compares with",
+    "family": "comparison",
+    "direction": "out",
+    "weight": 3
+   },
+   {
+    "other": "SEMMA",
+    "relation": "alternative to",
+    "family": "comparison",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "SEMMA",
+    "relation": "alternative to",
+    "family": "comparison",
+    "direction": "in",
+    "weight": 2
+   },
+   {
+    "other": "OSEMN",
+    "relation": "compares with",
+    "family": "comparison",
+    "direction": "in",
+    "weight": 2
+   },
+   {
+    "other": "Team Data Science Process (TDSP)",
+    "relation": "compares with",
+    "family": "comparison",
+    "direction": "in",
+    "weight": 2
+   },
+   {
+    "other": "Data Driven Scrum",
+    "relation": "uses",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Kanban",
+    "relation": "uses",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Scrum",
+    "relation": "uses",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Team Data Science Process (TDSP)",
+    "relation": "uses",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "CRISP-ML(Q)": [
+   {
+    "other": "Machine Learning Life Cycle",
+    "relation": "applies to",
+    "family": "use",
+    "direction": "out",
+    "weight": 3
+   }
+  ],
+  "Capability-Based Iteration": [
+   {
+    "other": "Product Increment",
+    "relation": "part of",
+    "family": "composition",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Data Driven Scrum",
+    "relation": "uses",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Centralized Data Science Consultants": [
+   {
+    "other": "Decentralized Data Science Team",
+    "relation": "alternative to",
+    "family": "comparison",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Continuous Training": [
+   {
+    "other": "Machine Learning Operations (MLOps)",
+    "relation": "uses",
+    "family": "use",
+    "direction": "in",
+    "weight": 3
+   }
+  ],
+  "Daily Scrum": [
+   {
+    "other": "Sprint",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Data Analyst": [
+   {
+    "other": "Data Scientist",
+    "relation": "compares with",
+    "family": "comparison",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Data Driven Scrum": [
+   {
+    "other": "Scrum",
+    "relation": "alternative to",
+    "family": "comparison",
+    "direction": "out",
+    "weight": 11
+   },
+   {
+    "other": "Iteration",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Process Expert",
+    "relation": "performed by",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Product Owner",
+    "relation": "performed by",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "CRISP-DM",
+    "relation": "uses",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   },
+   {
+    "other": "Capability-Based Iteration",
+    "relation": "uses",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Task Board",
+    "relation": "uses",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Data Engineering": [
+   {
+    "other": "Data Ingestion",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Data Splitting",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Data Wrangling",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Exploration and Validation",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Model Engineering",
+    "relation": "precedes",
+    "family": "sequence",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Data Ingestion": [
+   {
+    "other": "Data Engineering",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Data Monitoring": [
+   {
+    "other": "Machine Learning Operations (MLOps)",
+    "relation": "uses",
+    "family": "use",
+    "direction": "in",
+    "weight": 3
+   }
+  ],
+  "Data Preparation": [
+   {
+    "other": "CRISP-DM",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 10
+   },
+   {
+    "other": "Data Understanding",
+    "relation": "precedes",
+    "family": "sequence",
+    "direction": "in",
+    "weight": 4
+   },
+   {
+    "other": "Modeling",
+    "relation": "precedes",
+    "family": "sequence",
+    "direction": "out",
+    "weight": 4
+   }
+  ],
+  "Data Product Manager": [
+   {
+    "other": "Data Product Owner",
+    "relation": "compares with",
+    "family": "comparison",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Data Product Owner": [
+   {
+    "other": "Data Product Manager",
+    "relation": "compares with",
+    "family": "comparison",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Data Science Life Cycle": [
+   {
+    "other": "Ad Hoc Process",
+    "relation": "alternative to",
+    "family": "comparison",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Data Science Manager": [
+   {
+    "other": "People Management",
+    "relation": "performed by",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Data Science Project Failure": [
+   {
+    "other": "Deployment Gap",
+    "relation": "causes",
+    "family": "sequence",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Data Scientist": [
+   {
+    "other": "Data Analyst",
+    "relation": "compares with",
+    "family": "comparison",
+    "direction": "in",
+    "weight": 2
+   },
+   {
+    "other": "Software Engineer",
+    "relation": "compares with",
+    "family": "comparison",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Data Splitting": [
+   {
+    "other": "Data Engineering",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Data Understanding": [
+   {
+    "other": "CRISP-DM",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 8
+   },
+   {
+    "other": "Business Understanding",
+    "relation": "precedes",
+    "family": "sequence",
+    "direction": "in",
+    "weight": 4
+   },
+   {
+    "other": "Data Preparation",
+    "relation": "precedes",
+    "family": "sequence",
+    "direction": "out",
+    "weight": 4
+   }
+  ],
+  "Data Wrangling": [
+   {
+    "other": "Data Engineering",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Decentralized Data Science Team": [
+   {
+    "other": "Centralized Data Science Consultants",
+    "relation": "alternative to",
+    "family": "comparison",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Deployment": [
+   {
+    "other": "CRISP-DM",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 10
+   },
+   {
+    "other": "Evaluation",
+    "relation": "precedes",
+    "family": "sequence",
+    "direction": "in",
+    "weight": 5
+   },
+   {
+    "other": "Team Data Science Process (TDSP)",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Deployment Gap": [
+   {
+    "other": "Data Science Project Failure",
+    "relation": "causes",
+    "family": "sequence",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Development Phase": [
+   {
+    "other": "Research Phase",
+    "relation": "precedes",
+    "family": "sequence",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Development Team": [
+   {
+    "other": "Scrum",
+    "relation": "performed by",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Evaluation": [
+   {
+    "other": "CRISP-DM",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 9
+   },
+   {
+    "other": "Deployment",
+    "relation": "precedes",
+    "family": "sequence",
+    "direction": "out",
+    "weight": 5
+   },
+   {
+    "other": "Modeling",
+    "relation": "precedes",
+    "family": "sequence",
+    "direction": "in",
+    "weight": 4
+   }
+  ],
+  "Explainable AI": [
+   {
+    "other": "Black Box Model",
+    "relation": "applies to",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Exploration and Validation": [
+   {
+    "other": "Data Engineering",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Explore": [
+   {
+    "other": "OSEMN",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Feasibility Assessment": [
+   {
+    "other": "Business Understanding",
+    "relation": "part of",
+    "family": "composition",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Horizontal Slicing": [
+   {
+    "other": "Vertical Slicing",
+    "relation": "alternative to",
+    "family": "comparison",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Increment": [
+   {
+    "other": "Sprint",
+    "relation": "produces",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Interpret": [
+   {
+    "other": "OSEMN",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 3
+   }
+  ],
+  "Iteration": [
+   {
+    "other": "Data Driven Scrum",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Kanban": [
+   {
+    "other": "Scrum",
+    "relation": "alternative to",
+    "family": "comparison",
+    "direction": "out",
+    "weight": 3
+   },
+   {
+    "other": "CRISP-DM",
+    "relation": "uses",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   },
+   {
+    "other": "Kanban Board",
+    "relation": "uses",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Work In Progress Limit",
+    "relation": "uses",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Kanban Board": [
+   {
+    "other": "Kanban",
+    "relation": "uses",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Knowledge Discovery in Databases (KDD)": [
+   {
+    "other": "SEMMA",
+    "relation": "compares with",
+    "family": "comparison",
+    "direction": "in",
+    "weight": 2
+   },
+   {
+    "other": "Waterfall",
+    "relation": "compares with",
+    "family": "comparison",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Machine Learning Canvas": [
+   {
+    "other": "Business Understanding",
+    "relation": "uses",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Machine Learning Life Cycle": [
+   {
+    "other": "CRISP-ML(Q)",
+    "relation": "applies to",
+    "family": "use",
+    "direction": "in",
+    "weight": 3
+   },
+   {
+    "other": "Model Deployment",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Machine Learning Operations (MLOps)": [
+   {
+    "other": "Continuous Training",
+    "relation": "uses",
+    "family": "use",
+    "direction": "out",
+    "weight": 3
+   },
+   {
+    "other": "Data Monitoring",
+    "relation": "uses",
+    "family": "use",
+    "direction": "out",
+    "weight": 3
+   },
+   {
+    "other": "Model Governance",
+    "relation": "part of",
+    "family": "composition",
+    "direction": "in",
+    "weight": 2
+   },
+   {
+    "other": "Model Performance Monitoring",
+    "relation": "uses",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Minimum Viable Product (MVP)": [
+   {
+    "other": "AI Product Manager",
+    "relation": "produces",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Model Deployment": [
+   {
+    "other": "Machine Learning Life Cycle",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 2
+   },
+   {
+    "other": "Model Performance Monitoring",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Model Serving",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Model Engineering",
+    "relation": "precedes",
+    "family": "sequence",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Model Engineering": [
+   {
+    "other": "Model Evaluation",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Model Packaging",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Model Testing",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Model Training",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Data Engineering",
+    "relation": "precedes",
+    "family": "sequence",
+    "direction": "in",
+    "weight": 2
+   },
+   {
+    "other": "Model Deployment",
+    "relation": "precedes",
+    "family": "sequence",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Model Evaluation": [
+   {
+    "other": "Model Engineering",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Model Governance": [
+   {
+    "other": "Machine Learning Operations (MLOps)",
+    "relation": "part of",
+    "family": "composition",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Model Packaging": [
+   {
+    "other": "Model Engineering",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Model Performance Degradation": [
+   {
+    "other": "Model Performance Monitoring",
+    "relation": "applies to",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Model Performance Monitoring": [
+   {
+    "other": "Model Performance Degradation",
+    "relation": "applies to",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Model Training",
+    "relation": "causes",
+    "family": "sequence",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Model Deployment",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 2
+   },
+   {
+    "other": "Machine Learning Operations (MLOps)",
+    "relation": "uses",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Model Serving": [
+   {
+    "other": "Model Deployment",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Model Testing": [
+   {
+    "other": "Model Engineering",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Model Training": [
+   {
+    "other": "Model Performance Monitoring",
+    "relation": "causes",
+    "family": "sequence",
+    "direction": "in",
+    "weight": 2
+   },
+   {
+    "other": "Model Engineering",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Modeling": [
+   {
+    "other": "CRISP-DM",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 8
+   },
+   {
+    "other": "Data Preparation",
+    "relation": "precedes",
+    "family": "sequence",
+    "direction": "in",
+    "weight": 4
+   },
+   {
+    "other": "Evaluation",
+    "relation": "precedes",
+    "family": "sequence",
+    "direction": "out",
+    "weight": 4
+   },
+   {
+    "other": "OSEMN",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "OSEMN": [
+   {
+    "other": "Obtain",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 4
+   },
+   {
+    "other": "Interpret",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 3
+   },
+   {
+    "other": "CRISP-DM",
+    "relation": "compares with",
+    "family": "comparison",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Explore",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Modeling",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Scrub",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Obtain": [
+   {
+    "other": "OSEMN",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 4
+   },
+   {
+    "other": "Scrub",
+    "relation": "precedes",
+    "family": "sequence",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "People Management": [
+   {
+    "other": "Data Science Manager",
+    "relation": "performed by",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Process Expert": [
+   {
+    "other": "Data Driven Scrum",
+    "relation": "performed by",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Product Backlog": [
+   {
+    "other": "Scrum",
+    "relation": "uses",
+    "family": "use",
+    "direction": "in",
+    "weight": 4
+   },
+   {
+    "other": "Product Owner",
+    "relation": "produces",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Product Increment": [
+   {
+    "other": "Capability-Based Iteration",
+    "relation": "part of",
+    "family": "composition",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Product Owner": [
+   {
+    "other": "Scrum",
+    "relation": "performed by",
+    "family": "use",
+    "direction": "in",
+    "weight": 3
+   },
+   {
+    "other": "Data Driven Scrum",
+    "relation": "performed by",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   },
+   {
+    "other": "Product Backlog",
+    "relation": "produces",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Project Charter": [
+   {
+    "other": "Team Data Science Process (TDSP)",
+    "relation": "produces",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Research Phase": [
+   {
+    "other": "Development Phase",
+    "relation": "precedes",
+    "family": "sequence",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "SEMMA": [
+   {
+    "other": "CRISP-DM",
+    "relation": "compares with",
+    "family": "comparison",
+    "direction": "out",
+    "weight": 4
+   },
+   {
+    "other": "CRISP-DM",
+    "relation": "alternative to",
+    "family": "comparison",
+    "direction": "in",
+    "weight": 2
+   },
+   {
+    "other": "CRISP-DM",
+    "relation": "alternative to",
+    "family": "comparison",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Knowledge Discovery in Databases (KDD)",
+    "relation": "compares with",
+    "family": "comparison",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Waterfall",
+    "relation": "compares with",
+    "family": "comparison",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Scrub": [
+   {
+    "other": "OSEMN",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 2
+   },
+   {
+    "other": "Obtain",
+    "relation": "precedes",
+    "family": "sequence",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Scrum": [
+   {
+    "other": "Data Driven Scrum",
+    "relation": "alternative to",
+    "family": "comparison",
+    "direction": "in",
+    "weight": 11
+   },
+   {
+    "other": "Product Backlog",
+    "relation": "uses",
+    "family": "use",
+    "direction": "out",
+    "weight": 4
+   },
+   {
+    "other": "Kanban",
+    "relation": "alternative to",
+    "family": "comparison",
+    "direction": "in",
+    "weight": 3
+   },
+   {
+    "other": "Product Owner",
+    "relation": "performed by",
+    "family": "use",
+    "direction": "out",
+    "weight": 3
+   },
+   {
+    "other": "Scrum Master",
+    "relation": "performed by",
+    "family": "use",
+    "direction": "out",
+    "weight": 3
+   },
+   {
+    "other": "Sprint",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Development Team",
+    "relation": "performed by",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "CRISP-DM",
+    "relation": "uses",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   },
+   {
+    "other": "Sprint",
+    "relation": "uses",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Team Data Science Process (TDSP)",
+    "relation": "uses",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Scrum Master": [
+   {
+    "other": "Scrum",
+    "relation": "performed by",
+    "family": "use",
+    "direction": "in",
+    "weight": 3
+   }
+  ],
+  "Software Engineer": [
+   {
+    "other": "Data Scientist",
+    "relation": "compares with",
+    "family": "comparison",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Sprint": [
+   {
+    "other": "Sprint Retrospective",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 3
+   },
+   {
+    "other": "Sprint Review",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 3
+   },
+   {
+    "other": "Daily Scrum",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Scrum",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 2
+   },
+   {
+    "other": "Sprint Planning",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Increment",
+    "relation": "produces",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Scrum",
+    "relation": "uses",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Sprint Backlog": [
+   {
+    "other": "Sprint Planning",
+    "relation": "produces",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Sprint Planning": [
+   {
+    "other": "Sprint",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 2
+   },
+   {
+    "other": "Sprint Backlog",
+    "relation": "produces",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Sprint Retrospective": [
+   {
+    "other": "Sprint",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 3
+   },
+   {
+    "other": "Sprint Review",
+    "relation": "precedes",
+    "family": "sequence",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Sprint Review": [
+   {
+    "other": "Sprint",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "in",
+    "weight": 3
+   },
+   {
+    "other": "Sprint Retrospective",
+    "relation": "precedes",
+    "family": "sequence",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "Task Board": [
+   {
+    "other": "Data Driven Scrum",
+    "relation": "uses",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Team Data Science Process (TDSP)": [
+   {
+    "other": "CRISP-DM",
+    "relation": "compares with",
+    "family": "comparison",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Business Understanding",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Deployment",
+    "relation": "has phase",
+    "family": "composition",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Project Charter",
+    "relation": "produces",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "CRISP-DM",
+    "relation": "uses",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Scrum",
+    "relation": "uses",
+    "family": "use",
+    "direction": "out",
+    "weight": 2
+   }
+  ],
+  "User Story": [
+   {
+    "other": "Backlog Management",
+    "relation": "uses",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Vertical Slicing": [
+   {
+    "other": "Horizontal Slicing",
+    "relation": "alternative to",
+    "family": "comparison",
+    "direction": "out",
+    "weight": 2
+   },
+   {
+    "other": "Agile Data Science",
+    "relation": "uses",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Waterfall": [
+   {
+    "other": "CRISP-DM",
+    "relation": "compares with",
+    "family": "comparison",
+    "direction": "in",
+    "weight": 3
+   },
+   {
+    "other": "Knowledge Discovery in Databases (KDD)",
+    "relation": "compares with",
+    "family": "comparison",
+    "direction": "in",
+    "weight": 2
+   },
+   {
+    "other": "SEMMA",
+    "relation": "compares with",
+    "family": "comparison",
+    "direction": "in",
+    "weight": 2
+   }
+  ],
+  "Work In Progress Limit": [
+   {
+    "other": "Kanban",
+    "relation": "uses",
+    "family": "use",
+    "direction": "in",
+    "weight": 2
+   }
+  ]
+ },
+ "components": [
+  [
+   "Business Understanding",
+   "CRISP-DM",
+   "Capability-Based Iteration",
+   "Daily Scrum",
+   "Data Driven Scrum",
+   "Data Preparation",
+   "Data Understanding",
+   "Deployment",
+   "Development Team",
+   "Evaluation",
+   "Explore",
+   "Feasibility Assessment",
+   "Increment",
+   "Interpret",
+   "Iteration",
+   "Kanban",
+   "Kanban Board",
+   "Knowledge Discovery in Databases (KDD)",
+   "Machine Learning Canvas",
+   "Modeling",
+   "OSEMN",
+   "Obtain",
+   "Process Expert",
+   "Product Backlog",
+   "Product Increment",
+   "Product Owner",
+   "Project Charter",
+   "SEMMA",
+   "Scrub",
+   "Scrum",
+   "Scrum Master",
+   "Sprint",
+   "Sprint Backlog",
+   "Sprint Planning",
+   "Sprint Retrospective",
+   "Sprint Review",
+   "Task Board",
+   "Team Data Science Process (TDSP)",
+   "Waterfall",
+   "Work In Progress Limit"
+  ],
+  [
+   "CRISP-ML(Q)",
+   "Continuous Training",
+   "Data Engineering",
+   "Data Ingestion",
+   "Data Monitoring",
+   "Data Splitting",
+   "Data Wrangling",
+   "Exploration and Validation",
+   "Machine Learning Life Cycle",
+   "Machine Learning Operations (MLOps)",
+   "Model Deployment",
+   "Model Engineering",
+   "Model Evaluation",
+   "Model Governance",
+   "Model Packaging",
+   "Model Performance Degradation",
+   "Model Performance Monitoring",
+   "Model Serving",
+   "Model Testing",
+   "Model Training"
+  ],
+  [
+   "Agile Data Science",
+   "Horizontal Slicing",
+   "Vertical Slicing"
+  ],
+  [
+   "Data Analyst",
+   "Data Scientist",
+   "Software Engineer"
+  ],
+  [
+   "AI Product Manager",
+   "Minimum Viable Product (MVP)"
+  ],
+  [
+   "Ad Hoc Process",
+   "Data Science Life Cycle"
+  ],
+  [
+   "Backlog Management",
+   "User Story"
+  ],
+  [
+   "Black Box Model",
+   "Explainable AI"
+  ],
+  [
+   "Centralized Data Science Consultants",
+   "Decentralized Data Science Team"
+  ],
+  [
+   "Data Product Manager",
+   "Data Product Owner"
+  ],
+  [
+   "Data Science Manager",
+   "People Management"
+  ],
+  [
+   "Data Science Project Failure",
+   "Deployment Gap"
+  ],
+  [
+   "Development Phase",
+   "Research Phase"
+  ]
+ ],
+ "hubs": [
+  {
+   "node": "CRISP-DM",
+   "degree": 16
+  },
+  {
+   "node": "Scrum",
+   "degree": 10
+  },
+  {
+   "node": "Data Driven Scrum",
+   "degree": 7
+  },
+  {
+   "node": "Sprint",
+   "degree": 7
+  },
+  {
+   "node": "Model Engineering",
+   "degree": 6
+  },
+  {
+   "node": "OSEMN",
+   "degree": 6
+  },
+  {
+   "node": "Team Data Science Process (TDSP)",
+   "degree": 6
+  },
+  {
+   "node": "Business Understanding",
+   "degree": 5
+  },
+  {
+   "node": "Data Engineering",
+   "degree": 5
+  },
+  {
+   "node": "SEMMA",
+   "degree": 5
+  },
+  {
+   "node": "Kanban",
+   "degree": 4
+  },
+  {
+   "node": "Machine Learning Operations (MLOps)",
+   "degree": 4
+  },
+  {
+   "node": "Model Deployment",
+   "degree": 4
+  },
+  {
+   "node": "Model Performance Monitoring",
+   "degree": 4
+  },
+  {
+   "node": "Modeling",
+   "degree": 4
+  },
+  {
+   "node": "Data Preparation",
+   "degree": 3
+  },
+  {
+   "node": "Data Understanding",
+   "degree": 3
+  },
+  {
+   "node": "Deployment",
+   "degree": 3
+  },
+  {
+   "node": "Evaluation",
+   "degree": 3
+  },
+  {
+   "node": "Product Owner",
+   "degree": 3
+  }
+ ],
+ "isolated": [
+  "A/B Testing",
+  "AI Ethics",
+  "AI Governance Framework",
+  "AI Life Cycle",
+  "AI Product Owner",
+  "AI Roles",
+  "AI and ML Project Management",
+  "Ad Hoc Data Science",
+  "Agile Artifacts",
+  "Agile Frameworks",
+  "Agile Practices",
+  "Agile and Iterative Methods",
+  "Agile-Waterfall Hybrid",
+  "Analysis Techniques",
+  "Analytics Frameworks",
+  "Analytics Product Manager",
+  "Backlog Item",
+  "Centralized Data Science Team",
+  "Coordination Framework",
+  "Create-Observe-Analyze Cycle",
+  "DIKW Pyramid",
+  "Data Architect",
+  "Data Drift",
+  "Data Driven Scrum Activities",
+  "Data Driven Scrum Artifacts",
+  "Data Driven Scrum Events",
+  "Data Driven Scrum Roles",
+  "Data Engineer",
+  "Data Management",
+  "Data Ownership",
+  "Data Quality",
+  "Data Science Documentation",
+  "Data Science Ethics",
+  "Data Science Metrics",
+  "Data Science Product Manager",
+  "Data Science Project Management",
+  "Data Science Project Manager",
+  "Data Science Project Roadmap",
+  "Data Science Roles",
+  "Data Science Team",
+  "Data Science Tools",
+  "Data Science Workflow",
+  "Data Validity",
+  "Data Visualization Tools",
+  "Delivery Strategies",
+  "Documentation Templates",
+  "Domino Data Science Life Cycle",
+  "Generative AI Project Management",
+  "Generative AI Techniques",
+  "Hybrid Approaches",
+  "Iteration Practices",
+  "Kanban Practices",
+  "Key Performance Indicators (KPIs)",
+  "Knowledge Discovery in Data Science (KDDS)",
+  "Large Language Model",
+  "Life Cycle Concepts",
+  "Life Cycle Models",
+  "Machine Learning Engineer",
+  "Management Roles",
+  "Model Bias",
+  "Model Card",
+  "Model Operations",
+  "Model Performance Metrics",
+  "Model Types",
+  "PRINCE2",
+  "Problem Definition",
+  "Process Maturity",
+  "Process Model Phases",
+  "Process Models",
+  "Product Life Cycle Management",
+  "Product Management",
+  "Product Management Artifacts",
+  "Product Management Practices",
+  "Product Management Roles",
+  "Product Roadmap",
+  "Professional Fields",
+  "Project Deliverables",
+  "Project Management Certifications",
+  "Project Management Practices",
+  "Project Management Professional (PMP)",
+  "Project Management Roles",
+  "Project Manager",
+  "Project Metrics",
+  "Project Outcomes",
+  "Project Planning",
+  "Project Practices",
+  "Project Risk",
+  "Project Risk Management",
+  "Project Roles",
+  "Project Types",
+  "Prompt Engineering",
+  "Quality Assurance",
+  "Regulatory Compliance",
+  "Reproducibility",
+  "Responsible AI",
+  "Risk Management",
+  "Scrum Artifacts",
+  "Scrum Events",
+  "Scrum Roles",
+  "Software Engineering",
+  "Stakeholder Management",
+  "Team Coordination",
+  "Team Practices",
+  "Team Process Categories",
+  "Team Structure",
+  "Teams and Roles",
+  "Value Proposition",
+  "Vector Store Database"
+ ],
+ "stats": {
+  "relations": 93,
+  "connectedConcepts": 84,
+  "isolatedConcepts": 108,
+  "components": 13,
+  "largestComponent": 40,
+  "byFamily": {
+   "use": 31,
+   "comparison": 17,
+   "sequence": 12,
+   "composition": 33
+  },
+  "byVerb": {
+   "produces": 5,
+   "alternative to": 7,
+   "uses": 17,
+   "precedes": 10,
+   "compares with": 10,
+   "has phase": 30,
+   "applies to": 3,
+   "part of": 3,
+   "performed by": 6,
+   "causes": 2
+  }
+ }
+}

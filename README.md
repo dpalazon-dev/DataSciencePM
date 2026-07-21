@@ -33,7 +33,9 @@ knowledge content has been generated yet. That content is produced in two stages
 ```
 knowledge/     # markdown per node, one file per ontology node (WIP)
 knowledge/SCHEMA.md   # the contract every knowledge node follows
-ontology/      # generated ontology graph: nodes + is-a edges (+ typed relations) (WIP)
+ontology/      # generated ontology graph: nodes + is-a edges + typed relations
+scripts/       # repo tooling; build_layers.py solves the layered layout
+viewer/        # SPA for reading the ontology as a navigable hierarchy
 tools/         # dspm bootstrap script and variants (future)
 NOTES.md       # working plan and pending decisions
 ```

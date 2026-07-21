@@ -163,6 +163,25 @@ fases clásicas de CRISP-DM (peso 9-15) junto a doce pasos finos del workflow de
 (peso exactamente 2, solo esos dos documentos). Está en alcance —son fases de ciclo de
 vida— pero es candidato a separar en un `ML Workflow Phases` si al revisar molesta.
 
+## 🔎 FORMA DEL GRAFO DE RELACIONES (2026-07-21)
+
+Descubierto al intentar visualizarlo, vía `scripts/build_relation_graph.py`. Es conocimiento
+sobre la ontología, no sobre el visor:
+
+- **Solo 84 de los 192 conceptos tienen alguna relación tipada.** Los otros 108 existen solo
+  en la taxonomía.
+- **13 componentes conexas**, no una. Las dos mayores **no se tocan jamás**: 40 conceptos
+  alrededor de CRISP-DM y Scrum, y 20 alrededor de CRISP-ML(Q) y el ciclo de vida ML. El
+  corpus de ml-ops.org formó su propia isla — no se enlazó con el material original por
+  ninguna relación tipada. Si se quiere un grafo cohesionado, ahí falta trabajo de inducción.
+- **Grado muy sesgado:** CRISP-DM toca 16, Scrum 10, y 63 de los 84 se quedan en grado 1 o 2.
+- **Solo 19 relaciones cruzan de rama**; las otras 74 se quedan dentro de una.
+
+**Consecuencia de diseño:** esto no es una red navegable. La taxonomía es una jerarquía y se
+lee como árbol; las relaciones son 93 anotaciones mayoritariamente locales, y su forma
+correcta es una tabla. Se descartaron tres intentos de vista de grafo (circle packing,
+capas, ego) antes de aceptarlo.
+
 ## ⏳ PENDIENTE
 
 - **Dos extremos de relación fuera del backbone**, revisados y aceptados: `People Management`

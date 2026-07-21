@@ -1,0 +1,261 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   Design tokens.
+
+   Ink, surfaces and the sequential blue ramp come from the data-viz reference
+   palette. There is deliberately NO categorical branch palette: six top-level
+   hues fail the all-pairs gate (orange/green ΔE 3.2 under protanopia,
+   orange/magenta ΔE 12.9 for normal vision — a hard fail that secondary
+   encoding does not excuse). The tree uses emphasis instead: one accent for the
+   active path, neutral ink for everything else. Branch identity is carried by
+   the node's name and its position, which a tree makes unambiguous.
+--------------------------------------------------------------------------- */
+
+:root {
+  --radius: 0.625rem;
+
+  /* Surfaces & ink — data-viz reference palette, light */
+  --surface-1: #fcfcfb;
+  --page-plane: #f9f9f7;
+  --ink-primary: #0b0b0b;
+  --ink-secondary: #52514e;
+  --ink-muted: #898781;
+  --hairline: #e1e0d9;
+  --rule: #c3c2b7;
+
+  /* Sequential blue ramp — encodes evidence weight (magnitude) */
+  --seq-100: #cde2fb;
+  --seq-250: #86b6ef;
+  --seq-400: #3987e5;
+  --seq-450: #2a78d6;
+  --seq-550: #1c5cab;
+  --seq-700: #0d366b;
+
+  --accent-solid: #2a78d6;
+
+  /* Relation families. Four categorical slots in fixed order — the only count
+     that clears the all-pairs colour-vision gate in both modes. The ten relation
+     verbs fold into these four; the exact verb rides the edge as a label, which
+     is also the relief the sub-3:1 slots require. */
+  --family-composition: #2a78d6;
+  --family-use: #008300;
+  --family-comparison: #e87ba4;
+  --family-sequence: #eda100;
+
+  /* shadcn token surface, mapped onto the palette above.
+     Literal values, not var() chains: Tailwind v4 registers theme variables with
+     @property, and a chained custom property does not survive that resolution —
+     the variable reads correctly while the compiled colour stays on the initial
+     value. Every token below is the same hex as the role it mirrors. */
+  --background: #f9f9f7;
+  --foreground: #0b0b0b;
+  --card: #fcfcfb;
+  --card-foreground: #0b0b0b;
+  --popover: #fcfcfb;
+  --popover-foreground: #0b0b0b;
+  --primary: #2a78d6;
+  --primary-foreground: #ffffff;
+  --secondary: #f0efec;
+  --secondary-foreground: #0b0b0b;
+  --muted: #f0efec;
+  --muted-foreground: #52514e;
+  --accent: #eaf2fd;
+  --accent-foreground: #0d366b;
+  --destructive: #d03b3b;
+  --border: #e1e0d9;
+  --input: #c3c2b7;
+  --ring: #2a78d6;
+  --chart-1: #2a78d6;
+  --chart-2: #3987e5;
+  --chart-3: #86b6ef;
+  --chart-4: #1c5cab;
+  --chart-5: #0d366b;
+  --sidebar: #fcfcfb;
+  --sidebar-foreground: #0b0b0b;
+  --sidebar-primary: #2a78d6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eaf2fd;
+  --sidebar-accent-foreground: #0d366b;
+  --sidebar-border: #e1e0d9;
+  --sidebar-ring: #2a78d6;
+}
+
+.dark {
+  --surface-1: #1a1a19;
+  --page-plane: #0d0d0d;
+  --ink-primary: #ffffff;
+  --ink-secondary: #c3c2b7;
+  --ink-muted: #898781;
+  --hairline: #2c2c2a;
+  --rule: #383835;
+
+  /* Same ramp, stepped for the dark surface — not an automatic flip */
+  --seq-100: #0d366b;
+  --seq-250: #184f95;
+  --seq-400: #2a78d6;
+  --seq-450: #3987e5;
+  --seq-550: #5598e7;
+  --seq-700: #cde2fb;
+
+  --accent-solid: #3987e5;
+
+  /* Same four hues, stepped for the dark surface and validated as a set. */
+  --family-composition: #3987e5;
+  --family-use: #008300;
+  --family-comparison: #d55181;
+  --family-sequence: #c98500;
+
+  --background: #0d0d0d;
+  --foreground: #ffffff;
+  --card: #1a1a19;
+  --card-foreground: #ffffff;
+  --popover: #1a1a19;
+  --popover-foreground: #ffffff;
+  --primary: #3987e5;
+  --primary-foreground: #06121f;
+  --secondary: #232322;
+  --secondary-foreground: #ffffff;
+  --muted: #232322;
+  --muted-foreground: #c3c2b7;
+  --accent: #16283d;
+  --accent-foreground: #cde2fb;
+  --destructive: #e66767;
+  --border: #2c2c2a;
+  --input: #383835;
+  --ring: #3987e5;
+  --chart-1: #3987e5;
+  --chart-2: #2a78d6;
+  --chart-3: #184f95;
+  --chart-4: #5598e7;
+  --chart-5: #cde2fb;
+  --sidebar: #1a1a19;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #3987e5;
+  --sidebar-primary-foreground: #06121f;
+  --sidebar-accent: #16283d;
+  --sidebar-accent-foreground: #cde2fb;
+  --sidebar-border: #2c2c2a;
+  --sidebar-ring: #3987e5;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-surface: var(--surface-1);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-hairline: var(--hairline);
+  --color-rule: var(--rule);
+
+  --color-seq-100: var(--seq-100);
+  --color-seq-250: var(--seq-250);
+  --color-seq-400: var(--seq-400);
+  --color-seq-450: var(--seq-450);
+  --color-seq-550: var(--seq-550);
+  --color-seq-700: var(--seq-700);
+
+  --color-family-composition: var(--family-composition);
+  --color-family-use: var(--family-use);
+  --color-family-comparison: var(--family-comparison);
+  --color-family-sequence: var(--family-sequence);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: 'Geist Variable', sans-serif;
+
+  --font-heading: var(--font-sans);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-sidebar-border: var(--sidebar-border);
+
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+
+  --color-sidebar-accent: var(--sidebar-accent);
+
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+
+  --color-sidebar-primary: var(--sidebar-primary);
+
+  --color-sidebar-foreground: var(--sidebar-foreground);
+
+  --color-sidebar: var(--sidebar);
+
+  --color-chart-5: var(--chart-5);
+
+  --color-chart-4: var(--chart-4);
+
+  --color-chart-3: var(--chart-3);
+
+  --color-chart-2: var(--chart-2);
+
+  --color-chart-1: var(--chart-1);
+
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  --radius-3xl: calc(var(--radius) * 2.2);
+
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  /* Painted on <html>, which is where the theme class lives, and inherited down.
+     Setting it on <body> instead leaves the element resolving the token against
+     the wrong scope, so the theme toggle updates the variables but not the page. */
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background-color: inherit;
+    color: inherit;
+  }
+  /* Tabular figures only where columns must align vertically. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
