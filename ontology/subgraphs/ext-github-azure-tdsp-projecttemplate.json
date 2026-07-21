@@ -1,0 +1,33 @@
+{
+  "doc_id": "ext-github-azure-tdsp-projecttemplate",
+  "source": "https://github.com/Azure/Azure-TDSP-ProjectTemplate",
+  "leaf_concepts": [
+    "Team Data Science Process (TDSP)",
+    "Project Charter",
+    "Exit Report",
+    "Artifact Templates",
+    "Standard Project Structure",
+    "Proof of Concept (PoC)",
+    "Proof of Value (PoV)"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "Team Data Science Process (TDSP)"],
+    ["Data Science Project Management", "Project Practices", "Project Deliverables", "Project Charter"],
+    ["Data Science Project Management", "Project Practices", "Project Deliverables", "Exit Report"],
+    ["Data Science Project Management", "Project Practices", "Project Deliverables", "Artifact Templates"],
+    ["Data Science Project Management", "Project Practices", "Project Management Practices", "Standard Project Structure"],
+    ["Data Science Project Management", "Project Practices", "Project Types", "Proof of Concept (PoC)"],
+    ["Data Science Project Management", "Project Practices", "Project Types", "Proof of Value (PoV)"]
+  ],
+  "relations": [
+    {"head": "Team Data Science Process (TDSP)", "relation": "uses", "tail": "Standard Project Structure"},
+    {"head": "Team Data Science Process (TDSP)", "relation": "uses", "tail": "Artifact Templates"},
+    {"head": "Team Data Science Process (TDSP)", "relation": "produces", "tail": "Project Charter"},
+    {"head": "Team Data Science Process (TDSP)", "relation": "produces", "tail": "Exit Report"},
+    {"head": "Project Charter", "relation": "precedes", "tail": "Exit Report"},
+    {"head": "Proof of Concept (PoC)", "relation": "requires", "tail": "Project Charter"},
+    {"head": "Proof of Concept (PoC)", "relation": "requires", "tail": "Exit Report"},
+    {"head": "Proof of Value (PoV)", "relation": "requires", "tail": "Project Charter"},
+    {"head": "Proof of Value (PoV)", "relation": "requires", "tail": "Exit Report"}
+  ]
+}

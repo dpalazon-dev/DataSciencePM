@@ -25,27 +25,34 @@
     "Black Box Model",
     "Business Understanding",
     "CRISP-DM",
+    "CRISP-ML(Q)",
     "Capability-Based Iteration",
     "Centralized Data Science Consultants",
     "Centralized Data Science Team",
+    "Continuous Training",
     "Coordination Framework",
     "Create-Observe-Analyze Cycle",
     "DIKW Pyramid",
     "Daily Scrum",
     "Data Analyst",
     "Data Architect",
+    "Data Drift",
     "Data Driven Scrum",
     "Data Driven Scrum Activities",
     "Data Driven Scrum Artifacts",
     "Data Driven Scrum Events",
     "Data Driven Scrum Roles",
     "Data Engineer",
+    "Data Engineering",
+    "Data Ingestion",
     "Data Management",
     "Data Monitoring",
     "Data Ownership",
     "Data Preparation",
     "Data Product Manager",
     "Data Product Owner",
+    "Data Quality",
+    "Data Science Documentation",
     "Data Science Ethics",
     "Data Science Life Cycle",
     "Data Science Manager",
@@ -60,18 +67,24 @@
     "Data Science Tools",
     "Data Science Workflow",
     "Data Scientist",
+    "Data Splitting",
     "Data Understanding",
     "Data Validity",
     "Data Visualization Tools",
+    "Data Wrangling",
     "Decentralized Data Science Team",
     "Delivery Strategies",
     "Deployment",
+    "Deployment Gap",
     "Development Phase",
     "Development Team",
+    "Documentation Templates",
     "Domino Data Science Life Cycle",
     "Evaluation",
     "Explainable AI",
+    "Exploration and Validation",
     "Explore",
+    "Feasibility Assessment",
     "Generative AI Project Management",
     "Generative AI Techniques",
     "Horizontal Slicing",
@@ -83,21 +96,32 @@
     "Kanban",
     "Kanban Board",
     "Kanban Practices",
+    "Key Performance Indicators (KPIs)",
     "Knowledge Discovery in Data Science (KDDS)",
     "Knowledge Discovery in Databases (KDD)",
     "Large Language Model",
     "Life Cycle Concepts",
     "Life Cycle Models",
+    "Machine Learning Canvas",
     "Machine Learning Engineer",
     "Machine Learning Life Cycle",
     "Machine Learning Operations (MLOps)",
     "Management Roles",
     "Minimum Viable Product (MVP)",
     "Model Bias",
+    "Model Card",
+    "Model Deployment",
+    "Model Engineering",
     "Model Evaluation",
+    "Model Governance",
     "Model Operations",
+    "Model Packaging",
+    "Model Performance Degradation",
     "Model Performance Metrics",
     "Model Performance Monitoring",
+    "Model Serving",
+    "Model Testing",
+    "Model Training",
     "Model Types",
     "Modeling",
     "OSEMN",
@@ -119,6 +143,7 @@
     "Product Owner",
     "Product Roadmap",
     "Professional Fields",
+    "Project Charter",
     "Project Deliverables",
     "Project Management Certifications",
     "Project Management Practices",
@@ -134,6 +159,9 @@
     "Project Roles",
     "Project Types",
     "Prompt Engineering",
+    "Quality Assurance",
+    "Regulatory Compliance",
+    "Reproducibility",
     "Research Phase",
     "Responsible AI",
     "Risk Management",
@@ -160,6 +188,7 @@
     "Team Structure",
     "Teams and Roles",
     "User Story",
+    "Value Proposition",
     "Vector Store Database",
     "Vertical Slicing",
     "Waterfall",
@@ -194,17 +223,17 @@
     {
       "parent": "AI and ML Project Management",
       "child": "Machine Learning Operations (MLOps)",
-      "weight": 8
+      "weight": 15
     },
     {
       "parent": "AI and ML Project Management",
       "child": "Model Evaluation",
-      "weight": 2
+      "weight": 7
     },
     {
       "parent": "AI and ML Project Management",
       "child": "Model Operations",
-      "weight": 2
+      "weight": 3
     },
     {
       "parent": "AI and ML Project Management",
@@ -214,7 +243,7 @@
     {
       "parent": "AI and ML Project Management",
       "child": "Responsible AI",
-      "weight": 4
+      "weight": 6
     },
     {
       "parent": "Agile Artifacts",
@@ -274,7 +303,7 @@
     {
       "parent": "Agile and Iterative Methods",
       "child": "Agile Practices",
-      "weight": 15
+      "weight": 16
     },
     {
       "parent": "Agile and Iterative Methods",
@@ -367,6 +396,16 @@
       "weight": 2
     },
     {
+      "parent": "Data Management",
+      "child": "Data Drift",
+      "weight": 2
+    },
+    {
+      "parent": "Data Management",
+      "child": "Data Quality",
+      "weight": 3
+    },
+    {
       "parent": "Data Science Ethics",
       "child": "Data Ownership",
       "weight": 2
@@ -389,32 +428,32 @@
     {
       "parent": "Data Science Project Management",
       "child": "AI and ML Project Management",
-      "weight": 21
+      "weight": 29
     },
     {
       "parent": "Data Science Project Management",
       "child": "Agile and Iterative Methods",
-      "weight": 45
+      "weight": 46
     },
     {
       "parent": "Data Science Project Management",
       "child": "Life Cycle Models",
-      "weight": 43
+      "weight": 52
     },
     {
       "parent": "Data Science Project Management",
       "child": "Product Management",
-      "weight": 13
+      "weight": 15
     },
     {
       "parent": "Data Science Project Management",
       "child": "Project Practices",
-      "weight": 49
+      "weight": 56
     },
     {
       "parent": "Data Science Project Management",
       "child": "Teams and Roles",
-      "weight": 36
+      "weight": 37
     },
     {
       "parent": "Data Science Roles",
@@ -477,6 +516,11 @@
       "weight": 2
     },
     {
+      "parent": "Documentation Templates",
+      "child": "Model Card",
+      "weight": 2
+    },
+    {
       "parent": "Generative AI Techniques",
       "child": "Large Language Model",
       "weight": 2
@@ -514,12 +558,12 @@
     {
       "parent": "Life Cycle Concepts",
       "child": "Data Science Workflow",
-      "weight": 2
+      "weight": 3
     },
     {
       "parent": "Life Cycle Concepts",
       "child": "Machine Learning Life Cycle",
-      "weight": 2
+      "weight": 6
     },
     {
       "parent": "Life Cycle Models",
@@ -534,7 +578,7 @@
     {
       "parent": "Life Cycle Models",
       "child": "Life Cycle Concepts",
-      "weight": 11
+      "weight": 15
     },
     {
       "parent": "Life Cycle Models",
@@ -544,22 +588,37 @@
     {
       "parent": "Life Cycle Models",
       "child": "Process Model Phases",
-      "weight": 24
+      "weight": 29
     },
     {
       "parent": "Life Cycle Models",
       "child": "Process Models",
-      "weight": 36
+      "weight": 41
+    },
+    {
+      "parent": "Machine Learning Operations (MLOps)",
+      "child": "Continuous Training",
+      "weight": 3
     },
     {
       "parent": "Machine Learning Operations (MLOps)",
       "child": "Data Monitoring",
-      "weight": 2
+      "weight": 5
+    },
+    {
+      "parent": "Machine Learning Operations (MLOps)",
+      "child": "Model Governance",
+      "weight": 3
+    },
+    {
+      "parent": "Machine Learning Operations (MLOps)",
+      "child": "Model Performance Degradation",
+      "weight": 3
     },
     {
       "parent": "Machine Learning Operations (MLOps)",
       "child": "Model Performance Monitoring",
-      "weight": 2
+      "weight": 8
     },
     {
       "parent": "Management Roles",
@@ -569,7 +628,7 @@
     {
       "parent": "Model Evaluation",
       "child": "A/B Testing",
-      "weight": 2
+      "weight": 4
     },
     {
       "parent": "Model Types",
@@ -584,22 +643,42 @@
     {
       "parent": "Process Model Phases",
       "child": "Business Understanding",
-      "weight": 12
+      "weight": 14
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Data Engineering",
+      "weight": 2
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Data Ingestion",
+      "weight": 2
     },
     {
       "parent": "Process Model Phases",
       "child": "Data Preparation",
-      "weight": 11
+      "weight": 12
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Data Splitting",
+      "weight": 2
     },
     {
       "parent": "Process Model Phases",
       "child": "Data Understanding",
-      "weight": 8
+      "weight": 9
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Data Wrangling",
+      "weight": 2
     },
     {
       "parent": "Process Model Phases",
       "child": "Deployment",
-      "weight": 14
+      "weight": 15
     },
     {
       "parent": "Process Model Phases",
@@ -609,7 +688,12 @@
     {
       "parent": "Process Model Phases",
       "child": "Evaluation",
-      "weight": 10
+      "weight": 11
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Exploration and Validation",
+      "weight": 2
     },
     {
       "parent": "Process Model Phases",
@@ -623,8 +707,38 @@
     },
     {
       "parent": "Process Model Phases",
+      "child": "Model Deployment",
+      "weight": 2
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Model Engineering",
+      "weight": 2
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Model Packaging",
+      "weight": 2
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Model Serving",
+      "weight": 2
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Model Testing",
+      "weight": 2
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Model Training",
+      "weight": 2
+    },
+    {
+      "parent": "Process Model Phases",
       "child": "Modeling",
-      "weight": 14
+      "weight": 15
     },
     {
       "parent": "Process Model Phases",
@@ -634,7 +748,7 @@
     {
       "parent": "Process Model Phases",
       "child": "Problem Definition",
-      "weight": 2
+      "weight": 3
     },
     {
       "parent": "Process Model Phases",
@@ -655,6 +769,11 @@
       "parent": "Process Models",
       "child": "CRISP-DM",
       "weight": 28
+    },
+    {
+      "parent": "Process Models",
+      "child": "CRISP-ML(Q)",
+      "weight": 3
     },
     {
       "parent": "Process Models",
@@ -689,7 +808,7 @@
     {
       "parent": "Process Models",
       "child": "Team Data Science Process (TDSP)",
-      "weight": 10
+      "weight": 11
     },
     {
       "parent": "Process Models",
@@ -709,7 +828,7 @@
     {
       "parent": "Product Management",
       "child": "Product Management Practices",
-      "weight": 5
+      "weight": 7
     },
     {
       "parent": "Product Management",
@@ -735,6 +854,11 @@
       "parent": "Product Management Practices",
       "child": "Product Roadmap",
       "weight": 4
+    },
+    {
+      "parent": "Product Management Practices",
+      "child": "Value Proposition",
+      "weight": 2
     },
     {
       "parent": "Product Management Roles",
@@ -772,6 +896,11 @@
       "weight": 2
     },
     {
+      "parent": "Project Deliverables",
+      "child": "Project Charter",
+      "weight": 2
+    },
+    {
       "parent": "Project Management Certifications",
       "child": "PRINCE2",
       "weight": 2
@@ -784,12 +913,12 @@
     {
       "parent": "Project Management Practices",
       "child": "Risk Management",
-      "weight": 2
+      "weight": 3
     },
     {
       "parent": "Project Management Practices",
       "child": "Stakeholder Management",
-      "weight": 3
+      "weight": 4
     },
     {
       "parent": "Project Management Roles",
@@ -797,13 +926,28 @@
       "weight": 3
     },
     {
+      "parent": "Project Metrics",
+      "child": "Key Performance Indicators (KPIs)",
+      "weight": 2
+    },
+    {
       "parent": "Project Outcomes",
       "child": "Data Science Project Failure",
-      "weight": 2
+      "weight": 3
     },
     {
       "parent": "Project Planning",
       "child": "Data Science Project Roadmap",
+      "weight": 3
+    },
+    {
+      "parent": "Project Planning",
+      "child": "Feasibility Assessment",
+      "weight": 2
+    },
+    {
+      "parent": "Project Planning",
+      "child": "Machine Learning Canvas",
       "weight": 3
     },
     {
@@ -814,7 +958,12 @@
     {
       "parent": "Project Practices",
       "child": "Data Management",
-      "weight": 2
+      "weight": 6
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Data Science Documentation",
+      "weight": 3
     },
     {
       "parent": "Project Practices",
@@ -838,43 +987,48 @@
     },
     {
       "parent": "Project Practices",
+      "child": "Documentation Templates",
+      "weight": 2
+    },
+    {
+      "parent": "Project Practices",
       "child": "Model Operations",
       "weight": 2
     },
     {
       "parent": "Project Practices",
       "child": "Process Maturity",
-      "weight": 2
+      "weight": 4
     },
     {
       "parent": "Project Practices",
       "child": "Project Deliverables",
-      "weight": 2
+      "weight": 4
     },
     {
       "parent": "Project Practices",
       "child": "Project Management Practices",
-      "weight": 3
+      "weight": 6
     },
     {
       "parent": "Project Practices",
       "child": "Project Metrics",
-      "weight": 2
+      "weight": 4
     },
     {
       "parent": "Project Practices",
       "child": "Project Outcomes",
-      "weight": 2
+      "weight": 3
     },
     {
       "parent": "Project Practices",
       "child": "Project Planning",
-      "weight": 5
+      "weight": 8
     },
     {
       "parent": "Project Practices",
       "child": "Project Risk",
-      "weight": 3
+      "weight": 6
     },
     {
       "parent": "Project Practices",
@@ -884,7 +1038,17 @@
     {
       "parent": "Project Practices",
       "child": "Project Types",
-      "weight": 2
+      "weight": 3
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Quality Assurance",
+      "weight": 3
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Reproducibility",
+      "weight": 3
     },
     {
       "parent": "Project Practices",
@@ -897,8 +1061,18 @@
       "weight": 2
     },
     {
+      "parent": "Project Risk",
+      "child": "Deployment Gap",
+      "weight": 2
+    },
+    {
       "parent": "Project Roles",
       "child": "Data Science Project Manager",
+      "weight": 2
+    },
+    {
+      "parent": "Quality Assurance",
+      "child": "Regulatory Compliance",
       "weight": 2
     },
     {
@@ -909,7 +1083,7 @@
     {
       "parent": "Responsible AI",
       "child": "Explainable AI",
-      "weight": 2
+      "weight": 4
     },
     {
       "parent": "Scrum Artifacts",
@@ -1014,7 +1188,7 @@
     {
       "parent": "Teams and Roles",
       "child": "Professional Fields",
-      "weight": 3
+      "weight": 4
     },
     {
       "parent": "Teams and Roles",
@@ -1071,7 +1245,13 @@
       "head": "Business Understanding",
       "relation": "precedes",
       "tail": "Data Understanding",
-      "weight": 3
+      "weight": 4
+    },
+    {
+      "head": "Business Understanding",
+      "relation": "uses",
+      "tail": "Machine Learning Canvas",
+      "weight": 2
     },
     {
       "head": "CRISP-DM",
@@ -1140,6 +1320,12 @@
       "weight": 2
     },
     {
+      "head": "CRISP-ML(Q)",
+      "relation": "applies to",
+      "tail": "Machine Learning Life Cycle",
+      "weight": 3
+    },
+    {
       "head": "Capability-Based Iteration",
       "relation": "part of",
       "tail": "Product Increment",
@@ -1194,10 +1380,40 @@
       "weight": 2
     },
     {
+      "head": "Data Engineering",
+      "relation": "has phase",
+      "tail": "Data Ingestion",
+      "weight": 2
+    },
+    {
+      "head": "Data Engineering",
+      "relation": "has phase",
+      "tail": "Data Splitting",
+      "weight": 2
+    },
+    {
+      "head": "Data Engineering",
+      "relation": "has phase",
+      "tail": "Data Wrangling",
+      "weight": 2
+    },
+    {
+      "head": "Data Engineering",
+      "relation": "has phase",
+      "tail": "Exploration and Validation",
+      "weight": 2
+    },
+    {
+      "head": "Data Engineering",
+      "relation": "precedes",
+      "tail": "Model Engineering",
+      "weight": 2
+    },
+    {
       "head": "Data Preparation",
       "relation": "precedes",
       "tail": "Modeling",
-      "weight": 3
+      "weight": 4
     },
     {
       "head": "Data Product Manager",
@@ -1215,18 +1431,30 @@
       "head": "Data Understanding",
       "relation": "precedes",
       "tail": "Data Preparation",
-      "weight": 3
+      "weight": 4
+    },
+    {
+      "head": "Deployment Gap",
+      "relation": "causes",
+      "tail": "Data Science Project Failure",
+      "weight": 2
     },
     {
       "head": "Evaluation",
       "relation": "precedes",
       "tail": "Deployment",
-      "weight": 4
+      "weight": 5
     },
     {
       "head": "Explainable AI",
       "relation": "applies to",
       "tail": "Black Box Model",
+      "weight": 2
+    },
+    {
+      "head": "Feasibility Assessment",
+      "relation": "part of",
+      "tail": "Business Understanding",
       "weight": 2
     },
     {
@@ -1254,10 +1482,94 @@
       "weight": 2
     },
     {
+      "head": "Machine Learning Life Cycle",
+      "relation": "has phase",
+      "tail": "Model Deployment",
+      "weight": 2
+    },
+    {
+      "head": "Machine Learning Operations (MLOps)",
+      "relation": "uses",
+      "tail": "Continuous Training",
+      "weight": 3
+    },
+    {
+      "head": "Machine Learning Operations (MLOps)",
+      "relation": "uses",
+      "tail": "Data Monitoring",
+      "weight": 3
+    },
+    {
+      "head": "Machine Learning Operations (MLOps)",
+      "relation": "uses",
+      "tail": "Model Performance Monitoring",
+      "weight": 2
+    },
+    {
+      "head": "Model Deployment",
+      "relation": "has phase",
+      "tail": "Model Performance Monitoring",
+      "weight": 2
+    },
+    {
+      "head": "Model Deployment",
+      "relation": "has phase",
+      "tail": "Model Serving",
+      "weight": 2
+    },
+    {
+      "head": "Model Engineering",
+      "relation": "has phase",
+      "tail": "Model Evaluation",
+      "weight": 2
+    },
+    {
+      "head": "Model Engineering",
+      "relation": "has phase",
+      "tail": "Model Packaging",
+      "weight": 2
+    },
+    {
+      "head": "Model Engineering",
+      "relation": "has phase",
+      "tail": "Model Testing",
+      "weight": 2
+    },
+    {
+      "head": "Model Engineering",
+      "relation": "has phase",
+      "tail": "Model Training",
+      "weight": 2
+    },
+    {
+      "head": "Model Engineering",
+      "relation": "precedes",
+      "tail": "Model Deployment",
+      "weight": 2
+    },
+    {
+      "head": "Model Governance",
+      "relation": "part of",
+      "tail": "Machine Learning Operations (MLOps)",
+      "weight": 2
+    },
+    {
+      "head": "Model Performance Monitoring",
+      "relation": "applies to",
+      "tail": "Model Performance Degradation",
+      "weight": 2
+    },
+    {
+      "head": "Model Performance Monitoring",
+      "relation": "causes",
+      "tail": "Model Training",
+      "weight": 2
+    },
+    {
       "head": "Modeling",
       "relation": "precedes",
       "tail": "Evaluation",
-      "weight": 3
+      "weight": 4
     },
     {
       "head": "OSEMN",
@@ -1441,6 +1753,12 @@
     },
     {
       "head": "Team Data Science Process (TDSP)",
+      "relation": "produces",
+      "tail": "Project Charter",
+      "weight": 2
+    },
+    {
+      "head": "Team Data Science Process (TDSP)",
       "relation": "uses",
       "tail": "CRISP-DM",
       "weight": 2
@@ -1466,18 +1784,18 @@
     "min_rel_weight": 2
   },
   "stats": {
-    "n_subgraphs": 74,
-    "nodes_raw": 559,
-    "edges_raw": 650,
-    "relations_raw": 750,
-    "nodes_final": 163,
-    "edges_final": 175,
+    "n_subgraphs": 83,
+    "nodes_raw": 601,
+    "edges_raw": 697,
+    "relations_raw": 852,
+    "nodes_final": 192,
+    "edges_final": 204,
     "has_cycles": false,
     "example_cycle": null,
     "roots_detected": [
       "Data Science Project Management"
     ],
-    "relations_final": 69,
+    "relations_final": 93,
     "relation_endpoints_off_backbone": [
       "People Management",
       "Software Engineer"

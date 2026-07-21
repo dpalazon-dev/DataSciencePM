@@ -1,0 +1,51 @@
+{
+  "doc_id": "ext-ml-ops-mlops-principles",
+  "source": "https://ml-ops.org/content/mlops-principles",
+  "leaf_concepts": [
+    "Designing the ML-Powered Application",
+    "ML Experimentation and Development",
+    "ML Operations",
+    "Continuous Training",
+    "Model Performance Monitoring",
+    "Data Monitoring",
+    "Reproducibility",
+    "Iterative-Incremental Development",
+    "Manual Process",
+    "ML Pipeline Automation",
+    "CI/CD Pipeline Automation",
+    "ML Test Score",
+    "Technical Debt"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Designing the ML-Powered Application"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "ML Experimentation and Development"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "ML Operations"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations (MLOps)", "Continuous Training"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations (MLOps)", "Model Performance Monitoring"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations (MLOps)", "Data Monitoring"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations (MLOps)", "Reproducibility"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Practices", "Iterative-Incremental Development"],
+    ["Data Science Project Management", "Project Practices", "Process Maturity", "Manual Process"],
+    ["Data Science Project Management", "Project Practices", "Process Maturity", "ML Pipeline Automation"],
+    ["Data Science Project Management", "Project Practices", "Process Maturity", "CI/CD Pipeline Automation"],
+    ["Data Science Project Management", "Project Practices", "Process Maturity", "ML Test Score"],
+    ["Data Science Project Management", "Project Practices", "Project Risk", "Technical Debt"]
+  ],
+  "relations": [
+    {"head": "Machine Learning Operations (MLOps)", "relation": "has phase", "tail": "Designing the ML-Powered Application"},
+    {"head": "Machine Learning Operations (MLOps)", "relation": "has phase", "tail": "ML Experimentation and Development"},
+    {"head": "Machine Learning Operations (MLOps)", "relation": "has phase", "tail": "ML Operations"},
+    {"head": "Designing the ML-Powered Application", "relation": "precedes", "tail": "ML Experimentation and Development"},
+    {"head": "ML Experimentation and Development", "relation": "precedes", "tail": "ML Operations"},
+    {"head": "Machine Learning Operations (MLOps)", "relation": "uses", "tail": "Iterative-Incremental Development"},
+    {"head": "Machine Learning Operations (MLOps)", "relation": "uses", "tail": "Continuous Training"},
+    {"head": "Machine Learning Operations (MLOps)", "relation": "uses", "tail": "Model Performance Monitoring"},
+    {"head": "Machine Learning Operations (MLOps)", "relation": "uses", "tail": "Data Monitoring"},
+    {"head": "Machine Learning Operations (MLOps)", "relation": "requires", "tail": "Reproducibility"},
+    {"head": "Machine Learning Operations (MLOps)", "relation": "applies to", "tail": "Technical Debt"},
+    {"head": "Manual Process", "relation": "precedes", "tail": "ML Pipeline Automation"},
+    {"head": "ML Pipeline Automation", "relation": "precedes", "tail": "CI/CD Pipeline Automation"},
+    {"head": "Model Performance Monitoring", "relation": "causes", "tail": "Continuous Training"},
+    {"head": "ML Test Score", "relation": "applies to", "tail": "ML Operations"}
+  ]
+}

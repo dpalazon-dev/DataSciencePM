@@ -1,0 +1,37 @@
+{
+  "doc_id": "ext-ml-ops-motivation",
+  "source": "https://ml-ops.org/content/motivation",
+  "leaf_concepts": [
+    "Machine Learning Operations (MLOps)",
+    "DevOps",
+    "Machine Learning Engineering",
+    "Deployment Gap",
+    "Model Decay",
+    "Locality",
+    "Changing Anything Changes Everything",
+    "Data Quality",
+    "Data Science Project Failure",
+    "Stakeholder Management"
+  ],
+  "paths": [
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations (MLOps)"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "DevOps"],
+    ["Data Science Project Management", "Teams and Roles", "Professional Fields", "Machine Learning Engineering"],
+    ["Data Science Project Management", "Project Practices", "Project Risk", "Deployment Gap"],
+    ["Data Science Project Management", "Project Practices", "Project Risk", "Model Decay"],
+    ["Data Science Project Management", "Project Practices", "Project Risk", "Locality"],
+    ["Data Science Project Management", "Project Practices", "Project Risk", "Changing Anything Changes Everything"],
+    ["Data Science Project Management", "Project Practices", "Data Management", "Data Quality"],
+    ["Data Science Project Management", "Project Practices", "Project Outcomes", "Data Science Project Failure"],
+    ["Data Science Project Management", "Project Practices", "Project Management Practices", "Stakeholder Management"]
+  ],
+  "relations": [
+    {"head": "Machine Learning Operations (MLOps)", "relation": "uses", "tail": "DevOps"},
+    {"head": "Machine Learning Operations (MLOps)", "relation": "alternative to", "tail": "Machine Learning Engineering"},
+    {"head": "Machine Learning Operations (MLOps)", "relation": "applies to", "tail": "Deployment Gap"},
+    {"head": "Deployment Gap", "relation": "causes", "tail": "Data Science Project Failure"},
+    {"head": "Changing Anything Changes Everything", "relation": "causes", "tail": "Deployment Gap"},
+    {"head": "Deployment Gap", "relation": "requires", "tail": "Stakeholder Management"},
+    {"head": "Data Quality", "relation": "applies to", "tail": "Model Decay"}
+  ]
+}

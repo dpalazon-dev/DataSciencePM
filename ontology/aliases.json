@@ -36,5 +36,9 @@
   "Data Science Team Roles": "Data Science Roles",
   "Domino Data Labs Life Cycle": "Domino Data Science Life Cycle",
   "Ethics and Responsibility": "Data Science Ethics",
-  "Model": "Modeling"
+  "Model": "Modeling",
+
+  "Proof of Concept": "Proof of Concept (PoC)",
+  "Project Artifacts": "Project Deliverables",
+  "Project Failure Causes": "Project Risk"
 }

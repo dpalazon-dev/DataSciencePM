@@ -96,8 +96,8 @@ cero extremos de relación fuera del backbone.
   `Centralized Data Science Consultants`, `PRINCE2` y `PMP`, y consolidaron los 10 roles de
   datos, antes partidos entre `Data Science Roles` y `Data Science Team Roles`.
 
-**Fase 3.** `--min-weight 2 --relations --min-rel-weight 2` → **163 nodos, 175 aristas is-a,
-69 relaciones tipadas**.
+**Fase 3.** `--min-weight 2 --relations --min-rel-weight 2` → **192 nodos, 204 aristas is-a,
+93 relaciones tipadas** (tras integrar el tercer export; antes de él eran 163/175/69).
 
 Elección de poda **por cobertura documental, no por número de nodos**: con `min-weight 2`
 ningún artículo del corpus se queda sin un concepto donde alojar su contenido (0/74);
@@ -118,6 +118,50 @@ ronda 2.
 `relation_aliases.json`: 895 de 906 triples usaron ya las 9 etiquetas preferidas. Las 5
 acuñadas (`causes`, `requires`, `also known as`, `extends`, `prevents`) NO se fusionaron —
 `causes`/`prevents` son opuestas y `requires`/`extends` son distintas de `uses`.
+
+## 📥 TERCER EXPORT — integración quirúrgica (2026-07-21)
+
+`...10-10-03-667.csv`, 371 filas. **Alcance confirmado por el usuario: gestión de proyectos,
+metodologías, ciclos de vida y frameworks.** NO es una enciclopedia de MLOps ni de tooling.
+
+Integrado **por lista blanca explícita** (no por filtro de ruido: con material tan
+heterogéneo, enumerar lo que entra es más seguro que enumerar lo que sale):
+
+| Dominio | Filas | Integradas |
+|---|---|---|
+| `ml-ops.org` | 9 | **8** (la raíz es página índice) |
+| `github.com` | 194 | **1** (README de `Azure-TDSP-ProjectTemplate`) |
+| `domino.ai` | 95 | 0 — blog de vendor |
+| `mlops.community` | 73 | 0 — buena parte fuera de dominio |
+
+Descartadas 403 filas. Las 194 de GitHub son la **interfaz web** del repo: listados de
+directorio por SHA de commit, páginas de commit, PRs. `awesome-mlops` (78k chars) es una
+lista de enlaces: induciría un concepto por herramienta enlazada.
+
+Corpus **74 → 88 documentos** (83 agregables). Si se hubiera integrado todo lo no-ruido,
+datascience-pm.com habría caído del 93% al 18% del corpus y la ontología habría dejado de
+ser de gestión de proyectos.
+
+**Restricción de alcance en el briefing de inducción.** Se dio a los agentes lista explícita
+de lo que descartar por la regla "None": herramientas y vendors (MLflow, Kubeflow,
+SageMaker), librerías, mecánica de despliegue, arquitecturas de modelo, formatos de
+serialización. Sin ella, ml-ops.org habría metido una enciclopedia de tooling.
+
+⚠️ **Bug corregido en la preparación del corpus.** El recorte de bibliografía cortaba en
+cualquier cabecera «Further reading», y ml-ops.org las usa como recuadro DENTRO de cada
+sección. Se había comido 17k chars —media página— de `three-levels-of-ml-software`. Ahora
+exige cabecera de nivel 1-3 **y** posición en el último 40% del documento.
+
+**Fase 2, ronda 3:** `Proof of Concept` → `(PoC)`; `Project Artifacts` → `Project
+Deliverables` (tenía un único hijo, mismo padre, mismo referente); `Project Failure Causes`
+→ `Project Risk` (hijos intercambiables, 5 docs vs 1). Rescataron `Project Charter` y
+`Deployment Gap`. **No aparecieron sinónimos de categoría nuevos**: dar el vocabulario
+canónico en el briefing previno el problema en origen, en vez de arreglarlo después.
+
+⚠️ **`Process Model Phases` tiene ahora 24 hijos con dos granularidades mezcladas:** las
+fases clásicas de CRISP-DM (peso 9-15) junto a doce pasos finos del workflow de ml-ops.org
+(peso exactamente 2, solo esos dos documentos). Está en alcance —son fases de ciclo de
+vida— pero es candidato a separar en un `ML Workflow Phases` si al revisar molesta.
 
 ## ⏳ PENDIENTE
 

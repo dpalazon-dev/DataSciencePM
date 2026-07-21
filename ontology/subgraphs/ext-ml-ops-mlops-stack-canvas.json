@@ -1,0 +1,51 @@
+{
+  "doc_id": "ext-ml-ops-mlops-stack-canvas",
+  "source": "https://ml-ops.org/content/mlops-stack-canvas",
+  "leaf_concepts": [
+    "Machine Learning Operations (MLOps)",
+    "MLOps Stack Canvas",
+    "Continuous Training",
+    "Model Performance Monitoring",
+    "Data Monitoring",
+    "Model Governance",
+    "CRISP-ML(Q)",
+    "Machine Learning Life Cycle",
+    "AI Readiness",
+    "Machine Learning Canvas",
+    "Architecture Decision Record",
+    "Data Drift",
+    "Value Proposition"
+  ],
+  "paths": [
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations (MLOps)"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations (MLOps)", "MLOps Stack Canvas"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations (MLOps)", "Continuous Training"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations (MLOps)", "Model Performance Monitoring"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations (MLOps)", "Data Monitoring"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations (MLOps)", "Model Governance"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "CRISP-ML(Q)"],
+    ["Data Science Project Management", "Life Cycle Models", "Life Cycle Concepts", "Machine Learning Life Cycle"],
+    ["Data Science Project Management", "Project Practices", "Process Maturity", "AI Readiness"],
+    ["Data Science Project Management", "Project Practices", "Project Planning", "Machine Learning Canvas"],
+    ["Data Science Project Management", "Project Practices", "Data Science Documentation", "Architecture Decision Record"],
+    ["Data Science Project Management", "Project Practices", "Data Management", "Data Drift"],
+    ["Data Science Project Management", "Product Management", "Product Management Practices", "Value Proposition"]
+  ],
+  "relations": [
+    {"head": "MLOps Stack Canvas", "relation": "applies to", "tail": "Machine Learning Operations (MLOps)"},
+    {"head": "MLOps Stack Canvas", "relation": "applies to", "tail": "CRISP-ML(Q)"},
+    {"head": "MLOps Stack Canvas", "relation": "produces", "tail": "Architecture Decision Record"},
+    {"head": "MLOps Stack Canvas", "relation": "requires", "tail": "AI Readiness"},
+    {"head": "Value Proposition", "relation": "part of", "tail": "MLOps Stack Canvas"},
+    {"head": "Machine Learning Canvas", "relation": "produces", "tail": "Value Proposition"},
+    {"head": "Machine Learning Canvas", "relation": "applies to", "tail": "CRISP-ML(Q)"},
+    {"head": "Model Governance", "relation": "part of", "tail": "Machine Learning Operations (MLOps)"},
+    {"head": "Machine Learning Operations (MLOps)", "relation": "uses", "tail": "Continuous Training"},
+    {"head": "Machine Learning Operations (MLOps)", "relation": "uses", "tail": "Model Performance Monitoring"},
+    {"head": "Machine Learning Operations (MLOps)", "relation": "uses", "tail": "Data Monitoring"},
+    {"head": "Data Monitoring", "relation": "applies to", "tail": "Data Drift"},
+    {"head": "Data Drift", "relation": "causes", "tail": "Continuous Training"},
+    {"head": "AI Readiness", "relation": "applies to", "tail": "Machine Learning Operations (MLOps)"},
+    {"head": "CRISP-ML(Q)", "relation": "applies to", "tail": "Machine Learning Life Cycle"}
+  ]
+}

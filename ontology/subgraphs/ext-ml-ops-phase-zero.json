@@ -1,0 +1,50 @@
+{
+  "doc_id": "ext-ml-ops-phase-zero",
+  "source": "https://ml-ops.org/content/phase-zero",
+  "leaf_concepts": [
+    "Business Understanding",
+    "Problem Definition",
+    "Machine Learning Canvas",
+    "AI Canvas",
+    "Workflow Decomposition",
+    "Feasibility Assessment",
+    "Return on Investment (ROI)",
+    "Data Sources",
+    "Value Proposition",
+    "Offline Evaluation",
+    "A/B Testing",
+    "Model Performance Monitoring",
+    "Model Performance Degradation"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Business Understanding"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Problem Definition"],
+    ["Data Science Project Management", "Project Practices", "Project Planning", "Machine Learning Canvas"],
+    ["Data Science Project Management", "Project Practices", "Project Planning", "AI Canvas"],
+    ["Data Science Project Management", "Project Practices", "Project Planning", "Workflow Decomposition"],
+    ["Data Science Project Management", "Project Practices", "Project Planning", "Feasibility Assessment"],
+    ["Data Science Project Management", "Project Practices", "Project Metrics", "Return on Investment (ROI)"],
+    ["Data Science Project Management", "Project Practices", "Data Management", "Data Sources"],
+    ["Data Science Project Management", "Product Management", "Product Management Practices", "Value Proposition"],
+    ["Data Science Project Management", "AI and ML Project Management", "Model Evaluation", "Offline Evaluation"],
+    ["Data Science Project Management", "AI and ML Project Management", "Model Evaluation", "A/B Testing"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations (MLOps)", "Model Performance Monitoring"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations (MLOps)", "Model Performance Degradation"]
+  ],
+  "relations": [
+    {"head": "Machine Learning Canvas", "relation": "alternative to", "tail": "AI Canvas"},
+    {"head": "Workflow Decomposition", "relation": "precedes", "tail": "Machine Learning Canvas"},
+    {"head": "Workflow Decomposition", "relation": "uses", "tail": "Return on Investment (ROI)"},
+    {"head": "Business Understanding", "relation": "uses", "tail": "AI Canvas"},
+    {"head": "Business Understanding", "relation": "uses", "tail": "Machine Learning Canvas"},
+    {"head": "Problem Definition", "relation": "part of", "tail": "Business Understanding"},
+    {"head": "Feasibility Assessment", "relation": "part of", "tail": "Business Understanding"},
+    {"head": "Return on Investment (ROI)", "relation": "applies to", "tail": "Feasibility Assessment"},
+    {"head": "Value Proposition", "relation": "part of", "tail": "Machine Learning Canvas"},
+    {"head": "Data Sources", "relation": "part of", "tail": "Machine Learning Canvas"},
+    {"head": "Offline Evaluation", "relation": "part of", "tail": "Machine Learning Canvas"},
+    {"head": "Model Performance Monitoring", "relation": "part of", "tail": "Machine Learning Canvas"},
+    {"head": "Model Performance Monitoring", "relation": "uses", "tail": "A/B Testing"},
+    {"head": "Model Performance Monitoring", "relation": "applies to", "tail": "Model Performance Degradation"}
+  ]
+}
