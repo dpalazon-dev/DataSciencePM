@@ -18,19 +18,27 @@ Neither stage has run yet. `knowledge/` currently holds only the schema.
 
 ## The corpus
 
-Everything is distilled from a crawl of a single site, **datascience-pm.com**, exported by
-Apify `website-content-crawler` as a CSV with two columns, `url` and `markdown`. The CSV
-lives outside the repository; it is input, not content.
+Two Apify `website-content-crawler` exports, each a CSV with `url` and `markdown` columns.
+They live outside the repository; they are input, not content.
 
-Two facts about it that are expensive to rediscover, and are recorded in full in
-[NOTES.md](NOTES.md):
+- **Primary** — a full crawl of **datascience-pm.com**, 114 rows, of which 74 are content.
+- **Supplementary** — 6 rows from authoritative external sources (Wikipedia, Microsoft
+  Learn, ml4devs, MachineLearningMastery, IBM), of which 5 are kept.
 
-- **About a third of the rows are navigational noise** — category, author, tag and blog
-  archives, plus terms-of-service and privacy-policy boilerplate. They must be filtered
+After filtering, **79 documents / ~678k characters**. Facts that are expensive to
+rediscover, recorded in full in [NOTES.md](NOTES.md):
+
+- **About a third of the primary rows are navigational noise** — category, author, tag and
+  blog archives, plus terms-of-service and privacy-policy boilerplate. They must be filtered
   before induction or they poison it. NOTES.md carries the exact discard regex.
 - **The site's own categories and its internal link graph are usable signal.** The
-  categories serve as seed vocabulary for the top taxonomy level; internal-link centrality
-  gives a pruning criterion for which nodes deserve full treatment versus a stub.
+  categories seeded the top taxonomy level; internal-link centrality gives a pruning
+  criterion for which nodes deserve full treatment versus a stub.
+- **The corpus skews toward life-cycle and process models.** Roughly half the primary
+  articles are methodology pieces, and all five supplementary documents deepen that same
+  branch. Since edge weight is the number of supporting documents, a uniform pruning
+  threshold preserves that branch in more detail than Teams and Roles or Product Management.
+  This reflects the corpus, not necessarily the domain — watch for it when reviewing.
 
 ## Invariants
 

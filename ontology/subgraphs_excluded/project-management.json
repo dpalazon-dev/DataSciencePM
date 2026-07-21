@@ -1,0 +1,43 @@
+{
+  "doc_id": "project-management",
+  "source": "https://www.datascience-pm.com/project-management/",
+  "leaf_concepts": [
+    "AI Program Manager",
+    "Data Science Project Manager",
+    "Data Science Team Management",
+    "MLOps",
+    "Responsible AI",
+    "Data Science Ethics",
+    "Generative AI Project Management",
+    "Machine Learning Project Management",
+    "Machine Learning Process",
+    "Knowledge Discovery in Databases (KDD)",
+    "Data Science Strategic Plan",
+    "Data Science Project Checklist",
+    "Data Science Documentation Best Practices",
+    "Data Science Project Metrics",
+    "Data Science Project Failure",
+    "Data Science Agility",
+    "Ad Hoc Data Science"
+  ],
+  "paths": [
+    ["Data Science Project Management", "AI and ML Project Management", "AI Roles", "AI Program Manager"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Data Science Project Manager"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Management"],
+    ["Data Science Project Management", "AI and ML Project Management", "MLOps"],
+    ["Data Science Project Management", "AI and ML Project Management", "AI Governance", "Responsible AI"],
+    ["Data Science Project Management", "AI and ML Project Management", "AI Governance", "Data Science Ethics"],
+    ["Data Science Project Management", "AI and ML Project Management", "Generative AI Project Management"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Project Management"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "Machine Learning Process"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "Knowledge Discovery in Databases (KDD)"],
+    ["Data Science Project Management", "Project Practices", "Project Management Practices", "Data Science Strategic Plan"],
+    ["Data Science Project Management", "Project Practices", "Project Management Practices", "Data Science Project Checklist"],
+    ["Data Science Project Management", "Project Practices", "Project Management Practices", "Data Science Documentation Best Practices"],
+    ["Data Science Project Management", "Project Practices", "Project Management Practices", "Data Science Project Metrics"],
+    ["Data Science Project Management", "Project Practices", "Project Management Practices", "Data Science Project Failure"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Data Science Agility"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Team Process Categories", "Ad Hoc Data Science"]
+  ],
+  "relations": []
+}

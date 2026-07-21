@@ -1,0 +1,40 @@
+{
+  "doc_id": "machine-learning-process",
+  "source": "https://www.datascience-pm.com/machine-learning-process/",
+  "leaf_concepts": [
+    "Machine Learning Process",
+    "Coordination Framework",
+    "Machine Learning Life Cycle",
+    "Machine Learning Operations (MLOps)",
+    "Deploy Model",
+    "Monitor Model",
+    "Kanban",
+    "Scrum",
+    "Data Driven Scrum (DDS)",
+    "Key Performance Indicator (KPI)"
+  ],
+  "paths": [
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Process"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Process", "Coordination Framework"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Process", "Machine Learning Life Cycle"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations (MLOps)"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations (MLOps)", "Deploy Model"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations (MLOps)", "Monitor Model"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Kanban"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Scrum"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Data Driven Scrum (DDS)"],
+    ["Data Science Project Management", "Project Practices", "Performance Measurement", "Key Performance Indicator (KPI)"]
+  ],
+  "relations": [
+    {"head": "Machine Learning Operations (MLOps)", "relation": "has phase", "tail": "Deploy Model"},
+    {"head": "Machine Learning Operations (MLOps)", "relation": "has phase", "tail": "Monitor Model"},
+    {"head": "Deploy Model", "relation": "precedes", "tail": "Monitor Model"},
+    {"head": "Monitor Model", "relation": "uses", "tail": "Key Performance Indicator (KPI)"},
+    {"head": "Machine Learning Process", "relation": "uses", "tail": "Machine Learning Life Cycle"},
+    {"head": "Machine Learning Process", "relation": "uses", "tail": "Coordination Framework"},
+    {"head": "Kanban", "relation": "applies to", "tail": "Machine Learning Process"},
+    {"head": "Scrum", "relation": "applies to", "tail": "Machine Learning Process"},
+    {"head": "Data Driven Scrum (DDS)", "relation": "applies to", "tail": "Machine Learning Process"},
+    {"head": "Data Driven Scrum (DDS)", "relation": "alternative to", "tail": "Scrum"}
+  ]
+}

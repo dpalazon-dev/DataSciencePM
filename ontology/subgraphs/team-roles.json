@@ -1,0 +1,36 @@
+{
+  "doc_id": "team-roles",
+  "source": "https://www.datascience-pm.com/team-roles/",
+  "leaf_concepts": [
+    "Data Scientist",
+    "Data Engineer",
+    "Data Science Architect",
+    "Data Science Developer",
+    "Product Owner",
+    "Data Analyst",
+    "Process Master",
+    "Subject Matter Expert",
+    "Machine Learning Engineer",
+    "Scrum Master",
+    "Data Science Product Manager"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Data Scientist"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Data Engineer"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Data Science Architect"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Data Science Developer"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Product Owner"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Data Analyst"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Process Master"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Subject Matter Expert"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Machine Learning Engineer"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Scrum Master"],
+    ["Data Science Project Management", "Product Management", "Data Product Roles", "Data Science Product Manager"]
+  ],
+  "relations": [
+    {"head": "Process Master", "relation": "also known as", "tail": "Scrum Master"},
+    {"head": "Data Science Developer", "relation": "also known as", "tail": "Machine Learning Engineer"},
+    {"head": "Product Owner", "relation": "compares with", "tail": "Data Science Product Manager"},
+    {"head": "Data Analyst", "relation": "compares with", "tail": "Data Scientist"}
+  ]
+}

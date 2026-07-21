@@ -1,0 +1,35 @@
+{
+  "doc_id": "what-is-a-machine-learning-life-cycle",
+  "source": "https://www.datascience-pm.com/what-is-a-machine-learning-life-cycle/",
+  "leaf_concepts": [
+    "Machine Learning Life Cycle",
+    "Data Science Life Cycle",
+    "OSEMN",
+    "Obtain",
+    "Explore",
+    "Modeling",
+    "Interpret",
+    "Consistent Vocabulary",
+    "Process Standardization"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Life Cycle Models", "Life Cycle Concepts", "Machine Learning Life Cycle"],
+    ["Data Science Project Management", "Life Cycle Models", "Life Cycle Concepts", "Data Science Life Cycle"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "OSEMN"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Obtain"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Explore"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Modeling"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Interpret"],
+    ["Data Science Project Management", "Life Cycle Models", "Life Cycle Benefits", "Consistent Vocabulary"],
+    ["Data Science Project Management", "Life Cycle Models", "Life Cycle Benefits", "Process Standardization"]
+  ],
+  "relations": [
+    {"head": "Machine Learning Life Cycle", "relation": "part of", "tail": "Data Science Life Cycle"},
+    {"head": "OSEMN", "relation": "has phase", "tail": "Obtain"},
+    {"head": "OSEMN", "relation": "has phase", "tail": "Explore"},
+    {"head": "OSEMN", "relation": "has phase", "tail": "Modeling"},
+    {"head": "OSEMN", "relation": "has phase", "tail": "Interpret"},
+    {"head": "Machine Learning Life Cycle", "relation": "produces", "tail": "Consistent Vocabulary"},
+    {"head": "Machine Learning Life Cycle", "relation": "produces", "tail": "Process Standardization"}
+  ]
+}

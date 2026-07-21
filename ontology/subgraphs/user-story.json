@@ -1,0 +1,39 @@
+{
+  "doc_id": "user-story",
+  "source": "https://www.datascience-pm.com/user-story/",
+  "leaf_concepts": [
+    "User Story",
+    "Data Science User Story",
+    "Hypothesis Story",
+    "Acceptance Criteria",
+    "Data Science Minimum Viable Product",
+    "Scrum",
+    "Data Driven Scrum",
+    "Kanban Board",
+    "AI Product Manager"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Practices", "User Story"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Practices", "Data Science User Story"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Practices", "Hypothesis Story"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Practices", "Acceptance Criteria"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Practices", "Data Science Minimum Viable Product"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Scrum"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Data Driven Scrum"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Kanban Practices", "Kanban Board"],
+    ["Data Science Project Management", "AI and ML Project Management", "AI Roles", "AI Product Manager"]
+  ],
+  "relations": [
+    {"head": "Data Science User Story", "relation": "uses", "tail": "User Story"},
+    {"head": "Data Science User Story", "relation": "uses", "tail": "Acceptance Criteria"},
+    {"head": "Hypothesis Story", "relation": "uses", "tail": "Acceptance Criteria"},
+    {"head": "Hypothesis Story", "relation": "alternative to", "tail": "Data Science User Story"},
+    {"head": "Data Science User Story", "relation": "part of", "tail": "Data Science Minimum Viable Product"},
+    {"head": "Hypothesis Story", "relation": "part of", "tail": "Data Science Minimum Viable Product"},
+    {"head": "Scrum", "relation": "uses", "tail": "Hypothesis Story"},
+    {"head": "Data Driven Scrum", "relation": "uses", "tail": "Hypothesis Story"},
+    {"head": "AI Product Manager", "relation": "produces", "tail": "Data Science User Story"},
+    {"head": "AI Product Manager", "relation": "produces", "tail": "Data Science Minimum Viable Product"},
+    {"head": "Hypothesis Story", "relation": "uses", "tail": "Kanban Board"}
+  ]
+}

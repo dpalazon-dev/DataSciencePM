@@ -1,0 +1,49 @@
+{
+  "doc_id": "semma",
+  "source": "https://www.datascience-pm.com/semma/",
+  "leaf_concepts": [
+    "SEMMA",
+    "Sample",
+    "Explore",
+    "Modify",
+    "Model",
+    "Assess",
+    "CRISP-DM",
+    "KDD Process",
+    "Machine Learning Life Cycle",
+    "Univariate Analysis",
+    "Multivariate Analysis",
+    "Data Visualization"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "SEMMA"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "CRISP-DM"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "KDD Process"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Sample"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Explore"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Modify"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Model"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Assess"],
+    ["Data Science Project Management", "Life Cycle Models", "Life Cycle Concepts", "Machine Learning Life Cycle"],
+    ["Data Science Project Management", "Project Practices", "Analysis Techniques", "Univariate Analysis"],
+    ["Data Science Project Management", "Project Practices", "Analysis Techniques", "Multivariate Analysis"],
+    ["Data Science Project Management", "Project Practices", "Analysis Techniques", "Data Visualization"]
+  ],
+  "relations": [
+    {"head": "SEMMA", "relation": "has phase", "tail": "Sample"},
+    {"head": "SEMMA", "relation": "has phase", "tail": "Explore"},
+    {"head": "SEMMA", "relation": "has phase", "tail": "Modify"},
+    {"head": "SEMMA", "relation": "has phase", "tail": "Model"},
+    {"head": "SEMMA", "relation": "has phase", "tail": "Assess"},
+    {"head": "Sample", "relation": "precedes", "tail": "Explore"},
+    {"head": "Explore", "relation": "precedes", "tail": "Modify"},
+    {"head": "Modify", "relation": "precedes", "tail": "Model"},
+    {"head": "Model", "relation": "precedes", "tail": "Assess"},
+    {"head": "SEMMA", "relation": "compares with", "tail": "CRISP-DM"},
+    {"head": "SEMMA", "relation": "compares with", "tail": "KDD Process"},
+    {"head": "SEMMA", "relation": "applies to", "tail": "Machine Learning Life Cycle"},
+    {"head": "Explore", "relation": "uses", "tail": "Univariate Analysis"},
+    {"head": "Explore", "relation": "uses", "tail": "Multivariate Analysis"},
+    {"head": "Explore", "relation": "uses", "tail": "Data Visualization"}
+  ]
+}

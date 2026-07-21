@@ -1,0 +1,43 @@
+{
+  "doc_id": "data-analytics-vs-data-science",
+  "source": "https://www.datascience-pm.com/data-analytics-vs-data-science/",
+  "leaf_concepts": [
+    "Data Analytics",
+    "Data Science",
+    "Descriptive Analysis",
+    "Predictive Modeling",
+    "Data Visualization Tools",
+    "Business Intelligence Software",
+    "Data Quality Risk",
+    "Project Execution Risk",
+    "Stakeholder Communication",
+    "Cross-functional Collaboration",
+    "Documentation and Reproducibility"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Project Practices", "Data Analysis Disciplines", "Data Analytics"],
+    ["Data Science Project Management", "Project Practices", "Data Analysis Disciplines", "Data Science"],
+    ["Data Science Project Management", "Project Practices", "Analytic Methods", "Descriptive Analysis"],
+    ["Data Science Project Management", "Project Practices", "Analytic Methods", "Predictive Modeling"],
+    ["Data Science Project Management", "Project Practices", "Data Science Tools", "Data Visualization Tools"],
+    ["Data Science Project Management", "Project Practices", "Data Science Tools", "Business Intelligence Software"],
+    ["Data Science Project Management", "Project Practices", "Project Risk Management", "Data Quality Risk"],
+    ["Data Science Project Management", "Project Practices", "Project Risk Management", "Project Execution Risk"],
+    ["Data Science Project Management", "Project Practices", "Project Communication", "Stakeholder Communication"],
+    ["Data Science Project Management", "Project Practices", "Project Communication", "Cross-functional Collaboration"],
+    ["Data Science Project Management", "Project Practices", "Documentation", "Documentation and Reproducibility"]
+  ],
+  "relations": [
+    {"head": "Data Analytics", "relation": "compares with", "tail": "Data Science"},
+    {"head": "Data Analytics", "relation": "part of", "tail": "Data Science"},
+    {"head": "Data Analytics", "relation": "uses", "tail": "Descriptive Analysis"},
+    {"head": "Data Analytics", "relation": "uses", "tail": "Data Visualization Tools"},
+    {"head": "Data Analytics", "relation": "uses", "tail": "Business Intelligence Software"},
+    {"head": "Data Science", "relation": "uses", "tail": "Predictive Modeling"},
+    {"head": "Data Quality Risk", "relation": "applies to", "tail": "Data Analytics"},
+    {"head": "Project Execution Risk", "relation": "applies to", "tail": "Data Science"},
+    {"head": "Data Science", "relation": "uses", "tail": "Cross-functional Collaboration"},
+    {"head": "Data Science", "relation": "uses", "tail": "Stakeholder Communication"},
+    {"head": "Data Science", "relation": "uses", "tail": "Documentation and Reproducibility"}
+  ]
+}

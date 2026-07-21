@@ -1,0 +1,47 @@
+{
+  "doc_id": "ext-ml4devs-mlops-survey-of-machine-learning-life-cycle",
+  "source": "https://www.ml4devs.com/en/articles/mlops-survey-of-machine-learning-life-cycle/",
+  "leaf_concepts": [
+    "CRISP-DM",
+    "Knowledge Discovery in Databases (KDD)",
+    "SEMMA",
+    "OSEMN",
+    "Team Data Science Process (TDSP)",
+    "Business Understanding",
+    "Data Preparation",
+    "Deployment",
+    "Model Development Loop",
+    "MLOps",
+    "MLOps Eternal Knot",
+    "Continuous Training"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "CRISP-DM"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "Knowledge Discovery in Databases (KDD)"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "SEMMA"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "OSEMN"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "Team Data Science Process (TDSP)"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Business Understanding"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Data Preparation"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Deployment"],
+    ["Data Science Project Management", "Life Cycle Models", "Machine Learning Life Cycle", "Model Development Loop"],
+    ["Data Science Project Management", "AI and ML Project Management", "MLOps"],
+    ["Data Science Project Management", "AI and ML Project Management", "MLOps", "MLOps Eternal Knot"],
+    ["Data Science Project Management", "AI and ML Project Management", "MLOps", "Continuous Training"]
+  ],
+  "relations": [
+    {"head": "CRISP-DM", "relation": "has phase", "tail": "Business Understanding"},
+    {"head": "CRISP-DM", "relation": "has phase", "tail": "Data Preparation"},
+    {"head": "CRISP-DM", "relation": "has phase", "tail": "Deployment"},
+    {"head": "Team Data Science Process (TDSP)", "relation": "has phase", "tail": "Business Understanding"},
+    {"head": "Team Data Science Process (TDSP)", "relation": "has phase", "tail": "Deployment"},
+    {"head": "Knowledge Discovery in Databases (KDD)", "relation": "precedes", "tail": "CRISP-DM"},
+    {"head": "SEMMA", "relation": "compares with", "tail": "CRISP-DM"},
+    {"head": "SEMMA", "relation": "compares with", "tail": "Knowledge Discovery in Databases (KDD)"},
+    {"head": "OSEMN", "relation": "compares with", "tail": "CRISP-DM"},
+    {"head": "MLOps", "relation": "uses", "tail": "Continuous Training"},
+    {"head": "MLOps Eternal Knot", "relation": "part of", "tail": "MLOps"},
+    {"head": "Model Development Loop", "relation": "part of", "tail": "MLOps Eternal Knot"},
+    {"head": "Model Development Loop", "relation": "compares with", "tail": "CRISP-DM"}
+  ]
+}

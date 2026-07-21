@@ -1,0 +1,39 @@
+{
+  "doc_id": "machine-learning-project-management",
+  "source": "https://www.datascience-pm.com/machine-learning-project-management/",
+  "leaf_concepts": [
+    "Project Feasibility Risk",
+    "Progress Tracking",
+    "Task Estimation",
+    "Software Development Project Management",
+    "Scrum",
+    "Data Driven Scrum (DDS)",
+    "Kanban",
+    "Functional Iteration",
+    "Flexible Task Estimation",
+    "Iteration Independent Meetings",
+    "Retrospective"
+  ],
+  "paths": [
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Project Challenges", "Project Feasibility Risk"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Project Challenges", "Progress Tracking"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Project Challenges", "Task Estimation"],
+    ["Data Science Project Management", "Project Practices", "Development Approaches", "Software Development Project Management"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Scrum"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Data Driven Scrum (DDS)"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Kanban"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Data Driven Scrum Concepts", "Functional Iteration"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Data Driven Scrum Concepts", "Flexible Task Estimation"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Data Driven Scrum Concepts", "Iteration Independent Meetings"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Practices", "Retrospective"]
+  ],
+  "relations": [
+    {"head": "Data Driven Scrum (DDS)", "relation": "alternative to", "tail": "Scrum"},
+    {"head": "Data Driven Scrum (DDS)", "relation": "uses", "tail": "Functional Iteration"},
+    {"head": "Data Driven Scrum (DDS)", "relation": "uses", "tail": "Flexible Task Estimation"},
+    {"head": "Data Driven Scrum (DDS)", "relation": "uses", "tail": "Iteration Independent Meetings"},
+    {"head": "Retrospective", "relation": "part of", "tail": "Iteration Independent Meetings"},
+    {"head": "Scrum", "relation": "applies to", "tail": "Software Development Project Management"},
+    {"head": "Flexible Task Estimation", "relation": "alternative to", "tail": "Task Estimation"}
+  ]
+}

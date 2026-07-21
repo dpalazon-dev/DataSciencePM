@@ -1,0 +1,43 @@
+{
+  "doc_id": "what-is-machine-learning-operations",
+  "source": "https://www.datascience-pm.com/what-is-machine-learning-operations/",
+  "leaf_concepts": [
+    "Model Maintenance",
+    "Model Performance Monitoring",
+    "Data Monitoring",
+    "Model Retraining",
+    "Model Performance Degradation",
+    "Machine Learning Pipeline",
+    "Software Operations Practices",
+    "Data Scientist",
+    "Data Engineer",
+    "Cloud Engineer",
+    "Model Handoff Failure"
+  ],
+  "paths": [
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations", "Model Maintenance"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations", "Model Performance Monitoring"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations", "Data Monitoring"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations", "Model Retraining"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations", "Model Performance Degradation"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations", "Machine Learning Pipeline"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations", "Software Operations Practices"],
+    ["Data Science Project Management", "Teams and Roles", "Technical Roles", "Data Scientist"],
+    ["Data Science Project Management", "Teams and Roles", "Technical Roles", "Data Engineer"],
+    ["Data Science Project Management", "Teams and Roles", "Technical Roles", "Cloud Engineer"],
+    ["Data Science Project Management", "Project Practices", "Project Failure", "Model Handoff Failure"]
+  ],
+  "relations": [
+    {"head": "Machine Learning Operations", "relation": "performed by", "tail": "Data Scientist"},
+    {"head": "Machine Learning Operations", "relation": "performed by", "tail": "Data Engineer"},
+    {"head": "Machine Learning Operations", "relation": "performed by", "tail": "Cloud Engineer"},
+    {"head": "Machine Learning Operations", "relation": "uses", "tail": "Software Operations Practices"},
+    {"head": "Machine Learning Operations", "relation": "applies to", "tail": "Machine Learning Pipeline"},
+    {"head": "Model Maintenance", "relation": "part of", "tail": "Machine Learning Operations"},
+    {"head": "Model Maintenance", "relation": "uses", "tail": "Data Monitoring"},
+    {"head": "Model Maintenance", "relation": "uses", "tail": "Model Retraining"},
+    {"head": "Model Maintenance", "relation": "uses", "tail": "Model Performance Monitoring"},
+    {"head": "Model Performance Degradation", "relation": "precedes", "tail": "Model Retraining"},
+    {"head": "Model Handoff Failure", "relation": "applies to", "tail": "Model Maintenance"}
+  ]
+}

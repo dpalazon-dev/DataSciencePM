@@ -1,0 +1,40 @@
+{
+  "doc_id": "achieving-responsible-ai",
+  "source": "https://www.datascience-pm.com/achieving-responsible-ai/",
+  "leaf_concepts": [
+    "Responsible AI",
+    "Human Centered Data Science",
+    "Model Bias Mitigation",
+    "Explainable AI",
+    "Data Science Ethics Questions",
+    "AI Governance Framework",
+    "Black Box Model",
+    "Data Science Project Manager",
+    "Domain Expert",
+    "Data Science Life Cycle"
+  ],
+  "paths": [
+    ["Data Science Project Management", "AI and ML Project Management", "Responsible AI"],
+    ["Data Science Project Management", "AI and ML Project Management", "Responsible AI", "Human Centered Data Science"],
+    ["Data Science Project Management", "AI and ML Project Management", "Responsible AI", "Model Bias Mitigation"],
+    ["Data Science Project Management", "AI and ML Project Management", "Responsible AI", "Explainable AI"],
+    ["Data Science Project Management", "AI and ML Project Management", "Responsible AI", "Data Science Ethics Questions"],
+    ["Data Science Project Management", "AI and ML Project Management", "Responsible AI", "AI Governance Framework"],
+    ["Data Science Project Management", "AI and ML Project Management", "Model Types", "Black Box Model"],
+    ["Data Science Project Management", "Teams and Roles", "Project Roles", "Data Science Project Manager"],
+    ["Data Science Project Management", "Teams and Roles", "Project Roles", "Domain Expert"],
+    ["Data Science Project Management", "Life Cycle Models", "Life Cycle Concepts", "Data Science Life Cycle"]
+  ],
+  "relations": [
+    {"head": "Responsible AI", "relation": "uses", "tail": "AI Governance Framework"},
+    {"head": "Responsible AI", "relation": "uses", "tail": "Human Centered Data Science"},
+    {"head": "Responsible AI", "relation": "uses", "tail": "Model Bias Mitigation"},
+    {"head": "Responsible AI", "relation": "uses", "tail": "Explainable AI"},
+    {"head": "Responsible AI", "relation": "uses", "tail": "Data Science Ethics Questions"},
+    {"head": "Responsible AI", "relation": "performed by", "tail": "Data Science Project Manager"},
+    {"head": "Explainable AI", "relation": "applies to", "tail": "Black Box Model"},
+    {"head": "Human Centered Data Science", "relation": "applies to", "tail": "Data Science Life Cycle"},
+    {"head": "Data Science Ethics Questions", "relation": "applies to", "tail": "Data Science Life Cycle"},
+    {"head": "Model Bias Mitigation", "relation": "performed by", "tail": "Domain Expert"}
+  ]
+}

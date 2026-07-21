@@ -1,0 +1,46 @@
+{
+  "doc_id": "data-science-workflow",
+  "source": "https://www.datascience-pm.com/data-science-workflow/",
+  "leaf_concepts": [
+    "Data Science Workflow",
+    "OSEMN",
+    "CRISP-DM",
+    "Harvard Data Science Workflow",
+    "Obtain",
+    "Scrub",
+    "Explore",
+    "Model",
+    "iNterpret",
+    "Team Process Framework",
+    "Loop Back to Previous Phase"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Life Cycle Models", "Life Cycle Concepts", "Data Science Workflow"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "OSEMN"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "CRISP-DM"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "Harvard Data Science Workflow"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Obtain"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Scrub"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Explore"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Model"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "iNterpret"],
+    ["Data Science Project Management", "Project Practices", "Team Practices", "Team Process Framework"],
+    ["Data Science Project Management", "Project Practices", "Team Practices", "Loop Back to Previous Phase"]
+  ],
+  "relations": [
+    {"head": "OSEMN", "relation": "has phase", "tail": "Obtain"},
+    {"head": "OSEMN", "relation": "has phase", "tail": "Scrub"},
+    {"head": "OSEMN", "relation": "has phase", "tail": "Explore"},
+    {"head": "OSEMN", "relation": "has phase", "tail": "Model"},
+    {"head": "OSEMN", "relation": "has phase", "tail": "iNterpret"},
+    {"head": "Obtain", "relation": "precedes", "tail": "Scrub"},
+    {"head": "Scrub", "relation": "precedes", "tail": "Explore"},
+    {"head": "Explore", "relation": "precedes", "tail": "Model"},
+    {"head": "Model", "relation": "precedes", "tail": "iNterpret"},
+    {"head": "OSEMN", "relation": "compares with", "tail": "CRISP-DM"},
+    {"head": "OSEMN", "relation": "compares with", "tail": "Harvard Data Science Workflow"},
+    {"head": "CRISP-DM", "relation": "compares with", "tail": "Harvard Data Science Workflow"},
+    {"head": "Data Science Workflow", "relation": "part of", "tail": "Team Process Framework"},
+    {"head": "Data Science Workflow", "relation": "uses", "tail": "Loop Back to Previous Phase"}
+  ]
+}

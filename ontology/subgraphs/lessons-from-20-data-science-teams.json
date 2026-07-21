@@ -1,0 +1,22 @@
+{
+  "doc_id": "lessons-from-20-data-science-teams",
+  "source": "https://www.datascience-pm.com/lessons-from-20-data-science-teams/",
+  "leaf_concepts": [
+    "Domino Data Lab Life Cycle Methodology",
+    "Data Science Ethics",
+    "Bias and Fairness Checks",
+    "Data Science Product Manager",
+    "Data Scientist"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "Domino Data Lab Life Cycle Methodology"],
+    ["Data Science Project Management", "Project Practices", "Ethics and Responsibility", "Data Science Ethics"],
+    ["Data Science Project Management", "Project Practices", "Ethics and Responsibility", "Bias and Fairness Checks"],
+    ["Data Science Project Management", "Teams and Roles", "Product Management Roles", "Data Science Product Manager"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Data Scientist"]
+  ],
+  "relations": [
+    {"head": "Bias and Fairness Checks", "relation": "part of", "tail": "Data Science Ethics"},
+    {"head": "Data Science Product Manager", "relation": "performed by", "tail": "Data Scientist"}
+  ]
+}

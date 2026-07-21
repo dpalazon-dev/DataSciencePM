@@ -1,0 +1,1486 @@
+{
+  "root": "Data Science Project Management",
+  "nodes": [
+    "A/B Testing",
+    "AI Ethics",
+    "AI Governance Framework",
+    "AI Life Cycle",
+    "AI Product Manager",
+    "AI Product Owner",
+    "AI Roles",
+    "AI and ML Project Management",
+    "Ad Hoc Data Science",
+    "Ad Hoc Process",
+    "Agile Artifacts",
+    "Agile Data Science",
+    "Agile Frameworks",
+    "Agile Practices",
+    "Agile and Iterative Methods",
+    "Agile-Waterfall Hybrid",
+    "Analysis Techniques",
+    "Analytics Frameworks",
+    "Analytics Product Manager",
+    "Backlog Item",
+    "Backlog Management",
+    "Black Box Model",
+    "Business Understanding",
+    "CRISP-DM",
+    "Capability-Based Iteration",
+    "Centralized Data Science Consultants",
+    "Centralized Data Science Team",
+    "Coordination Framework",
+    "Create-Observe-Analyze Cycle",
+    "DIKW Pyramid",
+    "Daily Scrum",
+    "Data Analyst",
+    "Data Architect",
+    "Data Driven Scrum",
+    "Data Driven Scrum Activities",
+    "Data Driven Scrum Artifacts",
+    "Data Driven Scrum Events",
+    "Data Driven Scrum Roles",
+    "Data Engineer",
+    "Data Management",
+    "Data Monitoring",
+    "Data Ownership",
+    "Data Preparation",
+    "Data Product Manager",
+    "Data Product Owner",
+    "Data Science Ethics",
+    "Data Science Life Cycle",
+    "Data Science Manager",
+    "Data Science Metrics",
+    "Data Science Product Manager",
+    "Data Science Project Failure",
+    "Data Science Project Management",
+    "Data Science Project Manager",
+    "Data Science Project Roadmap",
+    "Data Science Roles",
+    "Data Science Team",
+    "Data Science Tools",
+    "Data Science Workflow",
+    "Data Scientist",
+    "Data Understanding",
+    "Data Validity",
+    "Data Visualization Tools",
+    "Decentralized Data Science Team",
+    "Delivery Strategies",
+    "Deployment",
+    "Development Phase",
+    "Development Team",
+    "Domino Data Science Life Cycle",
+    "Evaluation",
+    "Explainable AI",
+    "Explore",
+    "Generative AI Project Management",
+    "Generative AI Techniques",
+    "Horizontal Slicing",
+    "Hybrid Approaches",
+    "Increment",
+    "Interpret",
+    "Iteration",
+    "Iteration Practices",
+    "Kanban",
+    "Kanban Board",
+    "Kanban Practices",
+    "Knowledge Discovery in Data Science (KDDS)",
+    "Knowledge Discovery in Databases (KDD)",
+    "Large Language Model",
+    "Life Cycle Concepts",
+    "Life Cycle Models",
+    "Machine Learning Engineer",
+    "Machine Learning Life Cycle",
+    "Machine Learning Operations (MLOps)",
+    "Management Roles",
+    "Minimum Viable Product (MVP)",
+    "Model Bias",
+    "Model Evaluation",
+    "Model Operations",
+    "Model Performance Metrics",
+    "Model Performance Monitoring",
+    "Model Types",
+    "Modeling",
+    "OSEMN",
+    "Obtain",
+    "PRINCE2",
+    "People Management",
+    "Problem Definition",
+    "Process Expert",
+    "Process Maturity",
+    "Process Model Phases",
+    "Process Models",
+    "Product Backlog",
+    "Product Increment",
+    "Product Life Cycle Management",
+    "Product Management",
+    "Product Management Artifacts",
+    "Product Management Practices",
+    "Product Management Roles",
+    "Product Owner",
+    "Product Roadmap",
+    "Professional Fields",
+    "Project Deliverables",
+    "Project Management Certifications",
+    "Project Management Practices",
+    "Project Management Professional (PMP)",
+    "Project Management Roles",
+    "Project Manager",
+    "Project Metrics",
+    "Project Outcomes",
+    "Project Planning",
+    "Project Practices",
+    "Project Risk",
+    "Project Risk Management",
+    "Project Roles",
+    "Project Types",
+    "Prompt Engineering",
+    "Research Phase",
+    "Responsible AI",
+    "Risk Management",
+    "SEMMA",
+    "Scrub",
+    "Scrum",
+    "Scrum Artifacts",
+    "Scrum Events",
+    "Scrum Master",
+    "Scrum Roles",
+    "Software Engineer",
+    "Software Engineering",
+    "Sprint",
+    "Sprint Backlog",
+    "Sprint Planning",
+    "Sprint Retrospective",
+    "Sprint Review",
+    "Stakeholder Management",
+    "Task Board",
+    "Team Coordination",
+    "Team Data Science Process (TDSP)",
+    "Team Practices",
+    "Team Process Categories",
+    "Team Structure",
+    "Teams and Roles",
+    "User Story",
+    "Vector Store Database",
+    "Vertical Slicing",
+    "Waterfall",
+    "Work In Progress Limit"
+  ],
+  "edges": [
+    {
+      "parent": "AI Roles",
+      "child": "AI Product Manager",
+      "weight": 2
+    },
+    {
+      "parent": "AI and ML Project Management",
+      "child": "AI Ethics",
+      "weight": 2
+    },
+    {
+      "parent": "AI and ML Project Management",
+      "child": "AI Roles",
+      "weight": 2
+    },
+    {
+      "parent": "AI and ML Project Management",
+      "child": "Generative AI Project Management",
+      "weight": 2
+    },
+    {
+      "parent": "AI and ML Project Management",
+      "child": "Generative AI Techniques",
+      "weight": 3
+    },
+    {
+      "parent": "AI and ML Project Management",
+      "child": "Machine Learning Operations (MLOps)",
+      "weight": 8
+    },
+    {
+      "parent": "AI and ML Project Management",
+      "child": "Model Evaluation",
+      "weight": 2
+    },
+    {
+      "parent": "AI and ML Project Management",
+      "child": "Model Operations",
+      "weight": 2
+    },
+    {
+      "parent": "AI and ML Project Management",
+      "child": "Model Types",
+      "weight": 2
+    },
+    {
+      "parent": "AI and ML Project Management",
+      "child": "Responsible AI",
+      "weight": 4
+    },
+    {
+      "parent": "Agile Artifacts",
+      "child": "Product Backlog",
+      "weight": 2
+    },
+    {
+      "parent": "Agile Frameworks",
+      "child": "Data Driven Scrum",
+      "weight": 27
+    },
+    {
+      "parent": "Agile Frameworks",
+      "child": "Kanban",
+      "weight": 17
+    },
+    {
+      "parent": "Agile Frameworks",
+      "child": "Scrum",
+      "weight": 30
+    },
+    {
+      "parent": "Agile Practices",
+      "child": "Horizontal Slicing",
+      "weight": 2
+    },
+    {
+      "parent": "Agile Practices",
+      "child": "Minimum Viable Product (MVP)",
+      "weight": 4
+    },
+    {
+      "parent": "Agile Practices",
+      "child": "User Story",
+      "weight": 5
+    },
+    {
+      "parent": "Agile Practices",
+      "child": "Vertical Slicing",
+      "weight": 4
+    },
+    {
+      "parent": "Agile and Iterative Methods",
+      "child": "Agile Artifacts",
+      "weight": 2
+    },
+    {
+      "parent": "Agile and Iterative Methods",
+      "child": "Agile Data Science",
+      "weight": 6
+    },
+    {
+      "parent": "Agile and Iterative Methods",
+      "child": "Agile Frameworks",
+      "weight": 34
+    },
+    {
+      "parent": "Agile and Iterative Methods",
+      "child": "Agile Practices",
+      "weight": 15
+    },
+    {
+      "parent": "Agile and Iterative Methods",
+      "child": "Coordination Framework",
+      "weight": 2
+    },
+    {
+      "parent": "Agile and Iterative Methods",
+      "child": "Data Driven Scrum Activities",
+      "weight": 2
+    },
+    {
+      "parent": "Agile and Iterative Methods",
+      "child": "Data Driven Scrum Artifacts",
+      "weight": 3
+    },
+    {
+      "parent": "Agile and Iterative Methods",
+      "child": "Data Driven Scrum Events",
+      "weight": 2
+    },
+    {
+      "parent": "Agile and Iterative Methods",
+      "child": "Iteration Practices",
+      "weight": 2
+    },
+    {
+      "parent": "Agile and Iterative Methods",
+      "child": "Kanban Practices",
+      "weight": 4
+    },
+    {
+      "parent": "Agile and Iterative Methods",
+      "child": "Scrum Artifacts",
+      "weight": 3
+    },
+    {
+      "parent": "Agile and Iterative Methods",
+      "child": "Scrum Events",
+      "weight": 6
+    },
+    {
+      "parent": "Agile and Iterative Methods",
+      "child": "Team Process Categories",
+      "weight": 2
+    },
+    {
+      "parent": "Analytics Frameworks",
+      "child": "DIKW Pyramid",
+      "weight": 2
+    },
+    {
+      "parent": "Data Driven Scrum Activities",
+      "child": "Capability-Based Iteration",
+      "weight": 2
+    },
+    {
+      "parent": "Data Driven Scrum Activities",
+      "child": "Create-Observe-Analyze Cycle",
+      "weight": 2
+    },
+    {
+      "parent": "Data Driven Scrum Activities",
+      "child": "Product Increment",
+      "weight": 2
+    },
+    {
+      "parent": "Data Driven Scrum Artifacts",
+      "child": "Backlog Item",
+      "weight": 2
+    },
+    {
+      "parent": "Data Driven Scrum Artifacts",
+      "child": "Task Board",
+      "weight": 2
+    },
+    {
+      "parent": "Data Driven Scrum Events",
+      "child": "Iteration",
+      "weight": 2
+    },
+    {
+      "parent": "Data Driven Scrum Roles",
+      "child": "Process Expert",
+      "weight": 2
+    },
+    {
+      "parent": "Data Driven Scrum Roles",
+      "child": "Product Owner",
+      "weight": 2
+    },
+    {
+      "parent": "Data Science Ethics",
+      "child": "Data Ownership",
+      "weight": 2
+    },
+    {
+      "parent": "Data Science Ethics",
+      "child": "Data Validity",
+      "weight": 2
+    },
+    {
+      "parent": "Data Science Ethics",
+      "child": "Model Bias",
+      "weight": 2
+    },
+    {
+      "parent": "Data Science Metrics",
+      "child": "Model Performance Metrics",
+      "weight": 2
+    },
+    {
+      "parent": "Data Science Project Management",
+      "child": "AI and ML Project Management",
+      "weight": 21
+    },
+    {
+      "parent": "Data Science Project Management",
+      "child": "Agile and Iterative Methods",
+      "weight": 45
+    },
+    {
+      "parent": "Data Science Project Management",
+      "child": "Life Cycle Models",
+      "weight": 43
+    },
+    {
+      "parent": "Data Science Project Management",
+      "child": "Product Management",
+      "weight": 13
+    },
+    {
+      "parent": "Data Science Project Management",
+      "child": "Project Practices",
+      "weight": 49
+    },
+    {
+      "parent": "Data Science Project Management",
+      "child": "Teams and Roles",
+      "weight": 36
+    },
+    {
+      "parent": "Data Science Roles",
+      "child": "Data Analyst",
+      "weight": 3
+    },
+    {
+      "parent": "Data Science Roles",
+      "child": "Data Architect",
+      "weight": 2
+    },
+    {
+      "parent": "Data Science Roles",
+      "child": "Data Engineer",
+      "weight": 7
+    },
+    {
+      "parent": "Data Science Roles",
+      "child": "Data Science Manager",
+      "weight": 2
+    },
+    {
+      "parent": "Data Science Roles",
+      "child": "Data Science Project Manager",
+      "weight": 3
+    },
+    {
+      "parent": "Data Science Roles",
+      "child": "Data Scientist",
+      "weight": 10
+    },
+    {
+      "parent": "Data Science Roles",
+      "child": "Machine Learning Engineer",
+      "weight": 5
+    },
+    {
+      "parent": "Data Science Roles",
+      "child": "Process Expert",
+      "weight": 3
+    },
+    {
+      "parent": "Data Science Roles",
+      "child": "Product Owner",
+      "weight": 4
+    },
+    {
+      "parent": "Data Science Roles",
+      "child": "Project Manager",
+      "weight": 2
+    },
+    {
+      "parent": "Data Science Tools",
+      "child": "Data Visualization Tools",
+      "weight": 2
+    },
+    {
+      "parent": "Delivery Strategies",
+      "child": "Vertical Slicing",
+      "weight": 2
+    },
+    {
+      "parent": "Generative AI Techniques",
+      "child": "Large Language Model",
+      "weight": 2
+    },
+    {
+      "parent": "Generative AI Techniques",
+      "child": "Prompt Engineering",
+      "weight": 2
+    },
+    {
+      "parent": "Generative AI Techniques",
+      "child": "Vector Store Database",
+      "weight": 2
+    },
+    {
+      "parent": "Hybrid Approaches",
+      "child": "Agile-Waterfall Hybrid",
+      "weight": 2
+    },
+    {
+      "parent": "Kanban Practices",
+      "child": "Kanban Board",
+      "weight": 4
+    },
+    {
+      "parent": "Kanban Practices",
+      "child": "Work In Progress Limit",
+      "weight": 2
+    },
+    {
+      "parent": "Life Cycle Concepts",
+      "child": "Data Science Life Cycle",
+      "weight": 9
+    },
+    {
+      "parent": "Life Cycle Concepts",
+      "child": "Data Science Workflow",
+      "weight": 2
+    },
+    {
+      "parent": "Life Cycle Concepts",
+      "child": "Machine Learning Life Cycle",
+      "weight": 2
+    },
+    {
+      "parent": "Life Cycle Models",
+      "child": "Data Science Life Cycle",
+      "weight": 3
+    },
+    {
+      "parent": "Life Cycle Models",
+      "child": "Hybrid Approaches",
+      "weight": 2
+    },
+    {
+      "parent": "Life Cycle Models",
+      "child": "Life Cycle Concepts",
+      "weight": 11
+    },
+    {
+      "parent": "Life Cycle Models",
+      "child": "Machine Learning Life Cycle",
+      "weight": 2
+    },
+    {
+      "parent": "Life Cycle Models",
+      "child": "Process Model Phases",
+      "weight": 24
+    },
+    {
+      "parent": "Life Cycle Models",
+      "child": "Process Models",
+      "weight": 36
+    },
+    {
+      "parent": "Machine Learning Operations (MLOps)",
+      "child": "Data Monitoring",
+      "weight": 2
+    },
+    {
+      "parent": "Machine Learning Operations (MLOps)",
+      "child": "Model Performance Monitoring",
+      "weight": 2
+    },
+    {
+      "parent": "Management Roles",
+      "child": "Data Science Manager",
+      "weight": 2
+    },
+    {
+      "parent": "Model Evaluation",
+      "child": "A/B Testing",
+      "weight": 2
+    },
+    {
+      "parent": "Model Types",
+      "child": "Black Box Model",
+      "weight": 2
+    },
+    {
+      "parent": "Process Maturity",
+      "child": "Ad Hoc Process",
+      "weight": 2
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Business Understanding",
+      "weight": 12
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Data Preparation",
+      "weight": 11
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Data Understanding",
+      "weight": 8
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Deployment",
+      "weight": 14
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Development Phase",
+      "weight": 2
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Evaluation",
+      "weight": 10
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Explore",
+      "weight": 3
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Interpret",
+      "weight": 3
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Modeling",
+      "weight": 14
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Obtain",
+      "weight": 4
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Problem Definition",
+      "weight": 2
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Research Phase",
+      "weight": 2
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Scrub",
+      "weight": 2
+    },
+    {
+      "parent": "Process Models",
+      "child": "AI Life Cycle",
+      "weight": 2
+    },
+    {
+      "parent": "Process Models",
+      "child": "CRISP-DM",
+      "weight": 28
+    },
+    {
+      "parent": "Process Models",
+      "child": "Data Science Life Cycle",
+      "weight": 2
+    },
+    {
+      "parent": "Process Models",
+      "child": "Domino Data Science Life Cycle",
+      "weight": 6
+    },
+    {
+      "parent": "Process Models",
+      "child": "Knowledge Discovery in Data Science (KDDS)",
+      "weight": 2
+    },
+    {
+      "parent": "Process Models",
+      "child": "Knowledge Discovery in Databases (KDD)",
+      "weight": 8
+    },
+    {
+      "parent": "Process Models",
+      "child": "OSEMN",
+      "weight": 6
+    },
+    {
+      "parent": "Process Models",
+      "child": "SEMMA",
+      "weight": 10
+    },
+    {
+      "parent": "Process Models",
+      "child": "Team Data Science Process (TDSP)",
+      "weight": 10
+    },
+    {
+      "parent": "Process Models",
+      "child": "Waterfall",
+      "weight": 8
+    },
+    {
+      "parent": "Product Management",
+      "child": "Analytics Frameworks",
+      "weight": 2
+    },
+    {
+      "parent": "Product Management",
+      "child": "Product Management Artifacts",
+      "weight": 2
+    },
+    {
+      "parent": "Product Management",
+      "child": "Product Management Practices",
+      "weight": 5
+    },
+    {
+      "parent": "Product Management",
+      "child": "Product Management Roles",
+      "weight": 3
+    },
+    {
+      "parent": "Product Management Artifacts",
+      "child": "Product Roadmap",
+      "weight": 2
+    },
+    {
+      "parent": "Product Management Practices",
+      "child": "Backlog Management",
+      "weight": 2
+    },
+    {
+      "parent": "Product Management Practices",
+      "child": "Product Life Cycle Management",
+      "weight": 2
+    },
+    {
+      "parent": "Product Management Practices",
+      "child": "Product Roadmap",
+      "weight": 4
+    },
+    {
+      "parent": "Product Management Roles",
+      "child": "AI Product Manager",
+      "weight": 5
+    },
+    {
+      "parent": "Product Management Roles",
+      "child": "AI Product Owner",
+      "weight": 2
+    },
+    {
+      "parent": "Product Management Roles",
+      "child": "Analytics Product Manager",
+      "weight": 3
+    },
+    {
+      "parent": "Product Management Roles",
+      "child": "Data Product Manager",
+      "weight": 4
+    },
+    {
+      "parent": "Product Management Roles",
+      "child": "Data Product Owner",
+      "weight": 3
+    },
+    {
+      "parent": "Product Management Roles",
+      "child": "Data Science Product Manager",
+      "weight": 7
+    },
+    {
+      "parent": "Professional Fields",
+      "child": "Software Engineering",
+      "weight": 2
+    },
+    {
+      "parent": "Project Management Certifications",
+      "child": "PRINCE2",
+      "weight": 2
+    },
+    {
+      "parent": "Project Management Certifications",
+      "child": "Project Management Professional (PMP)",
+      "weight": 2
+    },
+    {
+      "parent": "Project Management Practices",
+      "child": "Risk Management",
+      "weight": 2
+    },
+    {
+      "parent": "Project Management Practices",
+      "child": "Stakeholder Management",
+      "weight": 3
+    },
+    {
+      "parent": "Project Management Roles",
+      "child": "Data Science Project Manager",
+      "weight": 3
+    },
+    {
+      "parent": "Project Outcomes",
+      "child": "Data Science Project Failure",
+      "weight": 2
+    },
+    {
+      "parent": "Project Planning",
+      "child": "Data Science Project Roadmap",
+      "weight": 3
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Analysis Techniques",
+      "weight": 2
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Data Management",
+      "weight": 2
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Data Science Ethics",
+      "weight": 5
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Data Science Metrics",
+      "weight": 2
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Data Science Tools",
+      "weight": 3
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Delivery Strategies",
+      "weight": 2
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Model Operations",
+      "weight": 2
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Process Maturity",
+      "weight": 2
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Project Deliverables",
+      "weight": 2
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Project Management Practices",
+      "weight": 3
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Project Metrics",
+      "weight": 2
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Project Outcomes",
+      "weight": 2
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Project Planning",
+      "weight": 5
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Project Risk",
+      "weight": 3
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Project Risk Management",
+      "weight": 2
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Project Types",
+      "weight": 2
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Team Coordination",
+      "weight": 2
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Team Practices",
+      "weight": 2
+    },
+    {
+      "parent": "Project Roles",
+      "child": "Data Science Project Manager",
+      "weight": 2
+    },
+    {
+      "parent": "Responsible AI",
+      "child": "AI Governance Framework",
+      "weight": 2
+    },
+    {
+      "parent": "Responsible AI",
+      "child": "Explainable AI",
+      "weight": 2
+    },
+    {
+      "parent": "Scrum Artifacts",
+      "child": "Increment",
+      "weight": 2
+    },
+    {
+      "parent": "Scrum Artifacts",
+      "child": "Product Backlog",
+      "weight": 3
+    },
+    {
+      "parent": "Scrum Artifacts",
+      "child": "Sprint Backlog",
+      "weight": 2
+    },
+    {
+      "parent": "Scrum Events",
+      "child": "Daily Scrum",
+      "weight": 2
+    },
+    {
+      "parent": "Scrum Events",
+      "child": "Sprint",
+      "weight": 5
+    },
+    {
+      "parent": "Scrum Events",
+      "child": "Sprint Planning",
+      "weight": 3
+    },
+    {
+      "parent": "Scrum Events",
+      "child": "Sprint Retrospective",
+      "weight": 4
+    },
+    {
+      "parent": "Scrum Events",
+      "child": "Sprint Review",
+      "weight": 4
+    },
+    {
+      "parent": "Scrum Roles",
+      "child": "Development Team",
+      "weight": 2
+    },
+    {
+      "parent": "Scrum Roles",
+      "child": "Product Owner",
+      "weight": 5
+    },
+    {
+      "parent": "Scrum Roles",
+      "child": "Scrum Master",
+      "weight": 4
+    },
+    {
+      "parent": "Team Process Categories",
+      "child": "Ad Hoc Data Science",
+      "weight": 2
+    },
+    {
+      "parent": "Team Structure",
+      "child": "Centralized Data Science Consultants",
+      "weight": 2
+    },
+    {
+      "parent": "Team Structure",
+      "child": "Centralized Data Science Team",
+      "weight": 3
+    },
+    {
+      "parent": "Team Structure",
+      "child": "Decentralized Data Science Team",
+      "weight": 3
+    },
+    {
+      "parent": "Teams and Roles",
+      "child": "Data Driven Scrum Roles",
+      "weight": 2
+    },
+    {
+      "parent": "Teams and Roles",
+      "child": "Data Science Roles",
+      "weight": 15
+    },
+    {
+      "parent": "Teams and Roles",
+      "child": "Data Science Team",
+      "weight": 2
+    },
+    {
+      "parent": "Teams and Roles",
+      "child": "Management Roles",
+      "weight": 2
+    },
+    {
+      "parent": "Teams and Roles",
+      "child": "Product Management Roles",
+      "weight": 6
+    },
+    {
+      "parent": "Teams and Roles",
+      "child": "Professional Fields",
+      "weight": 3
+    },
+    {
+      "parent": "Teams and Roles",
+      "child": "Project Management Certifications",
+      "weight": 2
+    },
+    {
+      "parent": "Teams and Roles",
+      "child": "Project Management Roles",
+      "weight": 3
+    },
+    {
+      "parent": "Teams and Roles",
+      "child": "Project Roles",
+      "weight": 2
+    },
+    {
+      "parent": "Teams and Roles",
+      "child": "Scrum Roles",
+      "weight": 6
+    },
+    {
+      "parent": "Teams and Roles",
+      "child": "Team Structure",
+      "weight": 3
+    }
+  ],
+  "relations": [
+    {
+      "head": "AI Product Manager",
+      "relation": "produces",
+      "tail": "Minimum Viable Product (MVP)",
+      "weight": 2
+    },
+    {
+      "head": "Ad Hoc Process",
+      "relation": "alternative to",
+      "tail": "Data Science Life Cycle",
+      "weight": 2
+    },
+    {
+      "head": "Agile Data Science",
+      "relation": "uses",
+      "tail": "Vertical Slicing",
+      "weight": 2
+    },
+    {
+      "head": "Backlog Management",
+      "relation": "uses",
+      "tail": "User Story",
+      "weight": 2
+    },
+    {
+      "head": "Business Understanding",
+      "relation": "precedes",
+      "tail": "Data Understanding",
+      "weight": 3
+    },
+    {
+      "head": "CRISP-DM",
+      "relation": "alternative to",
+      "tail": "SEMMA",
+      "weight": 2
+    },
+    {
+      "head": "CRISP-DM",
+      "relation": "compares with",
+      "tail": "Waterfall",
+      "weight": 3
+    },
+    {
+      "head": "CRISP-DM",
+      "relation": "has phase",
+      "tail": "Business Understanding",
+      "weight": 10
+    },
+    {
+      "head": "CRISP-DM",
+      "relation": "has phase",
+      "tail": "Data Preparation",
+      "weight": 10
+    },
+    {
+      "head": "CRISP-DM",
+      "relation": "has phase",
+      "tail": "Data Understanding",
+      "weight": 8
+    },
+    {
+      "head": "CRISP-DM",
+      "relation": "has phase",
+      "tail": "Deployment",
+      "weight": 10
+    },
+    {
+      "head": "CRISP-DM",
+      "relation": "has phase",
+      "tail": "Evaluation",
+      "weight": 9
+    },
+    {
+      "head": "CRISP-DM",
+      "relation": "has phase",
+      "tail": "Modeling",
+      "weight": 8
+    },
+    {
+      "head": "CRISP-DM",
+      "relation": "uses",
+      "tail": "Data Driven Scrum",
+      "weight": 2
+    },
+    {
+      "head": "CRISP-DM",
+      "relation": "uses",
+      "tail": "Kanban",
+      "weight": 2
+    },
+    {
+      "head": "CRISP-DM",
+      "relation": "uses",
+      "tail": "Scrum",
+      "weight": 2
+    },
+    {
+      "head": "Capability-Based Iteration",
+      "relation": "part of",
+      "tail": "Product Increment",
+      "weight": 2
+    },
+    {
+      "head": "Centralized Data Science Consultants",
+      "relation": "alternative to",
+      "tail": "Decentralized Data Science Team",
+      "weight": 2
+    },
+    {
+      "head": "Data Analyst",
+      "relation": "compares with",
+      "tail": "Data Scientist",
+      "weight": 2
+    },
+    {
+      "head": "Data Driven Scrum",
+      "relation": "alternative to",
+      "tail": "Scrum",
+      "weight": 11
+    },
+    {
+      "head": "Data Driven Scrum",
+      "relation": "has phase",
+      "tail": "Iteration",
+      "weight": 2
+    },
+    {
+      "head": "Data Driven Scrum",
+      "relation": "performed by",
+      "tail": "Process Expert",
+      "weight": 2
+    },
+    {
+      "head": "Data Driven Scrum",
+      "relation": "performed by",
+      "tail": "Product Owner",
+      "weight": 2
+    },
+    {
+      "head": "Data Driven Scrum",
+      "relation": "uses",
+      "tail": "Capability-Based Iteration",
+      "weight": 2
+    },
+    {
+      "head": "Data Driven Scrum",
+      "relation": "uses",
+      "tail": "Task Board",
+      "weight": 2
+    },
+    {
+      "head": "Data Preparation",
+      "relation": "precedes",
+      "tail": "Modeling",
+      "weight": 3
+    },
+    {
+      "head": "Data Product Manager",
+      "relation": "compares with",
+      "tail": "Data Product Owner",
+      "weight": 2
+    },
+    {
+      "head": "Data Scientist",
+      "relation": "compares with",
+      "tail": "Software Engineer",
+      "weight": 2
+    },
+    {
+      "head": "Data Understanding",
+      "relation": "precedes",
+      "tail": "Data Preparation",
+      "weight": 3
+    },
+    {
+      "head": "Evaluation",
+      "relation": "precedes",
+      "tail": "Deployment",
+      "weight": 4
+    },
+    {
+      "head": "Explainable AI",
+      "relation": "applies to",
+      "tail": "Black Box Model",
+      "weight": 2
+    },
+    {
+      "head": "Kanban",
+      "relation": "alternative to",
+      "tail": "Scrum",
+      "weight": 3
+    },
+    {
+      "head": "Kanban",
+      "relation": "uses",
+      "tail": "Kanban Board",
+      "weight": 2
+    },
+    {
+      "head": "Kanban",
+      "relation": "uses",
+      "tail": "Work In Progress Limit",
+      "weight": 2
+    },
+    {
+      "head": "Knowledge Discovery in Databases (KDD)",
+      "relation": "compares with",
+      "tail": "Waterfall",
+      "weight": 2
+    },
+    {
+      "head": "Modeling",
+      "relation": "precedes",
+      "tail": "Evaluation",
+      "weight": 3
+    },
+    {
+      "head": "OSEMN",
+      "relation": "compares with",
+      "tail": "CRISP-DM",
+      "weight": 2
+    },
+    {
+      "head": "OSEMN",
+      "relation": "has phase",
+      "tail": "Explore",
+      "weight": 2
+    },
+    {
+      "head": "OSEMN",
+      "relation": "has phase",
+      "tail": "Interpret",
+      "weight": 3
+    },
+    {
+      "head": "OSEMN",
+      "relation": "has phase",
+      "tail": "Modeling",
+      "weight": 2
+    },
+    {
+      "head": "OSEMN",
+      "relation": "has phase",
+      "tail": "Obtain",
+      "weight": 4
+    },
+    {
+      "head": "OSEMN",
+      "relation": "has phase",
+      "tail": "Scrub",
+      "weight": 2
+    },
+    {
+      "head": "Obtain",
+      "relation": "precedes",
+      "tail": "Scrub",
+      "weight": 2
+    },
+    {
+      "head": "People Management",
+      "relation": "performed by",
+      "tail": "Data Science Manager",
+      "weight": 2
+    },
+    {
+      "head": "Product Owner",
+      "relation": "produces",
+      "tail": "Product Backlog",
+      "weight": 2
+    },
+    {
+      "head": "Research Phase",
+      "relation": "precedes",
+      "tail": "Development Phase",
+      "weight": 2
+    },
+    {
+      "head": "SEMMA",
+      "relation": "alternative to",
+      "tail": "CRISP-DM",
+      "weight": 2
+    },
+    {
+      "head": "SEMMA",
+      "relation": "compares with",
+      "tail": "CRISP-DM",
+      "weight": 4
+    },
+    {
+      "head": "SEMMA",
+      "relation": "compares with",
+      "tail": "Knowledge Discovery in Databases (KDD)",
+      "weight": 2
+    },
+    {
+      "head": "SEMMA",
+      "relation": "compares with",
+      "tail": "Waterfall",
+      "weight": 2
+    },
+    {
+      "head": "Scrum",
+      "relation": "has phase",
+      "tail": "Sprint",
+      "weight": 2
+    },
+    {
+      "head": "Scrum",
+      "relation": "performed by",
+      "tail": "Development Team",
+      "weight": 2
+    },
+    {
+      "head": "Scrum",
+      "relation": "performed by",
+      "tail": "Product Owner",
+      "weight": 3
+    },
+    {
+      "head": "Scrum",
+      "relation": "performed by",
+      "tail": "Scrum Master",
+      "weight": 3
+    },
+    {
+      "head": "Scrum",
+      "relation": "uses",
+      "tail": "Product Backlog",
+      "weight": 4
+    },
+    {
+      "head": "Scrum",
+      "relation": "uses",
+      "tail": "Sprint",
+      "weight": 2
+    },
+    {
+      "head": "Sprint",
+      "relation": "has phase",
+      "tail": "Daily Scrum",
+      "weight": 2
+    },
+    {
+      "head": "Sprint",
+      "relation": "has phase",
+      "tail": "Sprint Planning",
+      "weight": 2
+    },
+    {
+      "head": "Sprint",
+      "relation": "has phase",
+      "tail": "Sprint Retrospective",
+      "weight": 3
+    },
+    {
+      "head": "Sprint",
+      "relation": "has phase",
+      "tail": "Sprint Review",
+      "weight": 3
+    },
+    {
+      "head": "Sprint",
+      "relation": "produces",
+      "tail": "Increment",
+      "weight": 2
+    },
+    {
+      "head": "Sprint Planning",
+      "relation": "produces",
+      "tail": "Sprint Backlog",
+      "weight": 2
+    },
+    {
+      "head": "Sprint Review",
+      "relation": "precedes",
+      "tail": "Sprint Retrospective",
+      "weight": 2
+    },
+    {
+      "head": "Team Data Science Process (TDSP)",
+      "relation": "compares with",
+      "tail": "CRISP-DM",
+      "weight": 2
+    },
+    {
+      "head": "Team Data Science Process (TDSP)",
+      "relation": "has phase",
+      "tail": "Business Understanding",
+      "weight": 2
+    },
+    {
+      "head": "Team Data Science Process (TDSP)",
+      "relation": "has phase",
+      "tail": "Deployment",
+      "weight": 2
+    },
+    {
+      "head": "Team Data Science Process (TDSP)",
+      "relation": "uses",
+      "tail": "CRISP-DM",
+      "weight": 2
+    },
+    {
+      "head": "Team Data Science Process (TDSP)",
+      "relation": "uses",
+      "tail": "Scrum",
+      "weight": 2
+    },
+    {
+      "head": "Vertical Slicing",
+      "relation": "alternative to",
+      "tail": "Horizontal Slicing",
+      "weight": 2
+    }
+  ],
+  "params": {
+    "alpha": 0.0,
+    "min_weight": 2,
+    "beta": 0.0,
+    "relations": true,
+    "min_rel_weight": 2
+  },
+  "stats": {
+    "n_subgraphs": 74,
+    "nodes_raw": 559,
+    "edges_raw": 650,
+    "relations_raw": 750,
+    "nodes_final": 163,
+    "edges_final": 175,
+    "has_cycles": false,
+    "example_cycle": null,
+    "roots_detected": [
+      "Data Science Project Management"
+    ],
+    "relations_final": 69,
+    "relation_endpoints_off_backbone": [
+      "People Management",
+      "Software Engineer"
+    ]
+  }
+}

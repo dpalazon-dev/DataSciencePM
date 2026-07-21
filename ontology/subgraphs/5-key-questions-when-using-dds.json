@@ -1,0 +1,45 @@
+{
+  "doc_id": "5-key-questions-when-using-dds",
+  "source": "https://www.datascience-pm.com/5-key-questions-when-using-dds/",
+  "leaf_concepts": [
+    "Data Driven Scrum (DDS)",
+    "Create-Observe-Analyze Cycle",
+    "Capability-Based Iteration",
+    "Product Increment",
+    "Backlog Item",
+    "Time-Boxed Iteration",
+    "Iteration Review Meeting",
+    "CRISP-DM",
+    "Evaluation",
+    "Deployment",
+    "Sequential Life Cycle",
+    "Vertical Slicing"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Data Driven Scrum (DDS)"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Data Driven Scrum Activities", "Create-Observe-Analyze Cycle"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Data Driven Scrum Activities", "Capability-Based Iteration"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Data Driven Scrum Activities", "Product Increment"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Data Driven Scrum Artifacts", "Backlog Item"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Iteration Types", "Time-Boxed Iteration"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Practices", "Iteration Review Meeting"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "CRISP-DM"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Evaluation"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Deployment"],
+    ["Data Science Project Management", "Life Cycle Models", "Life Cycle Types", "Sequential Life Cycle"],
+    ["Data Science Project Management", "Project Practices", "Delivery Strategies", "Vertical Slicing"]
+  ],
+  "relations": [
+    {"head": "Data Driven Scrum (DDS)", "relation": "uses", "tail": "Create-Observe-Analyze Cycle"},
+    {"head": "Data Driven Scrum (DDS)", "relation": "uses", "tail": "Iteration Review Meeting"},
+    {"head": "Create-Observe-Analyze Cycle", "relation": "part of", "tail": "Capability-Based Iteration"},
+    {"head": "Create-Observe-Analyze Cycle", "relation": "applies to", "tail": "Backlog Item"},
+    {"head": "Create-Observe-Analyze Cycle", "relation": "applies to", "tail": "CRISP-DM"},
+    {"head": "Capability-Based Iteration", "relation": "part of", "tail": "Product Increment"},
+    {"head": "Capability-Based Iteration", "relation": "alternative to", "tail": "Time-Boxed Iteration"},
+    {"head": "Capability-Based Iteration", "relation": "uses", "tail": "Vertical Slicing"},
+    {"head": "CRISP-DM", "relation": "has phase", "tail": "Evaluation"},
+    {"head": "CRISP-DM", "relation": "has phase", "tail": "Deployment"},
+    {"head": "Vertical Slicing", "relation": "alternative to", "tail": "Sequential Life Cycle"}
+  ]
+}

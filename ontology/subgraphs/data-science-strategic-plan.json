@@ -1,0 +1,48 @@
+{
+  "doc_id": "data-science-strategic-plan",
+  "source": "https://www.datascience-pm.com/data-science-strategic-plan/",
+  "leaf_concepts": [
+    "Data Science Vision",
+    "Data Science Culture",
+    "Data Strategy",
+    "Data Science Technology Strategy",
+    "Data Science Team Composition",
+    "FAIR Data Principles",
+    "Ethical Data Use",
+    "Centralized Data Science Team",
+    "Decentralized Data Science Team",
+    "Chief Data Officer",
+    "Data Science Team Manager",
+    "Chief Information Officer",
+    "Data Science Opportunity Prioritization"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Project Practices", "Data Science Strategic Plan", "Data Science Vision"],
+    ["Data Science Project Management", "Project Practices", "Data Science Strategic Plan", "Data Science Culture"],
+    ["Data Science Project Management", "Project Practices", "Data Science Strategic Plan", "Data Strategy"],
+    ["Data Science Project Management", "Project Practices", "Data Science Strategic Plan", "Data Science Technology Strategy"],
+    ["Data Science Project Management", "Project Practices", "Data Science Strategic Plan", "Data Science Team Composition"],
+    ["Data Science Project Management", "Project Practices", "Data Governance", "FAIR Data Principles"],
+    ["Data Science Project Management", "Project Practices", "Data Governance", "Ethical Data Use"],
+    ["Data Science Project Management", "Teams and Roles", "Team Structure", "Centralized Data Science Team"],
+    ["Data Science Project Management", "Teams and Roles", "Team Structure", "Decentralized Data Science Team"],
+    ["Data Science Project Management", "Teams and Roles", "Management Roles", "Chief Data Officer"],
+    ["Data Science Project Management", "Teams and Roles", "Management Roles", "Data Science Team Manager"],
+    ["Data Science Project Management", "Teams and Roles", "Management Roles", "Chief Information Officer"],
+    ["Data Science Project Management", "Product Management", "Product Management Practices", "Data Science Opportunity Prioritization"]
+  ],
+  "relations": [
+    {"head": "Data Science Vision", "relation": "part of", "tail": "Data Science Strategic Plan"},
+    {"head": "Data Science Culture", "relation": "part of", "tail": "Data Science Strategic Plan"},
+    {"head": "Data Strategy", "relation": "part of", "tail": "Data Science Strategic Plan"},
+    {"head": "Data Science Technology Strategy", "relation": "part of", "tail": "Data Science Strategic Plan"},
+    {"head": "Data Science Team Composition", "relation": "part of", "tail": "Data Science Strategic Plan"},
+    {"head": "Data Science Opportunity Prioritization", "relation": "part of", "tail": "Data Science Strategic Plan"},
+    {"head": "Data Strategy", "relation": "uses", "tail": "FAIR Data Principles"},
+    {"head": "Data Strategy", "relation": "uses", "tail": "Ethical Data Use"},
+    {"head": "Centralized Data Science Team", "relation": "alternative to", "tail": "Decentralized Data Science Team"},
+    {"head": "Data Science Vision", "relation": "performed by", "tail": "Chief Data Officer"},
+    {"head": "Data Science Vision", "relation": "performed by", "tail": "Data Science Team Manager"},
+    {"head": "Data Science Vision", "relation": "performed by", "tail": "Chief Information Officer"}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "doc_id": "kdd-and-data-mining",
+  "source": "https://www.datascience-pm.com/kdd-and-data-mining/",
+  "leaf_concepts": [
+    "Knowledge Discovery in Databases (KDD)",
+    "Data Mining",
+    "Knowledge Discovery in Data Science (KDDS)",
+    "CRISP-DM",
+    "Data Science Life Cycle",
+    "Modeling",
+    "Big Data Project"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "Knowledge Discovery in Databases (KDD)"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "Knowledge Discovery in Data Science (KDDS)"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "CRISP-DM"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Data Mining"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Modeling"],
+    ["Data Science Project Management", "Life Cycle Models", "Life Cycle Concepts", "Data Science Life Cycle"],
+    ["Data Science Project Management", "Project Practices", "Project Types", "Big Data Project"]
+  ],
+  "relations": [
+    {"head": "Knowledge Discovery in Databases (KDD)", "relation": "has phase", "tail": "Data Mining"},
+    {"head": "Data Mining", "relation": "part of", "tail": "Knowledge Discovery in Databases (KDD)"},
+    {"head": "Data Mining", "relation": "compares with", "tail": "Modeling"},
+    {"head": "Knowledge Discovery in Data Science (KDDS)", "relation": "compares with", "tail": "Knowledge Discovery in Databases (KDD)"},
+    {"head": "Knowledge Discovery in Data Science (KDDS)", "relation": "compares with", "tail": "CRISP-DM"},
+    {"head": "Knowledge Discovery in Data Science (KDDS)", "relation": "applies to", "tail": "Big Data Project"}
+  ]
+}

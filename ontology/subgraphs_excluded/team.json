@@ -1,0 +1,35 @@
+{
+  "doc_id": "team",
+  "source": "https://www.datascience-pm.com/team/",
+  "leaf_concepts": [
+    "Data Science Project Manager",
+    "Data Science Manager",
+    "Centralized Data Science Team",
+    "Decentralized Data Science Team",
+    "Data Product Manager",
+    "Data Product Owner",
+    "Analytics Product Manager",
+    "Data Science Product Manager",
+    "AI Product Manager",
+    "AI Product Owner",
+    "AI Program Manager",
+    "Responsible AI"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Data Science Project Manager"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Data Science Manager"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Structure", "Centralized Data Science Team"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Structure", "Decentralized Data Science Team"],
+    ["Data Science Project Management", "Product Management", "Data Product Roles", "Data Product Manager"],
+    ["Data Science Project Management", "Product Management", "Data Product Roles", "Data Product Owner"],
+    ["Data Science Project Management", "Product Management", "Data Product Roles", "Analytics Product Manager"],
+    ["Data Science Project Management", "Product Management", "Data Product Roles", "Data Science Product Manager"],
+    ["Data Science Project Management", "AI and ML Project Management", "AI Roles", "AI Product Manager"],
+    ["Data Science Project Management", "AI and ML Project Management", "AI Roles", "AI Product Owner"],
+    ["Data Science Project Management", "AI and ML Project Management", "AI Roles", "AI Program Manager"],
+    ["Data Science Project Management", "AI and ML Project Management", "AI Governance", "Responsible AI"]
+  ],
+  "relations": [
+    {"head": "Centralized Data Science Team", "relation": "alternative to", "tail": "Decentralized Data Science Team"}
+  ]
+}

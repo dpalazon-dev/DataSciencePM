@@ -1,0 +1,49 @@
+{
+  "doc_id": "data-driven-scrum",
+  "source": "https://www.datascience-pm.com/data-driven-scrum/",
+  "leaf_concepts": [
+    "Data Driven Scrum (DDS)",
+    "Scrum",
+    "Product Owner",
+    "Process Expert",
+    "DDS Team Member",
+    "Backlog Item",
+    "Backlog",
+    "Item Breakdown Board (IBB)",
+    "Task Board",
+    "Backlog Refinement",
+    "Capability-Based Iteration",
+    "Product Increment",
+    "Create-Observe-Analyze Cycle"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Data Driven Scrum (DDS)"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Scrum"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Data Driven Scrum Artifacts", "Backlog Item"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Data Driven Scrum Artifacts", "Backlog"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Data Driven Scrum Artifacts", "Item Breakdown Board (IBB)"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Data Driven Scrum Artifacts", "Task Board"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Data Driven Scrum Activities", "Backlog Refinement"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Data Driven Scrum Activities", "Capability-Based Iteration"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Data Driven Scrum Activities", "Product Increment"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Data Driven Scrum Activities", "Create-Observe-Analyze Cycle"],
+    ["Data Science Project Management", "Teams and Roles", "Data Driven Scrum Roles", "Product Owner"],
+    ["Data Science Project Management", "Teams and Roles", "Data Driven Scrum Roles", "Process Expert"],
+    ["Data Science Project Management", "Teams and Roles", "Data Driven Scrum Roles", "DDS Team Member"]
+  ],
+  "relations": [
+    {"head": "Data Driven Scrum (DDS)", "relation": "alternative to", "tail": "Scrum"},
+    {"head": "Data Driven Scrum (DDS)", "relation": "performed by", "tail": "Product Owner"},
+    {"head": "Data Driven Scrum (DDS)", "relation": "performed by", "tail": "Process Expert"},
+    {"head": "Data Driven Scrum (DDS)", "relation": "performed by", "tail": "DDS Team Member"},
+    {"head": "Data Driven Scrum (DDS)", "relation": "uses", "tail": "Backlog"},
+    {"head": "Data Driven Scrum (DDS)", "relation": "uses", "tail": "Item Breakdown Board (IBB)"},
+    {"head": "Data Driven Scrum (DDS)", "relation": "uses", "tail": "Task Board"},
+    {"head": "Data Driven Scrum (DDS)", "relation": "uses", "tail": "Capability-Based Iteration"},
+    {"head": "Backlog Item", "relation": "part of", "tail": "Backlog"},
+    {"head": "Backlog Refinement", "relation": "performed by", "tail": "Product Owner"},
+    {"head": "Backlog Refinement", "relation": "produces", "tail": "Item Breakdown Board (IBB)"},
+    {"head": "Capability-Based Iteration", "relation": "part of", "tail": "Product Increment"},
+    {"head": "Capability-Based Iteration", "relation": "uses", "tail": "Create-Observe-Analyze Cycle"}
+  ]
+}

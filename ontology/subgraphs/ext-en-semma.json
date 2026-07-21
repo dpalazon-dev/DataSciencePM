@@ -1,0 +1,45 @@
+{
+  "doc_id": "ext-en-semma",
+  "source": "https://en.wikipedia.org/wiki/SEMMA",
+  "leaf_concepts": [
+    "SEMMA",
+    "Sample Phase",
+    "Explore Phase",
+    "Modify Phase",
+    "Model Phase",
+    "Assess Phase",
+    "CRISP-DM",
+    "Business Understanding",
+    "Data Mining",
+    "SAS Enterprise Miner"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "SEMMA"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Sample Phase"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Explore Phase"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Modify Phase"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Model Phase"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Assess Phase"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "CRISP-DM"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Business Understanding"],
+    ["Data Science Project Management", "Teams and Roles", "Professional Fields", "Data Mining"],
+    ["Data Science Project Management", "Project Practices", "Data Science Tools", "SAS Enterprise Miner"]
+  ],
+  "relations": [
+    {"head": "SEMMA", "relation": "has phase", "tail": "Sample Phase"},
+    {"head": "SEMMA", "relation": "has phase", "tail": "Explore Phase"},
+    {"head": "SEMMA", "relation": "has phase", "tail": "Modify Phase"},
+    {"head": "SEMMA", "relation": "has phase", "tail": "Model Phase"},
+    {"head": "SEMMA", "relation": "has phase", "tail": "Assess Phase"},
+    {"head": "Sample Phase", "relation": "precedes", "tail": "Explore Phase"},
+    {"head": "Explore Phase", "relation": "precedes", "tail": "Modify Phase"},
+    {"head": "Modify Phase", "relation": "precedes", "tail": "Model Phase"},
+    {"head": "Model Phase", "relation": "precedes", "tail": "Assess Phase"},
+    {"head": "SEMMA", "relation": "applies to", "tail": "Data Mining"},
+    {"head": "SEMMA", "relation": "applies to", "tail": "SAS Enterprise Miner"},
+    {"head": "SEMMA", "relation": "alternative to", "tail": "CRISP-DM"},
+    {"head": "CRISP-DM", "relation": "applies to", "tail": "Data Mining"},
+    {"head": "CRISP-DM", "relation": "has phase", "tail": "Business Understanding"},
+    {"head": "Business Understanding", "relation": "precedes", "tail": "Sample Phase"}
+  ]
+}

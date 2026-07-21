@@ -1,0 +1,48 @@
+{
+  "doc_id": "agile-ai",
+  "source": "https://www.datascience-pm.com/agile-ai/",
+  "leaf_concepts": [
+    "Agile AI",
+    "Agile Manifesto",
+    "Scrum",
+    "Kanban",
+    "Data Driven Scrum",
+    "Cross-Functional Collaboration",
+    "Continuous Improvement",
+    "Minimum Viable AI (MVAI)",
+    "Incremental Model Improvement",
+    "Wizard of Oz Approach",
+    "Model Performance Metrics",
+    "Key Performance Indicators (KPIs)"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile AI"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Foundations", "Agile Manifesto"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Scrum"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Kanban"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Data Driven Scrum"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Practices", "Cross-Functional Collaboration"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Practices", "Continuous Improvement"],
+    ["Data Science Project Management", "AI and ML Project Management", "AI Deliverables", "Minimum Viable AI (MVAI)"],
+    ["Data Science Project Management", "AI and ML Project Management", "AI Delivery Practices", "Incremental Model Improvement"],
+    ["Data Science Project Management", "AI and ML Project Management", "AI Delivery Practices", "Wizard of Oz Approach"],
+    ["Data Science Project Management", "Project Practices", "Data Science Metrics", "Model Performance Metrics"],
+    ["Data Science Project Management", "Project Practices", "Data Science Metrics", "Key Performance Indicators (KPIs)"]
+  ],
+  "relations": [
+    {"head": "Agile AI", "relation": "uses", "tail": "Agile Manifesto"},
+    {"head": "Agile AI", "relation": "uses", "tail": "Scrum"},
+    {"head": "Agile AI", "relation": "uses", "tail": "Kanban"},
+    {"head": "Agile AI", "relation": "uses", "tail": "Data Driven Scrum"},
+    {"head": "Agile AI", "relation": "uses", "tail": "Cross-Functional Collaboration"},
+    {"head": "Agile AI", "relation": "uses", "tail": "Continuous Improvement"},
+    {"head": "Agile AI", "relation": "produces", "tail": "Minimum Viable AI (MVAI)"},
+    {"head": "Agile AI", "relation": "uses", "tail": "Incremental Model Improvement"},
+    {"head": "Agile AI", "relation": "uses", "tail": "Model Performance Metrics"},
+    {"head": "Agile AI", "relation": "uses", "tail": "Key Performance Indicators (KPIs)"},
+    {"head": "Incremental Model Improvement", "relation": "uses", "tail": "Wizard of Oz Approach"},
+    {"head": "Incremental Model Improvement", "relation": "part of", "tail": "Continuous Improvement"},
+    {"head": "Minimum Viable AI (MVAI)", "relation": "precedes", "tail": "Incremental Model Improvement"},
+    {"head": "Agile Manifesto", "relation": "precedes", "tail": "Scrum"}
+  ]
+}

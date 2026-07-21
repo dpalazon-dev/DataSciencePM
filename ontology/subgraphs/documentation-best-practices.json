@@ -1,0 +1,50 @@
+{
+  "doc_id": "documentation-best-practices",
+  "source": "https://www.datascience-pm.com/documentation-best-practices/",
+  "leaf_concepts": [
+    "Data Science Design Document",
+    "Data Documentation",
+    "Experimental Design Documentation",
+    "Algorithm Documentation",
+    "Code Documentation",
+    "Infrastructure Documentation",
+    "User Documentation",
+    "Model Card",
+    "Data Science Project Checklist",
+    "Product Backlog",
+    "User Story",
+    "Minimum Viable Product (MVP)",
+    "CRISP-DM",
+    "Team Data Science Process (TDSP)",
+    "Scrum",
+    "Data Driven Scrum"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Project Practices", "Data Science Documentation", "Data Science Design Document"],
+    ["Data Science Project Management", "Project Practices", "Data Science Documentation", "Data Documentation"],
+    ["Data Science Project Management", "Project Practices", "Data Science Documentation", "Experimental Design Documentation"],
+    ["Data Science Project Management", "Project Practices", "Data Science Documentation", "Algorithm Documentation"],
+    ["Data Science Project Management", "Project Practices", "Data Science Documentation", "Code Documentation"],
+    ["Data Science Project Management", "Project Practices", "Data Science Documentation", "Infrastructure Documentation"],
+    ["Data Science Project Management", "Project Practices", "Data Science Documentation", "User Documentation"],
+    ["Data Science Project Management", "Project Practices", "Documentation Templates", "Model Card"],
+    ["Data Science Project Management", "Project Practices", "Documentation Templates", "Data Science Project Checklist"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Artifacts", "Product Backlog"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Artifacts", "User Story"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Scrum"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Data Driven Scrum"],
+    ["Data Science Project Management", "Product Management", "Minimum Viable Product (MVP)"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "CRISP-DM"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "Team Data Science Process (TDSP)"]
+  ],
+  "relations": [
+    {"head": "Scrum", "relation": "uses", "tail": "Product Backlog"},
+    {"head": "Data Driven Scrum", "relation": "uses", "tail": "Product Backlog"},
+    {"head": "User Story", "relation": "part of", "tail": "Product Backlog"},
+    {"head": "Minimum Viable Product (MVP)", "relation": "part of", "tail": "Data Science Design Document"},
+    {"head": "CRISP-DM", "relation": "produces", "tail": "Documentation Templates"},
+    {"head": "Team Data Science Process (TDSP)", "relation": "produces", "tail": "Documentation Templates"},
+    {"head": "Model Card", "relation": "applies to", "tail": "Algorithm Documentation"},
+    {"head": "Data Science Documentation", "relation": "uses", "tail": "Documentation Templates"}
+  ]
+}

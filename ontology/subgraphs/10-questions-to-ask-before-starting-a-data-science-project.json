@@ -1,0 +1,41 @@
+{
+  "doc_id": "10-questions-to-ask-before-starting-a-data-science-project",
+  "source": "https://www.datascience-pm.com/10-questions-to-ask-before-starting-a-data-science-project/",
+  "leaf_concepts": [
+    "Business Request Clarification",
+    "Business Need Identification",
+    "Stakeholder Identification",
+    "Stakeholder Expectation Setting",
+    "Minimal Valuable Deliverable",
+    "Project Value Definition",
+    "Project Purpose Definition",
+    "Resource Planning",
+    "Risk Identification",
+    "Data Science Ethics Questions",
+    "Model Bias",
+    "Data Science Project Roadmap",
+    "Fail Fast"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Project Practices", "Project Initiation", "Business Request Clarification"],
+    ["Data Science Project Management", "Project Practices", "Project Initiation", "Business Need Identification"],
+    ["Data Science Project Management", "Project Practices", "Project Initiation", "Stakeholder Identification"],
+    ["Data Science Project Management", "Project Practices", "Project Initiation", "Stakeholder Expectation Setting"],
+    ["Data Science Project Management", "Project Practices", "Project Initiation", "Minimal Valuable Deliverable"],
+    ["Data Science Project Management", "Project Practices", "Project Initiation", "Project Value Definition"],
+    ["Data Science Project Management", "Project Practices", "Project Initiation", "Project Purpose Definition"],
+    ["Data Science Project Management", "Project Practices", "Project Initiation", "Resource Planning"],
+    ["Data Science Project Management", "Project Practices", "Risk Management", "Risk Identification"],
+    ["Data Science Project Management", "Project Practices", "Risk Management", "Data Science Ethics Questions"],
+    ["Data Science Project Management", "Project Practices", "Risk Management", "Model Bias"],
+    ["Data Science Project Management", "Project Practices", "Project Planning", "Data Science Project Roadmap"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Practices", "Fail Fast"]
+  ],
+  "relations": [
+    {"head": "Business Need Identification", "relation": "compares with", "tail": "Business Request Clarification"},
+    {"head": "Stakeholder Expectation Setting", "relation": "uses", "tail": "Data Science Project Roadmap"},
+    {"head": "Minimal Valuable Deliverable", "relation": "uses", "tail": "Fail Fast"},
+    {"head": "Risk Identification", "relation": "uses", "tail": "Data Science Ethics Questions"},
+    {"head": "Risk Identification", "relation": "applies to", "tail": "Model Bias"}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "doc_id": "data-science-project-checklist",
+  "source": "https://www.datascience-pm.com/data-science-project-checklist/",
+  "leaf_concepts": [
+    "Data Science Project Checklist",
+    "Problem Statement",
+    "Solution Definition",
+    "Implementation Plan"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Project Practices", "Project Planning", "Data Science Project Checklist"],
+    ["Data Science Project Management", "Project Practices", "Project Planning", "Problem Statement"],
+    ["Data Science Project Management", "Project Practices", "Project Planning", "Solution Definition"],
+    ["Data Science Project Management", "Project Practices", "Project Planning", "Implementation Plan"]
+  ],
+  "relations": [
+    {"head": "Problem Statement", "relation": "part of", "tail": "Data Science Project Checklist"},
+    {"head": "Solution Definition", "relation": "part of", "tail": "Data Science Project Checklist"},
+    {"head": "Implementation Plan", "relation": "part of", "tail": "Data Science Project Checklist"},
+    {"head": "Problem Statement", "relation": "precedes", "tail": "Solution Definition"},
+    {"head": "Solution Definition", "relation": "precedes", "tail": "Implementation Plan"}
+  ]
+}

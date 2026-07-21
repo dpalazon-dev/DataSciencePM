@@ -1,0 +1,45 @@
+{
+  "doc_id": "crisp-dm-still-most-popular",
+  "source": "https://www.datascience-pm.com/crisp-dm-still-most-popular/",
+  "leaf_concepts": [
+    "CRISP-DM",
+    "SEMMA",
+    "Team Data Science Process",
+    "Knowledge Discovery in Databases",
+    "Scrum",
+    "Kanban",
+    "Business Understanding",
+    "Data Understanding",
+    "Data Preparation",
+    "Modeling",
+    "Evaluation",
+    "Deployment"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "CRISP-DM"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "SEMMA"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "Team Data Science Process"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "Knowledge Discovery in Databases"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Business Understanding"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Data Understanding"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Data Preparation"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Modeling"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Evaluation"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Deployment"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Scrum"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Kanban"]
+  ],
+  "relations": [
+    {"head": "CRISP-DM", "relation": "has phase", "tail": "Business Understanding"},
+    {"head": "CRISP-DM", "relation": "has phase", "tail": "Data Understanding"},
+    {"head": "CRISP-DM", "relation": "has phase", "tail": "Data Preparation"},
+    {"head": "CRISP-DM", "relation": "has phase", "tail": "Modeling"},
+    {"head": "CRISP-DM", "relation": "has phase", "tail": "Evaluation"},
+    {"head": "CRISP-DM", "relation": "has phase", "tail": "Deployment"},
+    {"head": "CRISP-DM", "relation": "alternative to", "tail": "SEMMA"},
+    {"head": "CRISP-DM", "relation": "alternative to", "tail": "Team Data Science Process"},
+    {"head": "CRISP-DM", "relation": "alternative to", "tail": "Knowledge Discovery in Databases"},
+    {"head": "CRISP-DM", "relation": "compares with", "tail": "Scrum"},
+    {"head": "CRISP-DM", "relation": "compares with", "tail": "Kanban"}
+  ]
+}

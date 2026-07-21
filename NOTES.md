@@ -5,11 +5,30 @@
 
 ## 📊 Corpus analizado (2026-07-21)
 
-Export de Apify `website-content-crawler` sobre **datascience-pm.com**. Columnas: `url`,
-`markdown`. 114 filas, ~758k caracteres.
+Dos exports de Apify `website-content-crawler`. Columnas: `url`, `markdown`.
 
-- **74 artículos de contenido real.** Calidad alta: markdown limpio, con jerarquía de
-  headings y enlaces internos.
+| Export | Filas | Contenido útil | Qué es |
+|---|---|---|---|
+| `...08-50-40-120` | 114 | 74 | Crawl completo de **datascience-pm.com** |
+| `...09-55-26-533` | 6 | 5 | Fuentes externas autorizadas sobre ciclos de vida |
+
+**Corpus final: 79 documentos, ~678k caracteres.** Script de preparación en el scratchpad
+(`prep_corpus.py`): filtra ruido, recorta bibliografía y escribe un `.md` por documento.
+
+- **74 artículos de contenido real** en el primario. Calidad alta: markdown limpio, con
+  jerarquía de headings y enlaces internos.
+- **5 documentos suplementarios:** Wikipedia CRISP-DM y SEMMA, Microsoft Azure TDSP,
+  ml4devs (MLOps/ciclo de vida ML), MachineLearningMastery. Se descartó el de IBM SPSS
+  Modeler (698 chars): folleto de producto sin contenido de dominio.
+- **Recortada la cola bibliográfica** de los artículos de Wikipedia (~9,7k chars). Apify los
+  aplana y deja la lista de referencias sin cabecera; la marca fiable es el backlink
+  `#cite_ref-` (las citas del cuerpo usan `#cite_note-`). Sin recortar, los títulos de
+  papers y los nombres de autores entran como conceptos fantasma.
+- ⚠️ **Sesgo del corpus hacia ciclos de vida.** ~33 de los 74 artículos primarios son de
+  metodología, y los 5 suplementarios caen todos en esa misma rama. Como el peso de arista
+  es el nº de documentos que la respaldan, un umbral de poda uniforme conservará esa rama
+  con más detalle que `Teams and Roles` o `Product Management`. Refleja el corpus, no
+  necesariamente el dominio. Vigilar en la Fase 4.
 - **40 filas de ruido a filtrar antes de inducir:** `/category/*`, `/author/*` (9 páginas
   paginadas), `/tag/*`, `/blog/`, `/videos/`, `/about/`, `/channel/*`, `terms-of-service`
   (32k de texto legal) y `privacy-policy`. Regex de descarte:
@@ -22,8 +41,11 @@ Export de Apify `website-content-crawler` sobre **datascience-pm.com**. Columnas
   gratis. Más enlazados: `scrum` (44), `data-driven-scrum` (39), `crisp-dm-2` (37),
   `agile-data-science` (35), `kanban` (31), `data-science-process` (30).
 
-⚠️ El usuario esperaba ~500 registros y el export trae 114. **Verificar si faltan crawls**
-antes de generar: la taxonomía saldrá calcada del material que entre.
+✔️ **Resuelto:** faltaba el segundo export, aportado por el usuario el 2026-07-21. La cifra
+de ~500 registros que se manejaba era una estimación de memoria; el corpus real son 120
+filas entre los dos exports. (Se había inferido que el primer crawl estaba completo porque
+llegaba a páginas legales y agotaba la paginación de archivos — inferencia razonable pero
+errónea: faltaba un crawl distinto, de otros dominios.)
 
 ## ✔️ DECIDIDO
 
@@ -54,9 +76,62 @@ antes de generar: la taxonomía saldrá calcada del material que entre.
   como en OLLM), no is-a estricto. Confirmado por el usuario (2026-07-21).
 - **Idioma de la documentación:** inglés (conversación en español).
 
+## ✅ ONTOLOGÍA GENERADA (2026-07-21)
+
+**Fase 0.** Raíz `Data Science Project Management`, N=4, relaciones no taxonómicas
+activadas, seed vocab en [ontology/seed_vocab.json](ontology/seed_vocab.json) con las 6
+categorías del sitio renombradas. `project-management` pasó a `Project Practices` para que
+ninguna categoría de primer nivel reformulara la raíz y lo atrajera todo.
+
+**Fase 1.** 74 documentos inducidos por 8 subagentes en paralelo → 961 rutas, 906
+relaciones, 597 etiquetas. Los agentes leyeron los subgrafos de sus hermanos y se alinearon
+solos: solo 12 grupos de variantes mecánicas. Salida impecable — una sola raíz, sin ciclos,
+cero extremos de relación fuera del backbone.
+
+**Fase 2 (iterativa, 2 rondas).** [ontology/aliases.json](ontology/aliases.json).
+- Ronda 1: siglas vs expansión, singular/plural, familias MVP y MLOps, roles sinónimos.
+- Ronda 2, tras revisar la visualización: **sinónimos de categorías intermedias**, que era
+  donde estaba el daño real. Fragmentaban la señal de sus hijos y los tiraban bajo el
+  umbral. Detectados por solapamiento de conjuntos de hijos (Jaccard). Rescataron
+  `Centralized Data Science Consultants`, `PRINCE2` y `PMP`, y consolidaron los 10 roles de
+  datos, antes partidos entre `Data Science Roles` y `Data Science Team Roles`.
+
+**Fase 3.** `--min-weight 2 --relations --min-rel-weight 2` → **163 nodos, 175 aristas is-a,
+69 relaciones tipadas**.
+
+Elección de poda **por cobertura documental, no por número de nodos**: con `min-weight 2`
+ningún artículo del corpus se queda sin un concepto donde alojar su contenido (0/74);
+con 3 se pierden 2 artículos y con 4, tres. Esto **revisa la estimación previa de ~70
+nodos**, que era una conjetura hecha antes de ver la inducción.
+
+⚠️ **`--beta` (umbral relativo top-p) descartado por inspección.** El método lo recomienda
+para proteger la cola larga, pero en este grafo fragmenta: beta=0.3 produce 72 huérfanos de
+cima y beta=0.5, noventa y nueve. Al cortar la arista de un hijo hacia su único padre, el
+hijo conserva su propia descendencia y se convierte en raíz suelta. Afinar α y β por
+inspección es lo que prescribe el método; la inspección dice que aquí β no sirve.
+
+**Fase 4.** Revisión contra los 5 modos de fallo: sin colapso plano (6 ramas, 4-18 hijos),
+sin ciclos, sin cadenas de un solo documento, una sola raíz, duplicados resueltos en la
+ronda 2.
+
+**Fase 5.** Relaciones inducidas en la Fase 1 (paradigma HT-R-O). No hizo falta
+`relation_aliases.json`: 895 de 906 triples usaron ya las 9 etiquetas preferidas. Las 5
+acuñadas (`causes`, `requires`, `also known as`, `extends`, `prevents`) NO se fusionaron —
+`causes`/`prevents` son opuestas y `requires`/`extends` son distintas de `uses`.
+
 ## ⏳ PENDIENTE
 
-- **Confirmar si faltan CSVs** (ver aviso arriba).
+- **Dos extremos de relación fuera del backbone**, revisados y aceptados: `People Management`
+  y `Software Engineer`. Sus dos padres candidatos son categorías genuinamente distintas
+  (`Management Skills` vs `Data Science Management Practices`; `Software Engineering Roles`
+  vs `Data Science Roles`), no sinónimos. Fusionarlas para rescatar al hijo sería fusionar
+  de más. Se quedan documentados, no forzados.
+- **Recapturar la página de TDSP de Microsoft.** `ext-learn-lifecycle` tiene URL de
+  `learn.microsoft.com/.../data-science-process/lifecycle` pero el crawler trajo «Plan for
+  AI adoption — Cloud Adoption Framework». El subgrafo es válido pero trata de otra cosa.
+  TDSP no se pierde: está cubierto por `tdsp.md` del sitio primario.
+- **Generar los markdowns** conforme a [knowledge/SCHEMA.md](knowledge/SCHEMA.md) desde
+  `ontology.json`.
 
 ## 🔒 APLAZADO — no tocar todavía
 

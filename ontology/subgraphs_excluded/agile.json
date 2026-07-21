@@ -1,0 +1,38 @@
+{
+  "doc_id": "agile",
+  "source": "https://www.datascience-pm.com/agile/",
+  "leaf_concepts": [
+    "Agile Data Science",
+    "Scrum",
+    "Kanban",
+    "Data Driven Scrum",
+    "Data Science User Story",
+    "Data Science Minimum Viable Product",
+    "Vertical Slicing",
+    "Horizontal Slicing",
+    "Agile Business Intelligence",
+    "Agile AI",
+    "Machine Learning Process",
+    "GenAI Life Cycle",
+    "Data Science Maturity Model"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Data Science"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Scrum"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Kanban"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Data Driven Scrum"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Practices", "Data Science User Story"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Practices", "Data Science Minimum Viable Product"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Practices", "Vertical Slicing"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Practices", "Horizontal Slicing"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Business Intelligence"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile AI"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "Machine Learning Process"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "GenAI Life Cycle"],
+    ["Data Science Project Management", "Project Practices", "Process Maturity", "Data Science Maturity Model"]
+  ],
+  "relations": [
+    {"head": "Vertical Slicing", "relation": "alternative to", "tail": "Horizontal Slicing"},
+    {"head": "Data Driven Scrum", "relation": "alternative to", "tail": "Scrum"}
+  ]
+}

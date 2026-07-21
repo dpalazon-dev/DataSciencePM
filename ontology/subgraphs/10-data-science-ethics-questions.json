@@ -1,0 +1,36 @@
+{
+  "doc_id": "10-data-science-ethics-questions",
+  "source": "https://www.datascience-pm.com/10-data-science-ethics-questions/",
+  "leaf_concepts": [
+    "Data Ownership",
+    "Data Validity",
+    "Data Bias",
+    "Modeler Bias",
+    "Model Bias",
+    "Model Transparency",
+    "Misinterpretation of Results",
+    "Explainable AI",
+    "Black Box Model",
+    "Data Science Project Manager"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Project Practices", "Data Science Ethics", "Data Ownership"],
+    ["Data Science Project Management", "Project Practices", "Data Science Ethics", "Data Validity"],
+    ["Data Science Project Management", "Project Practices", "Data Science Ethics", "Data Bias"],
+    ["Data Science Project Management", "Project Practices", "Data Science Ethics", "Modeler Bias"],
+    ["Data Science Project Management", "Project Practices", "Data Science Ethics", "Model Bias"],
+    ["Data Science Project Management", "Project Practices", "Data Science Ethics", "Model Transparency"],
+    ["Data Science Project Management", "Project Practices", "Data Science Ethics", "Misinterpretation of Results"],
+    ["Data Science Project Management", "AI and ML Project Management", "Responsible AI", "Explainable AI"],
+    ["Data Science Project Management", "AI and ML Project Management", "Model Types", "Black Box Model"],
+    ["Data Science Project Management", "Teams and Roles", "Project Roles", "Data Science Project Manager"]
+  ],
+  "relations": [
+    {"head": "Data Bias", "relation": "produces", "tail": "Model Bias"},
+    {"head": "Modeler Bias", "relation": "produces", "tail": "Model Bias"},
+    {"head": "Data Validity", "relation": "applies to", "tail": "Data Bias"},
+    {"head": "Explainable AI", "relation": "part of", "tail": "Model Transparency"},
+    {"head": "Explainable AI", "relation": "applies to", "tail": "Black Box Model"},
+    {"head": "Misinterpretation of Results", "relation": "performed by", "tail": "Data Science Project Manager"}
+  ]
+}

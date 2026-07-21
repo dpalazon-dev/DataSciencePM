@@ -1,0 +1,35 @@
+{
+  "doc_id": "ethics-course",
+  "source": "https://www.datascience-pm.com/ethics-course/",
+  "leaf_concepts": [
+    "Informed Consent",
+    "Data Ownership",
+    "Data Privacy",
+    "Anonymity",
+    "Algorithmic Fairness",
+    "Algorithmic Bias",
+    "Professional Code of Ethics",
+    "Data Validity",
+    "Responsible Data Science Framework",
+    "Algorithmic Impact Assessment",
+    "Model Interpretability",
+    "CRISP-DM"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Project Practices", "Data Science Ethics", "Informed Consent"],
+    ["Data Science Project Management", "Project Practices", "Data Science Ethics", "Data Ownership"],
+    ["Data Science Project Management", "Project Practices", "Data Science Ethics", "Data Privacy"],
+    ["Data Science Project Management", "Project Practices", "Data Science Ethics", "Anonymity"],
+    ["Data Science Project Management", "Project Practices", "Data Science Ethics", "Algorithmic Fairness"],
+    ["Data Science Project Management", "Project Practices", "Data Science Ethics", "Algorithmic Bias"],
+    ["Data Science Project Management", "Project Practices", "Data Science Ethics", "Professional Code of Ethics"],
+    ["Data Science Project Management", "Project Practices", "Data Science Ethics", "Data Validity"],
+    ["Data Science Project Management", "AI and ML Project Management", "Responsible AI", "Responsible Data Science Framework"],
+    ["Data Science Project Management", "AI and ML Project Management", "Responsible AI", "Algorithmic Impact Assessment"],
+    ["Data Science Project Management", "AI and ML Project Management", "Responsible AI", "Model Interpretability"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "CRISP-DM"]
+  ],
+  "relations": [
+    {"head": "Responsible Data Science Framework", "relation": "applies to", "tail": "CRISP-DM"}
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "doc_id": "data-science-roles",
+  "source": "https://www.datascience-pm.com/data-science-roles/",
+  "leaf_concepts": [
+    "Data Scientist",
+    "Data Engineer",
+    "Data Analyst",
+    "Machine Learning Engineer",
+    "Product Owner",
+    "Process Expert",
+    "Data Science Project Manager",
+    "Team Manager",
+    "Scrum",
+    "Kanban",
+    "Data Driven Scrum",
+    "CRISP-DM",
+    "Product Roadmap"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Data Scientist"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Data Engineer"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Data Analyst"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Machine Learning Engineer"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Product Owner"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Process Expert"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Data Science Project Manager"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Team Manager"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Scrum"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Kanban"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Data Driven Scrum"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "CRISP-DM"],
+    ["Data Science Project Management", "Product Management", "Product Management Artifacts", "Product Roadmap"]
+  ],
+  "relations": [
+    {"head": "Process Expert", "relation": "uses", "tail": "Scrum"},
+    {"head": "Process Expert", "relation": "uses", "tail": "Kanban"},
+    {"head": "Process Expert", "relation": "uses", "tail": "Data Driven Scrum"},
+    {"head": "Product Owner", "relation": "produces", "tail": "Product Roadmap"},
+    {"head": "Machine Learning Engineer", "relation": "compares with", "tail": "Data Scientist"},
+    {"head": "Data Analyst", "relation": "compares with", "tail": "Data Scientist"},
+    {"head": "Data Science Project Manager", "relation": "compares with", "tail": "Process Expert"}
+  ]
+}

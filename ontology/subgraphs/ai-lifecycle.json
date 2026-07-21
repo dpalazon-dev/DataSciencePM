@@ -1,0 +1,41 @@
+{
+  "doc_id": "ai-lifecycle",
+  "source": "https://www.datascience-pm.com/ai-lifecycle/",
+  "leaf_concepts": [
+    "AI Life Cycle",
+    "Problem Definition",
+    "Data Acquisition and Preparation",
+    "Model Development and Training",
+    "Model Evaluation and Refinement",
+    "Deployment",
+    "Machine Learning Operations",
+    "AI Product Manager",
+    "Agile Data Science"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "AI Life Cycle"],
+    ["Data Science Project Management", "Life Cycle Models", "AI Life Cycle Phases", "Problem Definition"],
+    ["Data Science Project Management", "Life Cycle Models", "AI Life Cycle Phases", "Data Acquisition and Preparation"],
+    ["Data Science Project Management", "Life Cycle Models", "AI Life Cycle Phases", "Model Development and Training"],
+    ["Data Science Project Management", "Life Cycle Models", "AI Life Cycle Phases", "Model Evaluation and Refinement"],
+    ["Data Science Project Management", "Life Cycle Models", "AI Life Cycle Phases", "Deployment"],
+    ["Data Science Project Management", "Life Cycle Models", "AI Life Cycle Phases", "Machine Learning Operations"],
+    ["Data Science Project Management", "Teams and Roles", "Product Management Roles", "AI Product Manager"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Data Science"]
+  ],
+  "relations": [
+    {"head": "AI Life Cycle", "relation": "has phase", "tail": "Problem Definition"},
+    {"head": "AI Life Cycle", "relation": "has phase", "tail": "Data Acquisition and Preparation"},
+    {"head": "AI Life Cycle", "relation": "has phase", "tail": "Model Development and Training"},
+    {"head": "AI Life Cycle", "relation": "has phase", "tail": "Model Evaluation and Refinement"},
+    {"head": "AI Life Cycle", "relation": "has phase", "tail": "Deployment"},
+    {"head": "AI Life Cycle", "relation": "has phase", "tail": "Machine Learning Operations"},
+    {"head": "Problem Definition", "relation": "precedes", "tail": "Data Acquisition and Preparation"},
+    {"head": "Data Acquisition and Preparation", "relation": "precedes", "tail": "Model Development and Training"},
+    {"head": "Model Development and Training", "relation": "precedes", "tail": "Model Evaluation and Refinement"},
+    {"head": "Model Evaluation and Refinement", "relation": "precedes", "tail": "Deployment"},
+    {"head": "Deployment", "relation": "precedes", "tail": "Machine Learning Operations"},
+    {"head": "Problem Definition", "relation": "performed by", "tail": "AI Product Manager"},
+    {"head": "AI Life Cycle", "relation": "uses", "tail": "Agile Data Science"}
+  ]
+}

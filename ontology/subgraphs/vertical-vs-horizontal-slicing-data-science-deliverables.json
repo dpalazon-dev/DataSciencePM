@@ -1,0 +1,27 @@
+{
+  "doc_id": "vertical-vs-horizontal-slicing-data-science-deliverables",
+  "source": "https://www.datascience-pm.com/vertical-vs-horizontal-slicing-data-science-deliverables/",
+  "leaf_concepts": [
+    "Vertical Slicing",
+    "Horizontal Slicing",
+    "Sprint Zero",
+    "Stakeholder Feedback Loop",
+    "Data Science Deliverable",
+    "Proof of Concept"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Practices", "Vertical Slicing"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Practices", "Horizontal Slicing"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Practices", "Sprint Zero"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Practices", "Stakeholder Feedback Loop"],
+    ["Data Science Project Management", "Project Practices", "Project Deliverables", "Data Science Deliverable"],
+    ["Data Science Project Management", "Project Practices", "Project Deliverables", "Proof of Concept"]
+  ],
+  "relations": [
+    {"head": "Vertical Slicing", "relation": "alternative to", "tail": "Horizontal Slicing"},
+    {"head": "Vertical Slicing", "relation": "applies to", "tail": "Data Science Deliverable"},
+    {"head": "Horizontal Slicing", "relation": "applies to", "tail": "Data Science Deliverable"},
+    {"head": "Vertical Slicing", "relation": "uses", "tail": "Stakeholder Feedback Loop"},
+    {"head": "Sprint Zero", "relation": "produces", "tail": "Horizontal Slicing"}
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "doc_id": "data-product-manager",
+  "source": "https://www.datascience-pm.com/data-product-manager/",
+  "leaf_concepts": [
+    "Data Product Manager",
+    "Data Product Owner",
+    "Data Engineer",
+    "Data Scientist",
+    "Chief Data Officer (CDO)",
+    "Analytics Product Manager",
+    "Data Product",
+    "Product Roadmap",
+    "Product Requirements",
+    "Data Governance",
+    "Key Performance Indicators (KPIs)",
+    "Cross-Functional Collaboration"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Teams and Roles", "Data Science Roles", "Data Product Manager"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Roles", "Data Product Owner"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Roles", "Data Engineer"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Roles", "Data Scientist"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Roles", "Chief Data Officer (CDO)"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Roles", "Analytics Product Manager"],
+    ["Data Science Project Management", "Teams and Roles", "Team Collaboration", "Cross-Functional Collaboration"],
+    ["Data Science Project Management", "Product Management", "Data Product Management", "Data Product"],
+    ["Data Science Project Management", "Product Management", "Data Product Management", "Product Roadmap"],
+    ["Data Science Project Management", "Product Management", "Data Product Management", "Product Requirements"],
+    ["Data Science Project Management", "Product Management", "Data Product Management", "Data Governance"],
+    ["Data Science Project Management", "Product Management", "Data Product Management", "Key Performance Indicators (KPIs)"]
+  ],
+  "relations": [
+    {"head": "Data Product Management", "relation": "performed by", "tail": "Data Product Manager"},
+    {"head": "Data Product Manager", "relation": "produces", "tail": "Product Roadmap"},
+    {"head": "Data Product Manager", "relation": "produces", "tail": "Product Requirements"},
+    {"head": "Data Governance", "relation": "performed by", "tail": "Data Product Manager"},
+    {"head": "Data Governance", "relation": "applies to", "tail": "Data Product"},
+    {"head": "Data Product Manager", "relation": "uses", "tail": "Key Performance Indicators (KPIs)"},
+    {"head": "Key Performance Indicators (KPIs)", "relation": "applies to", "tail": "Data Product"},
+    {"head": "Cross-Functional Collaboration", "relation": "performed by", "tail": "Data Product Manager"},
+    {"head": "Data Product Owner", "relation": "alternative to", "tail": "Data Product Manager"},
+    {"head": "Analytics Product Manager", "relation": "alternative to", "tail": "Data Product Manager"},
+    {"head": "Product Roadmap", "relation": "applies to", "tail": "Data Product"}
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "doc_id": "manage-ai-projects",
+  "source": "https://www.datascience-pm.com/manage-ai-projects/",
+  "leaf_concepts": [
+    "Machine Learning Component",
+    "Front-End Component",
+    "Back-End Component",
+    "Data Cleaning",
+    "Model Deployment",
+    "Model Monitoring",
+    "Scrum",
+    "Data Driven Scrum",
+    "Short Iterations",
+    "MLOps",
+    "Proof of Concept",
+    "Model Bias"
+  ],
+  "paths": [
+    ["Data Science Project Management", "AI and ML Project Management", "AI Project Architecture", "Machine Learning Component"],
+    ["Data Science Project Management", "AI and ML Project Management", "AI Project Architecture", "Front-End Component"],
+    ["Data Science Project Management", "AI and ML Project Management", "AI Project Architecture", "Back-End Component"],
+    ["Data Science Project Management", "Life Cycle Models", "Machine Learning Life Cycle", "Data Cleaning"],
+    ["Data Science Project Management", "Life Cycle Models", "Machine Learning Life Cycle", "Model Deployment"],
+    ["Data Science Project Management", "Life Cycle Models", "Machine Learning Life Cycle", "Model Monitoring"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Scrum"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Data Driven Scrum"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Iteration Practices", "Short Iterations"],
+    ["Data Science Project Management", "AI and ML Project Management", "MLOps"],
+    ["Data Science Project Management", "AI and ML Project Management", "Scaling AI Solutions", "Proof of Concept"],
+    ["Data Science Project Management", "AI and ML Project Management", "AI Ethics", "Model Bias"]
+  ],
+  "relations": [
+    {"head": "Machine Learning Component", "relation": "part of", "tail": "AI Project Architecture"},
+    {"head": "Front-End Component", "relation": "part of", "tail": "AI Project Architecture"},
+    {"head": "Back-End Component", "relation": "part of", "tail": "AI Project Architecture"},
+    {"head": "Machine Learning Life Cycle", "relation": "has phase", "tail": "Data Cleaning"},
+    {"head": "Machine Learning Life Cycle", "relation": "has phase", "tail": "Model Deployment"},
+    {"head": "Machine Learning Life Cycle", "relation": "has phase", "tail": "Model Monitoring"},
+    {"head": "Data Cleaning", "relation": "precedes", "tail": "Model Deployment"},
+    {"head": "Model Deployment", "relation": "precedes", "tail": "Model Monitoring"},
+    {"head": "Data Driven Scrum", "relation": "alternative to", "tail": "Scrum"},
+    {"head": "Scrum", "relation": "uses", "tail": "Short Iterations"},
+    {"head": "Data Driven Scrum", "relation": "uses", "tail": "Short Iterations"},
+    {"head": "Proof of Concept", "relation": "precedes", "tail": "Scaling AI Solutions"},
+    {"head": "Scaling AI Solutions", "relation": "uses", "tail": "MLOps"},
+    {"head": "Model Bias", "relation": "applies to", "tail": "Machine Learning Component"}
+  ]
+}

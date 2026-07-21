@@ -1,0 +1,48 @@
+{
+  "doc_id": "data-science-agility-benchmark",
+  "source": "https://www.datascience-pm.com/data-science-agility-benchmark/",
+  "leaf_concepts": [
+    "Data Science Agility",
+    "Ad Hoc Data Science",
+    "Proprietary Life Cycle Focused Process",
+    "Proprietary Process with Some Agile Concepts",
+    "Proprietary Process with Well-Defined Iterations",
+    "Scrum",
+    "Data Driven Scrum",
+    "Sprint",
+    "Kanban Board",
+    "Scrum Master",
+    "CRISP-DM",
+    "Waterfall",
+    "Data Science Life Cycle"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Agile and Iterative Methods", "Data Science Agility"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Team Process Categories", "Ad Hoc Data Science"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Team Process Categories", "Proprietary Life Cycle Focused Process"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Team Process Categories", "Proprietary Process with Some Agile Concepts"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Team Process Categories", "Proprietary Process with Well-Defined Iterations"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Scrum"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Data Driven Scrum"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Scrum Events", "Sprint"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Kanban Practices", "Kanban Board"],
+    ["Data Science Project Management", "Teams and Roles", "Scrum Roles", "Scrum Master"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "CRISP-DM"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "Waterfall"],
+    ["Data Science Project Management", "Life Cycle Models", "Life Cycle Concepts", "Data Science Life Cycle"]
+  ],
+  "relations": [
+    {"head": "Ad Hoc Data Science", "relation": "alternative to", "tail": "Proprietary Life Cycle Focused Process"},
+    {"head": "Proprietary Life Cycle Focused Process", "relation": "uses", "tail": "Data Science Life Cycle"},
+    {"head": "Proprietary Life Cycle Focused Process", "relation": "uses", "tail": "CRISP-DM"},
+    {"head": "Proprietary Life Cycle Focused Process", "relation": "compares with", "tail": "Waterfall"},
+    {"head": "Proprietary Process with Some Agile Concepts", "relation": "uses", "tail": "Scrum"},
+    {"head": "Proprietary Process with Some Agile Concepts", "relation": "uses", "tail": "Data Driven Scrum"},
+    {"head": "Proprietary Process with Some Agile Concepts", "relation": "uses", "tail": "Kanban Board"},
+    {"head": "Proprietary Process with Some Agile Concepts", "relation": "performed by", "tail": "Scrum Master"},
+    {"head": "Proprietary Process with Well-Defined Iterations", "relation": "uses", "tail": "Sprint"},
+    {"head": "Proprietary Process with Well-Defined Iterations", "relation": "uses", "tail": "Data Driven Scrum"},
+    {"head": "Data Science Agility", "relation": "applies to", "tail": "Proprietary Process with Well-Defined Iterations"},
+    {"head": "CRISP-DM", "relation": "part of", "tail": "Data Science Life Cycle"}
+  ]
+}

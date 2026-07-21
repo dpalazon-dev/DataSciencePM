@@ -1,0 +1,30 @@
+{
+  "doc_id": "artificial-intelligence",
+  "source": "https://www.datascience-pm.com/artificial-intelligence/",
+  "leaf_concepts": [
+    "Generative AI",
+    "GenAI Life Cycle",
+    "ChatGPT",
+    "AI Life Cycle",
+    "Responsible AI",
+    "Machine Learning Predictive Model",
+    "AI Product Owner",
+    "Product Owner"
+  ],
+  "paths": [
+    ["Data Science Project Management", "AI and ML Project Management", "Generative AI Project Management", "Generative AI"],
+    ["Data Science Project Management", "AI and ML Project Management", "Generative AI Project Management", "GenAI Life Cycle"],
+    ["Data Science Project Management", "AI and ML Project Management", "Generative AI Project Management", "ChatGPT"],
+    ["Data Science Project Management", "AI and ML Project Management", "AI Life Cycle"],
+    ["Data Science Project Management", "AI and ML Project Management", "Responsible AI"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Predictive Model"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Roles", "AI Product Owner"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Roles", "Product Owner"]
+  ],
+  "relations": [
+    {"head": "GenAI Life Cycle", "relation": "applies to", "tail": "Generative AI"},
+    {"head": "ChatGPT", "relation": "uses", "tail": "Generative AI"},
+    {"head": "AI Product Owner", "relation": "compares with", "tail": "Product Owner"},
+    {"head": "Responsible AI", "relation": "applies to", "tail": "Machine Learning Predictive Model"}
+  ]
+}

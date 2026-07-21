@@ -1,0 +1,13 @@
+{
+  "root": "Data Science Project Management",
+  "preferred_top_categories": [
+    "Life Cycle Models",
+    "Agile and Iterative Methods",
+    "Teams and Roles",
+    "Product Management",
+    "AI and ML Project Management",
+    "Project Practices"
+  ],
+  "drop_if_generic": true,
+  "notes": "Derived from the six categories the source site (datascience-pm.com) uses to organise its own content, renamed for explicitness and to avoid a top category that restates the root. Site categories were: agile, artificial-intelligence, life-cycle, product-management, project-management, team."
+}

@@ -1,0 +1,35 @@
+{
+  "doc_id": "bimodal",
+  "source": "https://www.datascience-pm.com/bimodal/",
+  "leaf_concepts": [
+    "Agile-Waterfall Hybrid",
+    "Waterfall",
+    "Scrum",
+    "Sprint",
+    "Requirements Gathering",
+    "Upfront Planning",
+    "PMI Project Management Body of Knowledge (PMBOK)",
+    "Regulatory Compliance"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Life Cycle Models", "Hybrid Approaches", "Agile-Waterfall Hybrid"],
+    ["Data Science Project Management", "Life Cycle Models", "Traditional Approaches", "Waterfall"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Scrum"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Iteration Practices", "Sprint"],
+    ["Data Science Project Management", "Project Practices", "Project Planning", "Requirements Gathering"],
+    ["Data Science Project Management", "Project Practices", "Project Planning", "Upfront Planning"],
+    ["Data Science Project Management", "Project Practices", "Project Management Standards", "PMI Project Management Body of Knowledge (PMBOK)"],
+    ["Data Science Project Management", "Project Practices", "Quality Assurance", "Regulatory Compliance"]
+  ],
+  "relations": [
+    {"head": "Agile-Waterfall Hybrid", "relation": "uses", "tail": "Scrum"},
+    {"head": "Agile-Waterfall Hybrid", "relation": "uses", "tail": "Waterfall"},
+    {"head": "Agile-Waterfall Hybrid", "relation": "uses", "tail": "Sprint"},
+    {"head": "Agile-Waterfall Hybrid", "relation": "applies to", "tail": "Regulatory Compliance"},
+    {"head": "Waterfall", "relation": "applies to", "tail": "Requirements Gathering"},
+    {"head": "Upfront Planning", "relation": "uses", "tail": "PMI Project Management Body of Knowledge (PMBOK)"},
+    {"head": "Requirements Gathering", "relation": "precedes", "tail": "Sprint"},
+    {"head": "Upfront Planning", "relation": "precedes", "tail": "Scrum"},
+    {"head": "Scrum", "relation": "uses", "tail": "Sprint"}
+  ]
+}

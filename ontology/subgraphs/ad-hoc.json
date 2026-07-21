@@ -1,0 +1,36 @@
+{
+  "doc_id": "ad-hoc",
+  "source": "https://www.datascience-pm.com/ad-hoc/",
+  "leaf_concepts": [
+    "Ad Hoc Process",
+    "Capability Maturity Model",
+    "Scope Creep",
+    "Lack of Reproducibility",
+    "Poor Coordination",
+    "Stakeholder Frustration",
+    "Compromised Data Quality",
+    "Data Science Life Cycle",
+    "Coordination Framework"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Project Practices", "Process Maturity", "Ad Hoc Process"],
+    ["Data Science Project Management", "Project Practices", "Process Maturity", "Capability Maturity Model"],
+    ["Data Science Project Management", "Project Practices", "Project Risk", "Scope Creep"],
+    ["Data Science Project Management", "Project Practices", "Project Risk", "Lack of Reproducibility"],
+    ["Data Science Project Management", "Project Practices", "Project Risk", "Poor Coordination"],
+    ["Data Science Project Management", "Project Practices", "Project Risk", "Stakeholder Frustration"],
+    ["Data Science Project Management", "Project Practices", "Project Risk", "Compromised Data Quality"],
+    ["Data Science Project Management", "Life Cycle Models", "Life Cycle Concepts", "Data Science Life Cycle"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Coordination Framework"]
+  ],
+  "relations": [
+    {"head": "Ad Hoc Process", "relation": "produces", "tail": "Scope Creep"},
+    {"head": "Ad Hoc Process", "relation": "produces", "tail": "Lack of Reproducibility"},
+    {"head": "Ad Hoc Process", "relation": "produces", "tail": "Poor Coordination"},
+    {"head": "Ad Hoc Process", "relation": "produces", "tail": "Stakeholder Frustration"},
+    {"head": "Ad Hoc Process", "relation": "produces", "tail": "Compromised Data Quality"},
+    {"head": "Capability Maturity Model", "relation": "applies to", "tail": "Ad Hoc Process"},
+    {"head": "Ad Hoc Process", "relation": "alternative to", "tail": "Data Science Life Cycle"},
+    {"head": "Ad Hoc Process", "relation": "alternative to", "tail": "Coordination Framework"}
+  ]
+}

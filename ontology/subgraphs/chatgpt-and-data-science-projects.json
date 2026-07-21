@@ -1,0 +1,48 @@
+{
+  "doc_id": "chatgpt-and-data-science-projects",
+  "source": "https://www.datascience-pm.com/chatgpt-and-data-science-projects/",
+  "leaf_concepts": [
+    "ChatGPT",
+    "Large Language Model",
+    "CRISP-DM",
+    "Business Understanding",
+    "Data Understanding",
+    "Data Preparation",
+    "Modeling",
+    "Evaluation",
+    "Deployment",
+    "Scrum",
+    "Data Driven Scrum",
+    "Pair Programming with AI",
+    "Human in the Loop"
+  ],
+  "paths": [
+    ["Data Science Project Management", "AI and ML Project Management", "Generative AI Tools", "ChatGPT"],
+    ["Data Science Project Management", "AI and ML Project Management", "Generative AI Techniques", "Large Language Model"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "CRISP-DM"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Business Understanding"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Data Understanding"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Data Preparation"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Modeling"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Evaluation"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Deployment"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Scrum"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Data Driven Scrum"],
+    ["Data Science Project Management", "AI and ML Project Management", "AI Assisted Development", "Pair Programming with AI"],
+    ["Data Science Project Management", "AI and ML Project Management", "AI Assisted Development", "Human in the Loop"]
+  ],
+  "relations": [
+    {"head": "CRISP-DM", "relation": "has phase", "tail": "Business Understanding"},
+    {"head": "CRISP-DM", "relation": "has phase", "tail": "Data Understanding"},
+    {"head": "CRISP-DM", "relation": "has phase", "tail": "Data Preparation"},
+    {"head": "CRISP-DM", "relation": "has phase", "tail": "Modeling"},
+    {"head": "CRISP-DM", "relation": "has phase", "tail": "Evaluation"},
+    {"head": "CRISP-DM", "relation": "has phase", "tail": "Deployment"},
+    {"head": "ChatGPT", "relation": "applies to", "tail": "CRISP-DM"},
+    {"head": "ChatGPT", "relation": "applies to", "tail": "Scrum"},
+    {"head": "ChatGPT", "relation": "applies to", "tail": "Data Driven Scrum"},
+    {"head": "ChatGPT", "relation": "uses", "tail": "Large Language Model"},
+    {"head": "Pair Programming with AI", "relation": "uses", "tail": "ChatGPT"},
+    {"head": "Pair Programming with AI", "relation": "uses", "tail": "Human in the Loop"}
+  ]
+}

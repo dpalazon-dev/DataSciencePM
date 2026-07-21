@@ -1,0 +1,42 @@
+{
+  "doc_id": "ext-learn-lifecycle",
+  "source": "https://learn.microsoft.com/en-us/azure/architecture/data-science-process/lifecycle",
+  "leaf_concepts": [
+    "AI Adoption Plan",
+    "AI Maturity Assessment",
+    "Data Readiness Assessment",
+    "AI Skills Development",
+    "AI Proof of Concept",
+    "AI Use Case Prioritization",
+    "Implementation Roadmap",
+    "Implementation Timeline Estimation",
+    "AI Governance Framework",
+    "Machine Learning Operations (MLOps)",
+    "Generative AI Operations (GenAIOps)"
+  ],
+  "paths": [
+    ["Data Science Project Management", "AI and ML Project Management", "AI Adoption", "AI Adoption Plan"],
+    ["Data Science Project Management", "AI and ML Project Management", "AI Adoption", "AI Maturity Assessment"],
+    ["Data Science Project Management", "AI and ML Project Management", "AI Adoption", "Data Readiness Assessment"],
+    ["Data Science Project Management", "AI and ML Project Management", "AI Adoption", "AI Skills Development"],
+    ["Data Science Project Management", "AI and ML Project Management", "AI Adoption", "AI Proof of Concept"],
+    ["Data Science Project Management", "AI and ML Project Management", "Responsible AI", "AI Governance Framework"],
+    ["Data Science Project Management", "AI and ML Project Management", "Machine Learning Operations (MLOps)"],
+    ["Data Science Project Management", "AI and ML Project Management", "Generative AI Operations (GenAIOps)"],
+    ["Data Science Project Management", "Project Practices", "Project Planning", "AI Use Case Prioritization"],
+    ["Data Science Project Management", "Project Practices", "Project Planning", "Implementation Roadmap"],
+    ["Data Science Project Management", "Project Practices", "Estimation", "Implementation Timeline Estimation"]
+  ],
+  "relations": [
+    {"head": "AI Adoption Plan", "relation": "uses", "tail": "AI Maturity Assessment"},
+    {"head": "AI Adoption Plan", "relation": "uses", "tail": "AI Skills Development"},
+    {"head": "AI Adoption Plan", "relation": "uses", "tail": "AI Governance Framework"},
+    {"head": "AI Adoption Plan", "relation": "uses", "tail": "AI Proof of Concept"},
+    {"head": "AI Maturity Assessment", "relation": "uses", "tail": "Data Readiness Assessment"},
+    {"head": "AI Maturity Assessment", "relation": "precedes", "tail": "AI Use Case Prioritization"},
+    {"head": "AI Use Case Prioritization", "relation": "produces", "tail": "Implementation Roadmap"},
+    {"head": "AI Proof of Concept", "relation": "precedes", "tail": "Implementation Timeline Estimation"},
+    {"head": "AI Proof of Concept", "relation": "precedes", "tail": "AI Use Case Prioritization"},
+    {"head": "Machine Learning Operations (MLOps)", "relation": "alternative to", "tail": "Generative AI Operations (GenAIOps)"}
+  ]
+}

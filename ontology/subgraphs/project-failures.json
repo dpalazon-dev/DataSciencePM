@@ -1,0 +1,41 @@
+{
+  "doc_id": "project-failures",
+  "source": "https://www.datascience-pm.com/project-failures/",
+  "leaf_concepts": [
+    "Data Science Project Failure",
+    "Lack of Adequate Data",
+    "Lack of Data Science Talent",
+    "Solving the Wrong Problem",
+    "Deployment Gap",
+    "Data Quality",
+    "Data Bias",
+    "Data Drift",
+    "Data Pipeline",
+    "Data Engineer",
+    "Machine Learning Operations"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Project Practices", "Project Outcomes", "Data Science Project Failure"],
+    ["Data Science Project Management", "Project Practices", "Project Failure Causes", "Lack of Adequate Data"],
+    ["Data Science Project Management", "Project Practices", "Project Failure Causes", "Lack of Data Science Talent"],
+    ["Data Science Project Management", "Project Practices", "Project Failure Causes", "Solving the Wrong Problem"],
+    ["Data Science Project Management", "Project Practices", "Project Failure Causes", "Deployment Gap"],
+    ["Data Science Project Management", "Project Practices", "Data Management", "Data Quality"],
+    ["Data Science Project Management", "Project Practices", "Data Management", "Data Bias"],
+    ["Data Science Project Management", "Project Practices", "Data Management", "Data Drift"],
+    ["Data Science Project Management", "Project Practices", "Data Management", "Data Pipeline"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Data Engineer"],
+    ["Data Science Project Management", "AI and ML Project Management", "Model Operations", "Machine Learning Operations"]
+  ],
+  "relations": [
+    {"head": "Lack of Adequate Data", "relation": "causes", "tail": "Data Science Project Failure"},
+    {"head": "Lack of Data Science Talent", "relation": "causes", "tail": "Data Science Project Failure"},
+    {"head": "Solving the Wrong Problem", "relation": "causes", "tail": "Data Science Project Failure"},
+    {"head": "Deployment Gap", "relation": "causes", "tail": "Data Science Project Failure"},
+    {"head": "Lack of Adequate Data", "relation": "applies to", "tail": "Data Quality"},
+    {"head": "Lack of Adequate Data", "relation": "applies to", "tail": "Data Bias"},
+    {"head": "Lack of Adequate Data", "relation": "applies to", "tail": "Data Drift"},
+    {"head": "Data Engineer", "relation": "produces", "tail": "Data Pipeline"},
+    {"head": "Deployment Gap", "relation": "applies to", "tail": "Machine Learning Operations"}
+  ]
+}

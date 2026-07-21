@@ -1,0 +1,43 @@
+{
+  "doc_id": "ext-machinelearningmastery-how-to-work-through-a-problem-like-a-data-scientist",
+  "source": "https://machinelearningmastery.com/how-to-work-through-a-problem-like-a-data-scientist/",
+  "leaf_concepts": [
+    "OSEMN Process",
+    "Obtain Data",
+    "Scrub Data",
+    "Explore Data",
+    "Model Data",
+    "Interpret Results",
+    "Knowledge Discovery in Databases (KDD)",
+    "Exploratory Data Analysis",
+    "Cross Validation",
+    "Model Interpretability"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "OSEMN Process"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "Knowledge Discovery in Databases (KDD)"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Obtain Data"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Scrub Data"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Explore Data"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Model Data"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Interpret Results"],
+    ["Data Science Project Management", "Project Practices", "Data Analysis Techniques", "Exploratory Data Analysis"],
+    ["Data Science Project Management", "Project Practices", "Model Evaluation", "Cross Validation"],
+    ["Data Science Project Management", "Project Practices", "Model Evaluation", "Model Interpretability"]
+  ],
+  "relations": [
+    {"head": "OSEMN Process", "relation": "has phase", "tail": "Obtain Data"},
+    {"head": "OSEMN Process", "relation": "has phase", "tail": "Scrub Data"},
+    {"head": "OSEMN Process", "relation": "has phase", "tail": "Explore Data"},
+    {"head": "OSEMN Process", "relation": "has phase", "tail": "Model Data"},
+    {"head": "OSEMN Process", "relation": "has phase", "tail": "Interpret Results"},
+    {"head": "Obtain Data", "relation": "precedes", "tail": "Scrub Data"},
+    {"head": "Scrub Data", "relation": "precedes", "tail": "Explore Data"},
+    {"head": "Explore Data", "relation": "precedes", "tail": "Model Data"},
+    {"head": "Model Data", "relation": "precedes", "tail": "Interpret Results"},
+    {"head": "Explore Data", "relation": "uses", "tail": "Exploratory Data Analysis"},
+    {"head": "Model Data", "relation": "uses", "tail": "Cross Validation"},
+    {"head": "Interpret Results", "relation": "uses", "tail": "Model Interpretability"},
+    {"head": "OSEMN Process", "relation": "compares with", "tail": "Knowledge Discovery in Databases (KDD)"}
+  ]
+}

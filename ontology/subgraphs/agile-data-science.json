@@ -1,0 +1,40 @@
+{
+  "doc_id": "agile-data-science",
+  "source": "https://www.datascience-pm.com/agile-data-science/",
+  "leaf_concepts": [
+    "Agile Data Science",
+    "Scrum",
+    "Kanban",
+    "Data Driven Scrum",
+    "Lack of Data Science Agile Frameworks",
+    "Longer Time Horizons",
+    "Agile-Waterfall Hybrid",
+    "Data Science Life Cycle",
+    "Regulated Data Science Projects",
+    "Academic Data Science Projects"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Data Science"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Scrum"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Kanban"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Data Driven Scrum"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Adoption Challenges", "Lack of Data Science Agile Frameworks"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Adoption Challenges", "Longer Time Horizons"],
+    ["Data Science Project Management", "Life Cycle Models", "Hybrid Approaches", "Agile-Waterfall Hybrid"],
+    ["Data Science Project Management", "Life Cycle Models", "Data Science Life Cycle"],
+    ["Data Science Project Management", "Project Practices", "Project Contexts", "Regulated Data Science Projects"],
+    ["Data Science Project Management", "Project Practices", "Project Contexts", "Academic Data Science Projects"]
+  ],
+  "relations": [
+    {"head": "Agile Data Science", "relation": "uses", "tail": "Scrum"},
+    {"head": "Agile Data Science", "relation": "uses", "tail": "Kanban"},
+    {"head": "Agile Data Science", "relation": "uses", "tail": "Data Driven Scrum"},
+    {"head": "Agile Data Science", "relation": "uses", "tail": "Data Science Life Cycle"},
+    {"head": "Data Driven Scrum", "relation": "alternative to", "tail": "Scrum"},
+    {"head": "Data Driven Scrum", "relation": "alternative to", "tail": "Kanban"},
+    {"head": "Lack of Data Science Agile Frameworks", "relation": "applies to", "tail": "Agile Data Science"},
+    {"head": "Longer Time Horizons", "relation": "applies to", "tail": "Agile Data Science"},
+    {"head": "Agile-Waterfall Hybrid", "relation": "applies to", "tail": "Regulated Data Science Projects"},
+    {"head": "Agile-Waterfall Hybrid", "relation": "alternative to", "tail": "Agile Data Science"}
+  ]
+}

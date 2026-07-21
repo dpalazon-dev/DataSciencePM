@@ -1,0 +1,31 @@
+{
+  "doc_id": "kanban",
+  "source": "https://www.datascience-pm.com/kanban/",
+  "leaf_concepts": [
+    "Kanban",
+    "Scrum",
+    "Visualize Workflow",
+    "Minimize Work In Progress",
+    "Kanban Board",
+    "Kanban Card",
+    "Work In Progress Limit"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Kanban"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Scrum"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Kanban Principles", "Visualize Workflow"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Kanban Principles", "Minimize Work In Progress"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Kanban Practices", "Kanban Board"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Kanban Practices", "Kanban Card"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Kanban Practices", "Work In Progress Limit"]
+  ],
+  "relations": [
+    {"head": "Kanban", "relation": "uses", "tail": "Visualize Workflow"},
+    {"head": "Kanban", "relation": "uses", "tail": "Minimize Work In Progress"},
+    {"head": "Kanban", "relation": "uses", "tail": "Kanban Board"},
+    {"head": "Kanban", "relation": "uses", "tail": "Work In Progress Limit"},
+    {"head": "Kanban Card", "relation": "part of", "tail": "Kanban Board"},
+    {"head": "Kanban", "relation": "alternative to", "tail": "Scrum"},
+    {"head": "Scrum", "relation": "uses", "tail": "Kanban"}
+  ]
+}

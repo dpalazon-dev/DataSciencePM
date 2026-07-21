@@ -1,0 +1,40 @@
+{
+  "doc_id": "10-data-science-metrics",
+  "source": "https://www.datascience-pm.com/10-data-science-metrics/",
+  "leaf_concepts": [
+    "Traditional Project Management Metrics",
+    "Agile Metrics",
+    "Lean Metrics",
+    "Financial Metrics",
+    "Organizational Goal Impact Metrics",
+    "Artifact Creation Metrics",
+    "Competencies Gained Metrics",
+    "Stakeholder Satisfaction Metrics",
+    "Software Performance Metrics",
+    "Data Science Model Metrics",
+    "Scrum",
+    "Kanban",
+    "Waterfall"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Project Practices", "Project Metrics", "Traditional Project Management Metrics"],
+    ["Data Science Project Management", "Project Practices", "Project Metrics", "Agile Metrics"],
+    ["Data Science Project Management", "Project Practices", "Project Metrics", "Lean Metrics"],
+    ["Data Science Project Management", "Project Practices", "Project Metrics", "Financial Metrics"],
+    ["Data Science Project Management", "Project Practices", "Project Metrics", "Organizational Goal Impact Metrics"],
+    ["Data Science Project Management", "Project Practices", "Project Metrics", "Artifact Creation Metrics"],
+    ["Data Science Project Management", "Project Practices", "Project Metrics", "Competencies Gained Metrics"],
+    ["Data Science Project Management", "Project Practices", "Project Metrics", "Stakeholder Satisfaction Metrics"],
+    ["Data Science Project Management", "Project Practices", "Project Metrics", "Software Performance Metrics"],
+    ["Data Science Project Management", "Project Practices", "Project Metrics", "Data Science Model Metrics"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Scrum"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Kanban"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "Waterfall"]
+  ],
+  "relations": [
+    {"head": "Traditional Project Management Metrics", "relation": "applies to", "tail": "Waterfall"},
+    {"head": "Agile Metrics", "relation": "applies to", "tail": "Scrum"},
+    {"head": "Agile Metrics", "relation": "applies to", "tail": "Kanban"},
+    {"head": "Financial Metrics", "relation": "compares with", "tail": "Organizational Goal Impact Metrics"}
+  ]
+}

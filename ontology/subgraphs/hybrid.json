@@ -1,0 +1,34 @@
+{
+  "doc_id": "hybrid",
+  "source": "https://www.datascience-pm.com/hybrid/",
+  "leaf_concepts": [
+    "Bimodal Agile-Waterfall",
+    "Research and Development Data Science",
+    "Waterfall",
+    "Agile Data Science",
+    "Research Phase",
+    "Development Phase",
+    "Software Engineering",
+    "Ad Hoc Data Science"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Agile and Iterative Methods", "Hybrid Approaches", "Bimodal Agile-Waterfall"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Hybrid Approaches", "Research and Development Data Science"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Data Science"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Team Process Categories", "Ad Hoc Data Science"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "Waterfall"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Research Phase"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Development Phase"],
+    ["Data Science Project Management", "Teams and Roles", "Professional Fields", "Software Engineering"]
+  ],
+  "relations": [
+    {"head": "Bimodal Agile-Waterfall", "relation": "uses", "tail": "Waterfall"},
+    {"head": "Bimodal Agile-Waterfall", "relation": "uses", "tail": "Agile Data Science"},
+    {"head": "Bimodal Agile-Waterfall", "relation": "alternative to", "tail": "Research and Development Data Science"},
+    {"head": "Research and Development Data Science", "relation": "has phase", "tail": "Research Phase"},
+    {"head": "Research and Development Data Science", "relation": "has phase", "tail": "Development Phase"},
+    {"head": "Research Phase", "relation": "precedes", "tail": "Development Phase"},
+    {"head": "Development Phase", "relation": "uses", "tail": "Software Engineering"},
+    {"head": "Research and Development Data Science", "relation": "compares with", "tail": "Ad Hoc Data Science"}
+  ]
+}

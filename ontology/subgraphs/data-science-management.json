@@ -1,0 +1,35 @@
+{
+  "doc_id": "data-science-management",
+  "source": "https://www.datascience-pm.com/data-science-management/",
+  "leaf_concepts": [
+    "Data Science Manager",
+    "Stakeholder Engagement",
+    "People Management",
+    "Process Definition",
+    "Data Science Life Cycle",
+    "CRISP-DM",
+    "Data Preparation",
+    "Data Driven Scrum",
+    "Data Science Project Metrics"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Data Science Manager"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Management Practices", "Stakeholder Engagement"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Management Practices", "People Management"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Management Practices", "Process Definition"],
+    ["Data Science Project Management", "Life Cycle Models", "Data Science Life Cycle"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "CRISP-DM"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Data Preparation"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Data Driven Scrum"],
+    ["Data Science Project Management", "Project Practices", "Project Measurement", "Data Science Project Metrics"]
+  ],
+  "relations": [
+    {"head": "Stakeholder Engagement", "relation": "performed by", "tail": "Data Science Manager"},
+    {"head": "People Management", "relation": "performed by", "tail": "Data Science Manager"},
+    {"head": "Process Definition", "relation": "performed by", "tail": "Data Science Manager"},
+    {"head": "Data Science Manager", "relation": "produces", "tail": "Data Science Project Metrics"},
+    {"head": "Process Definition", "relation": "uses", "tail": "CRISP-DM"},
+    {"head": "Process Definition", "relation": "uses", "tail": "Data Driven Scrum"},
+    {"head": "CRISP-DM", "relation": "has phase", "tail": "Data Preparation"}
+  ]
+}

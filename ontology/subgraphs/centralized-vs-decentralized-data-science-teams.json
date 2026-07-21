@@ -1,0 +1,37 @@
+{
+  "doc_id": "centralized-vs-decentralized-data-science-teams",
+  "source": "https://www.datascience-pm.com/centralized-vs-decentralized-data-science-teams/",
+  "leaf_concepts": [
+    "Centralized Data Science Team",
+    "Decentralized Data Science Team",
+    "Strong Centralized Hybrid Structure",
+    "Centralized Data Science Consultants",
+    "Organizational Data Science Strategy",
+    "Business Unit Alignment",
+    "Data Science Talent Management",
+    "Project Management Office",
+    "Production Deployment"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Structure", "Centralized Data Science Team"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Structure", "Decentralized Data Science Team"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Structure", "Strong Centralized Hybrid Structure"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Structure", "Centralized Data Science Consultants"],
+    ["Data Science Project Management", "Teams and Roles", "Organizational Alignment", "Organizational Data Science Strategy"],
+    ["Data Science Project Management", "Teams and Roles", "Organizational Alignment", "Business Unit Alignment"],
+    ["Data Science Project Management", "Teams and Roles", "Organizational Alignment", "Data Science Talent Management"],
+    ["Data Science Project Management", "Project Practices", "Governance", "Project Management Office"],
+    ["Data Science Project Management", "Project Practices", "Model Operations", "Production Deployment"]
+  ],
+  "relations": [
+    {"head": "Strong Centralized Hybrid Structure", "relation": "alternative to", "tail": "Centralized Data Science Team"},
+    {"head": "Centralized Data Science Consultants", "relation": "alternative to", "tail": "Decentralized Data Science Team"},
+    {"head": "Centralized Data Science Team", "relation": "compares with", "tail": "Decentralized Data Science Team"},
+    {"head": "Centralized Data Science Team", "relation": "produces", "tail": "Organizational Data Science Strategy"},
+    {"head": "Strong Centralized Hybrid Structure", "relation": "produces", "tail": "Organizational Data Science Strategy"},
+    {"head": "Strong Centralized Hybrid Structure", "relation": "uses", "tail": "Business Unit Alignment"},
+    {"head": "Strong Centralized Hybrid Structure", "relation": "uses", "tail": "Data Science Talent Management"},
+    {"head": "Centralized Data Science Consultants", "relation": "uses", "tail": "Business Unit Alignment"},
+    {"head": "Project Management Office", "relation": "applies to", "tail": "Production Deployment"}
+  ]
+}

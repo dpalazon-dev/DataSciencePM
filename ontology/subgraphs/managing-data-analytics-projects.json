@@ -1,0 +1,27 @@
+{
+  "doc_id": "managing-data-analytics-projects",
+  "source": "https://www.datascience-pm.com/managing-data-analytics-projects/",
+  "leaf_concepts": [
+    "Data Analytics Project",
+    "Data Science Project",
+    "Hybrid Analytics and Data Science Project",
+    "Exploratory Analysis",
+    "Team Collaboration",
+    "Stakeholder Communication"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Project Practices", "Project Types", "Data Analytics Project"],
+    ["Data Science Project Management", "Project Practices", "Project Types", "Data Science Project"],
+    ["Data Science Project Management", "Project Practices", "Project Types", "Hybrid Analytics and Data Science Project"],
+    ["Data Science Project Management", "Project Practices", "Analytics Practices", "Exploratory Analysis"],
+    ["Data Science Project Management", "Project Practices", "Team Coordination", "Team Collaboration"],
+    ["Data Science Project Management", "Project Practices", "Team Coordination", "Stakeholder Communication"]
+  ],
+  "relations": [
+    {"head": "Data Analytics Project", "relation": "compares with", "tail": "Data Science Project"},
+    {"head": "Hybrid Analytics and Data Science Project", "relation": "compares with", "tail": "Data Analytics Project"},
+    {"head": "Data Analytics Project", "relation": "uses", "tail": "Exploratory Analysis"},
+    {"head": "Data Analytics Project", "relation": "uses", "tail": "Team Collaboration"},
+    {"head": "Data Analytics Project", "relation": "uses", "tail": "Stakeholder Communication"}
+  ]
+}

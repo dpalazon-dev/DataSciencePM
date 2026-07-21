@@ -1,0 +1,45 @@
+{
+  "doc_id": "data-analyst-vs-data-scientist",
+  "source": "https://www.datascience-pm.com/data-analyst-vs-data-scientist/",
+  "leaf_concepts": [
+    "Data Analyst",
+    "Data Scientist",
+    "Scientific Method",
+    "Machine Learning Algorithms",
+    "Statistics and Mathematics",
+    "Exploratory Data Analysis",
+    "Programming Languages",
+    "Data Visualization Tools",
+    "Relational Databases",
+    "NoSQL Databases",
+    "Cloud Computing Platforms",
+    "Big Data Technologies"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Teams and Roles", "Data Science Roles", "Data Analyst"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Roles", "Data Scientist"],
+    ["Data Science Project Management", "Teams and Roles", "Role Skills", "Scientific Method"],
+    ["Data Science Project Management", "Teams and Roles", "Role Skills", "Machine Learning Algorithms"],
+    ["Data Science Project Management", "Teams and Roles", "Role Skills", "Statistics and Mathematics"],
+    ["Data Science Project Management", "Project Practices", "Analysis Techniques", "Exploratory Data Analysis"],
+    ["Data Science Project Management", "Project Practices", "Data Science Tools", "Programming Languages"],
+    ["Data Science Project Management", "Project Practices", "Data Science Tools", "Data Visualization Tools"],
+    ["Data Science Project Management", "Project Practices", "Data Science Tools", "Relational Databases"],
+    ["Data Science Project Management", "Project Practices", "Data Science Tools", "NoSQL Databases"],
+    ["Data Science Project Management", "Project Practices", "Data Science Tools", "Cloud Computing Platforms"],
+    ["Data Science Project Management", "Project Practices", "Data Science Tools", "Big Data Technologies"]
+  ],
+  "relations": [
+    {"head": "Data Scientist", "relation": "compares with", "tail": "Data Analyst"},
+    {"head": "Data Analyst", "relation": "uses", "tail": "Data Visualization Tools"},
+    {"head": "Data Analyst", "relation": "uses", "tail": "Relational Databases"},
+    {"head": "Data Scientist", "relation": "uses", "tail": "Programming Languages"},
+    {"head": "Data Scientist", "relation": "uses", "tail": "NoSQL Databases"},
+    {"head": "Data Scientist", "relation": "uses", "tail": "Cloud Computing Platforms"},
+    {"head": "Data Scientist", "relation": "uses", "tail": "Big Data Technologies"},
+    {"head": "Data Scientist", "relation": "uses", "tail": "Scientific Method"},
+    {"head": "Data Scientist", "relation": "uses", "tail": "Machine Learning Algorithms"},
+    {"head": "Data Scientist", "relation": "uses", "tail": "Statistics and Mathematics"},
+    {"head": "Exploratory Data Analysis", "relation": "performed by", "tail": "Data Scientist"}
+  ]
+}

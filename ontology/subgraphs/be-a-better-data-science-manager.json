@@ -1,0 +1,36 @@
+{
+  "doc_id": "be-a-better-data-science-manager",
+  "source": "https://www.datascience-pm.com/be-a-better-data-science-manager/",
+  "leaf_concepts": [
+    "Data Science Manager",
+    "Data Science Management Training",
+    "Data Science Manager Qualifications",
+    "Unicorn Data Science Manager",
+    "People Management",
+    "Stakeholder Management",
+    "Budget Management",
+    "Data Scientist",
+    "Data Science Project Uncertainty"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Teams and Roles", "Data Science Management", "Data Science Manager"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Management", "Data Science Management Training"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Management", "Data Science Manager Qualifications"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Management", "Unicorn Data Science Manager"],
+    ["Data Science Project Management", "Teams and Roles", "Management Skills", "People Management"],
+    ["Data Science Project Management", "Teams and Roles", "Management Skills", "Stakeholder Management"],
+    ["Data Science Project Management", "Teams and Roles", "Management Skills", "Budget Management"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Roles", "Data Scientist"],
+    ["Data Science Project Management", "Project Practices", "Project Risk", "Data Science Project Uncertainty"]
+  ],
+  "relations": [
+    {"head": "People Management", "relation": "performed by", "tail": "Data Science Manager"},
+    {"head": "Stakeholder Management", "relation": "performed by", "tail": "Data Science Manager"},
+    {"head": "Budget Management", "relation": "performed by", "tail": "Data Science Manager"},
+    {"head": "Data Science Manager Qualifications", "relation": "applies to", "tail": "Data Science Manager"},
+    {"head": "Unicorn Data Science Manager", "relation": "part of", "tail": "Data Science Manager Qualifications"},
+    {"head": "Data Science Management Training", "relation": "applies to", "tail": "Data Science Manager"},
+    {"head": "Data Science Manager", "relation": "compares with", "tail": "Data Scientist"},
+    {"head": "Data Science Project Uncertainty", "relation": "applies to", "tail": "Data Science Manager"}
+  ]
+}

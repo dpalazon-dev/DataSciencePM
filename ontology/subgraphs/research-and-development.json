@@ -1,0 +1,38 @@
+{
+  "doc_id": "research-and-development",
+  "source": "https://www.datascience-pm.com/research-and-development/",
+  "leaf_concepts": [
+    "Data Science Research and Development",
+    "Research Phase",
+    "Development Phase",
+    "Waterfall",
+    "Vertical Slicing",
+    "Sprint",
+    "Daily Standup",
+    "Burn-Down Chart",
+    "Data Science Project Manager",
+    "Proof of Principle"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "Data Science Research and Development"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "Waterfall"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Research Phase"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Development Phase"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Practices", "Vertical Slicing"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Scrum Practices", "Sprint"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Scrum Practices", "Daily Standup"],
+    ["Data Science Project Management", "Project Practices", "Project Tracking", "Burn-Down Chart"],
+    ["Data Science Project Management", "Project Practices", "Project Deliverables", "Proof of Principle"],
+    ["Data Science Project Management", "Teams and Roles", "Data Science Team Roles", "Data Science Project Manager"]
+  ],
+  "relations": [
+    {"head": "Data Science Research and Development", "relation": "has phase", "tail": "Research Phase"},
+    {"head": "Data Science Research and Development", "relation": "has phase", "tail": "Development Phase"},
+    {"head": "Research Phase", "relation": "precedes", "tail": "Development Phase"},
+    {"head": "Data Science Research and Development", "relation": "compares with", "tail": "Waterfall"},
+    {"head": "Data Science Research and Development", "relation": "alternative to", "tail": "Vertical Slicing"},
+    {"head": "Data Science Project Manager", "relation": "uses", "tail": "Burn-Down Chart"},
+    {"head": "Sprint", "relation": "uses", "tail": "Daily Standup"},
+    {"head": "Sprint", "relation": "produces", "tail": "Proof of Principle"}
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "doc_id": "data-science-maturity-model",
+  "source": "https://www.datascience-pm.com/data-science-maturity-model/",
+  "leaf_concepts": [
+    "Gartner AI Maturity Model",
+    "Gartner Analytics Maturity Model",
+    "Domino Data Science Maturity Model",
+    "Life Cycle Usage",
+    "Agile Coordination",
+    "Cross Team Process Coordination",
+    "Team Metrics",
+    "Ongoing Process Improvement",
+    "Descriptive Analytics",
+    "Diagnostic Analytics",
+    "Predictive Analytics",
+    "Prescriptive Analytics",
+    "Data Science Life Cycle",
+    "CRISP-DM",
+    "Agile Data Science",
+    "Scrum"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Project Practices", "Data Science Maturity Model", "Gartner AI Maturity Model"],
+    ["Data Science Project Management", "Project Practices", "Data Science Maturity Model", "Gartner Analytics Maturity Model"],
+    ["Data Science Project Management", "Project Practices", "Data Science Maturity Model", "Domino Data Science Maturity Model"],
+    ["Data Science Project Management", "Project Practices", "Process Evaluation Components", "Life Cycle Usage"],
+    ["Data Science Project Management", "Project Practices", "Process Evaluation Components", "Agile Coordination"],
+    ["Data Science Project Management", "Project Practices", "Process Evaluation Components", "Cross Team Process Coordination"],
+    ["Data Science Project Management", "Project Practices", "Process Evaluation Components", "Team Metrics"],
+    ["Data Science Project Management", "Project Practices", "Process Evaluation Components", "Ongoing Process Improvement"],
+    ["Data Science Project Management", "Project Practices", "Analytics Capabilities", "Descriptive Analytics"],
+    ["Data Science Project Management", "Project Practices", "Analytics Capabilities", "Diagnostic Analytics"],
+    ["Data Science Project Management", "Project Practices", "Analytics Capabilities", "Predictive Analytics"],
+    ["Data Science Project Management", "Project Practices", "Analytics Capabilities", "Prescriptive Analytics"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "Data Science Life Cycle"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "CRISP-DM"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Practices", "Agile Data Science"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Scrum"]
+  ],
+  "relations": [
+    {"head": "Gartner AI Maturity Model", "relation": "compares with", "tail": "Gartner Analytics Maturity Model"},
+    {"head": "Domino Data Science Maturity Model", "relation": "compares with", "tail": "Gartner AI Maturity Model"},
+    {"head": "Descriptive Analytics", "relation": "part of", "tail": "Gartner Analytics Maturity Model"},
+    {"head": "Diagnostic Analytics", "relation": "part of", "tail": "Gartner Analytics Maturity Model"},
+    {"head": "Predictive Analytics", "relation": "part of", "tail": "Gartner Analytics Maturity Model"},
+    {"head": "Prescriptive Analytics", "relation": "part of", "tail": "Gartner Analytics Maturity Model"},
+    {"head": "Life Cycle Usage", "relation": "uses", "tail": "Data Science Life Cycle"},
+    {"head": "Life Cycle Usage", "relation": "uses", "tail": "CRISP-DM"},
+    {"head": "Agile Coordination", "relation": "uses", "tail": "Agile Data Science"},
+    {"head": "Agile Coordination", "relation": "uses", "tail": "Scrum"}
+  ]
+}

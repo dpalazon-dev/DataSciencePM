@@ -1,0 +1,42 @@
+{
+  "doc_id": "data-science-product-manager",
+  "source": "https://www.datascience-pm.com/data-science-product-manager/",
+  "leaf_concepts": [
+    "Data Science Product Manager",
+    "Data Science Project Manager",
+    "Data Science Project Failure",
+    "Business Problem Understanding",
+    "Product Roadmap",
+    "Product Life Cycle Management",
+    "Stakeholder Management",
+    "Minimal Viable Product",
+    "User Story",
+    "Model Maintenance",
+    "A/B Testing"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Teams and Roles", "Product Management Roles", "Data Science Product Manager"],
+    ["Data Science Project Management", "Teams and Roles", "Project Management Roles", "Data Science Project Manager"],
+    ["Data Science Project Management", "Project Practices", "Project Outcomes", "Data Science Project Failure"],
+    ["Data Science Project Management", "Product Management", "Product Management Practices", "Business Problem Understanding"],
+    ["Data Science Project Management", "Product Management", "Product Management Practices", "Product Roadmap"],
+    ["Data Science Project Management", "Product Management", "Product Management Practices", "Product Life Cycle Management"],
+    ["Data Science Project Management", "Project Practices", "Project Management Practices", "Stakeholder Management"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Practices", "Minimal Viable Product"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Practices", "User Story"],
+    ["Data Science Project Management", "AI and ML Project Management", "Model Operations", "Model Maintenance"],
+    ["Data Science Project Management", "Project Practices", "Testing Practices", "A/B Testing"]
+  ],
+  "relations": [
+    {"head": "Data Science Product Manager", "relation": "prevents", "tail": "Data Science Project Failure"},
+    {"head": "Data Science Product Manager", "relation": "uses", "tail": "Business Problem Understanding"},
+    {"head": "Data Science Product Manager", "relation": "produces", "tail": "Product Roadmap"},
+    {"head": "Data Science Product Manager", "relation": "uses", "tail": "Product Life Cycle Management"},
+    {"head": "Data Science Product Manager", "relation": "uses", "tail": "Stakeholder Management"},
+    {"head": "Data Science Product Manager", "relation": "uses", "tail": "Minimal Viable Product"},
+    {"head": "Data Science Product Manager", "relation": "uses", "tail": "User Story"},
+    {"head": "Product Life Cycle Management", "relation": "uses", "tail": "Model Maintenance"},
+    {"head": "Data Science Product Manager", "relation": "uses", "tail": "A/B Testing"},
+    {"head": "Data Science Product Manager", "relation": "compares with", "tail": "Data Science Project Manager"}
+  ]
+}
