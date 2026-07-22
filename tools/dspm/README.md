@@ -120,9 +120,25 @@ entirely when the terminal is too narrow for a readable one.
 
 **The block in `CLAUDE.md` is a router, not a dump.** Pasting six guides would cost roughly
 30k tokens and spend a project's context before any work began — which is why the guides
-were held to 2,500 words each in the first place. The block says *when to read which file*.
-It sits between `<!-- dspm:start -->` and `<!-- dspm:end -->`, so re-running replaces it and
-never touches what the project wrote around it.
+were held to 2,500 words each in the first place. The block says *when to read which file*,
+in about **360 tokens**. It sits between `<!-- dspm:start -->` and `<!-- dspm:end -->`, so
+re-running replaces it and never touches what the project wrote around it.
+
+**The guide paths are deliberately not `@` imports** — the one thing here most likely to be
+"fixed" by someone who has read half the guidance. `@path` is the documented way to
+reference a file, and it is wrong for this: [the docs](https://code.claude.com/docs/en/memory)
+state that imported files "are expanded and loaded into context at launch", and that
+splitting into imports "doesn't reduce context". Importing six guides would load all 30k
+tokens every session. The import parser skips code spans, so backticked paths are read on
+demand instead. Tests assert that no bare `@` reaches the block and that a project named
+`@acme/churn` is backticked rather than imported.
+
+Three smaller consequences of how CLAUDE.md loads: the markers are HTML comments, which are
+**stripped before the file enters context**, so the rationale committed next to them is
+free; the two data rules carry `IMPORTANT` and `MUST NOT`, because the docs note emphasis
+improves adherence and those are the two where being wrong puts real data in a git history;
+and every line is measured against the docs' own test — *would removing this cause a
+mistake?*
 
 **The folder tree is parsed out of `project-structure.md`.** It is not defined in this
 package. The repository's rule is that the scaffold is not invented, and a rule kept by a

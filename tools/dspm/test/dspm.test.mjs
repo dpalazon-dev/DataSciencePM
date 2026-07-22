@@ -358,6 +358,41 @@ test("choosing not to version notebooks is recorded where it takes effect", asyn
   await rm(root, { recursive: true, force: true });
 });
 
+test("the router block never triggers a CLAUDE.md import", async () => {
+  // @path loads a file into context at launch, so importing the six guides would cost the
+  // ~30k tokens the whole design exists to avoid. The import parser skips backticks, so
+  // every path stays backticked and no bare @ may appear outside a comment.
+  const block = router.renderBlock({
+    routing: parseRouting(await guide("README.md")),
+    model_label: "CRISP-DM", framework_label: "Kanban",
+    phase: "Modeling", guideDir: ".claude/dspm",
+  });
+  const withoutComments = block.replace(/<!--[\s\S]*?-->/g, "");
+  assert.doesNotMatch(withoutComments, /(^|[^`\w])@/,
+    "a bare @ in the block would be parsed as an import");
+  for (const id of GUIDE_IDS) {
+    assert.ok(block.includes(`\`.claude/dspm/${id}.md\``), `${id}.md must be a backticked path`);
+  }
+
+  // Loaded every session, so size is a feature. The docs put the ceiling at 200 lines for
+  // the whole file; the block is one part of someone else's file and must leave room.
+  const lines = block.split("\n").length;
+  assert.ok(lines < 40, `router block has grown to ${lines} lines`);
+});
+
+test("a project name containing @ does not become an import", async () => {
+  const root = await sandbox();
+  const restore = ask.setDriver({ interactive: () => false });
+  try {
+    await init(root, { name: "@acme/churn", model: "crisp-dm", framework: "none" });
+  } finally { restore(); }
+
+  const text = await readFile(path.join(root, "CLAUDE.md"), "utf8");
+  assert.match(text, /^# `@acme\/churn`$/m,
+    "a scoped name must be backticked, or Claude Code tries to import it");
+  await rm(root, { recursive: true, force: true });
+});
+
 test("re-running replaces the router block instead of stacking copies", async () => {
   const root = await sandbox();
   const claude = path.join(root, "CLAUDE.md");

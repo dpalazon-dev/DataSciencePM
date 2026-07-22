@@ -516,7 +516,49 @@ enseña la ruta resuelta y espera un sí — pero sin nadie a quien preguntar, n
 Ahora un run headless sin ruta **se niega** y pide o el destino o `--yes`. El test lleva
 escrito de dónde salió.
 
-**Tests:** `node --test tools/dspm/test/`, 22 casos. Cubren lo que puede fallar de verdad —
+### 📎 `@` en CLAUDE.md — investigado y DESCARTADO a propósito (2026-07-22)
+
+El usuario pidió usar la sintaxis `@` para referenciar documentos, porque es lo que
+recomiendan las guías de buenas prácticas. **Es cierto en general y falso para este caso.**
+
+De la [documentación oficial](https://code.claude.com/docs/en/memory), literal:
+
+> *"Imported files are expanded and loaded into context **at launch**."*
+> *"Splitting into `@path` imports helps organization but **doesn't reduce context**, since
+> imported files load at launch."*
+
+**`@` carga con avidez.** Un `@.claude/dspm/methodology.md` × 6 metería ~30k tokens en cada
+sesión del proyecto destino — exactamente el coste por el que recortamos las guías a 2.500
+palabras. Medido: el bloque actual son **~360 tokens**; con `@` serían ~30.000. **83×.**
+
+⚠️ **Esto es lo más probable que alguien «arregle» en el futuro** habiendo leído media guía.
+Por eso el porqué va en un comentario HTML **dentro del bloque generado**, con un «Do not fix
+this», y hay un test que falla si aparece una `@` desnuda.
+
+**Lo que sí salió de la investigación y se ha aplicado:**
+
+- **Los comentarios HTML se descartan antes de entrar en contexto.** Documentar el bloque
+  sale gratis: 945 caracteres de razonamiento, 0 tokens. Nuestros marcadores
+  `<!-- dspm:start -->` ya se beneficiaban sin saberlo.
+- **El parser de imports se salta los code spans.** Las rutas entre backticks son seguras —
+  y de ahí salió un bug real: un proyecto llamado `@acme/churn` generaba `# @acme/churn` en
+  el encabezado, que Claude Code intenta importar. Ahora se entrecomilla si lleva `@`.
+- **El énfasis mejora la adherencia** (`IMPORTANT`, `YOU MUST` según los docs). Aplicado a
+  las dos reglas de datos, que son donde equivocarse mete datos reales en un historial de
+  git — lo único aquí que no se deshace en silencio.
+- **Criterio de poda de los docs:** *«¿quitar esta línea haría que Claude se equivoque?»*.
+  Aplicado línea a línea al bloque.
+- **Tope de 200 líneas** por CLAUDE.md. Nuestro bloque son 19 líneas de contexto real; el
+  test falla si pasa de 40, porque el bloque vive dentro del fichero de otro.
+
+**🔜 Hallazgo pendiente de decidir: las Skills son el mecanismo perezoso nativo.** Los docs
+de buenas prácticas dicen: *"CLAUDE.md is loaded every session, so only include things that
+apply broadly. For domain knowledge or workflows that are only relevant sometimes, use
+skills instead. Claude loads them on demand without bloating every conversation."* Las seis
+guías **son** exactamente eso. Instalarlas como skill (`.claude/skills/`) haría que hasta la
+tabla de enrutado costara 0 tokens hasta ser relevante. Sin decidir.
+
+**Tests:** `node --test tools/dspm/test/`, 24 casos. Cubren lo que puede fallar de verdad —
 que el scaffold siga coincidiendo con la guía, que re-ejecutar no apile bloques ni se coma
 las notas, que la entrevista mapee bien. `ask.js` tiene una **costura de driver** porque
 falsear un TTY sobre un pipe no es fiel: readline entra en modo terminal y se traga toda la
