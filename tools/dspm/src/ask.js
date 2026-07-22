@@ -12,13 +12,9 @@
 
 import * as readline from "node:readline/promises";
 import * as rawReadline from "node:readline";
+import { accent, bold, dim, line, sym, warning } from "./ui.js";
 
 export const isInteractive = () => driver.interactive();
-
-const BOLD = "\x1b[1m";
-const DIM = "\x1b[2m";
-const CYAN = "\x1b[36m";
-const RESET = "\x1b[0m";
 
 let rl = null;
 
@@ -56,17 +52,20 @@ export function setDriver(next) {
 const io = () => ({ question: driver.ask });
 export const closeInput = () => driver.close();
 
-export const say = (s = "") => process.stdout.write(s + "\n");
-export const title = (s) => say(`\n${BOLD}${s}${RESET}`);
-export const note = (s) => say(`${DIM}${s}${RESET}`);
-export const ok = (s) => say(`  ${CYAN}✓${RESET} ${s}`);
-export const warn = (s) => say(`  ${BOLD}!${RESET} ${s}`);
+export const say = (s = "") => line(s);
+export const title = (s) => say(`\n${bold(s)}`);
+export const note = (s) => say(dim(s));
+export const ok = (s) => say(`  ${accent(sym("tick"))} ${s}`);
+export const warn = (s) => say(`  ${warning(sym("bang"))} ${s}`);
+/** A line that hangs off the one above it, the way a shell shows a continuation. */
+export const under = (s) => say(`  ${dim(sym("branch"))} ${dim(s)}`);
 
 /** Free text. `fallback` is what a non-interactive run gets. */
 export async function text(question, { fallback = "", hint = "" } = {}) {
   if (!isInteractive()) return fallback;
   if (hint) note(`  ${hint}`);
-  const answer = (await io().question(`  ${question}${fallback ? ` ${DIM}(${fallback})${RESET}` : ""}: `)).trim();
+  const shown = fallback ? ` ${dim(`(${fallback})`)}` : "";
+  const answer = (await io().question(`  ${question}${shown}: `)).trim();
   return answer || fallback;
 }
 
@@ -104,15 +103,15 @@ export function keyAction(key, str, index, total) {
  */
 export function optionLine(c, i, active, width = process.stdout.columns || 80) {
   const MIN_HINT = 12;   // below this a hint is noise, not help
-  const head = `  ${active ? "❯" : " "} ${i + 1} - ${c.label}`;
+  const head = `  ${active ? sym("pointer") : " "} ${i + 1} - ${c.label}`;
   const room = width - 1 - head.length - 2;   // 2 for the gap before the hint
   let hint = c.hint ?? "";
   if (hint.length > room) hint = room >= MIN_HINT ? `${hint.slice(0, room - 1)}…` : "";
 
-  const marker = active ? `${CYAN}❯${RESET}` : " ";
-  const num = active ? `${CYAN}${i + 1}${RESET}` : `${i + 1}`;
-  const label = active ? `${BOLD}${c.label}${RESET}` : c.label;
-  return `  ${marker} ${num} - ${label}${hint ? `  ${DIM}${hint}${RESET}` : ""}`;
+  const marker = active ? accent(sym("pointer")) : " ";
+  const num = active ? accent(i + 1) : `${i + 1}`;
+  const label = active ? bold(c.label) : c.label;
+  return `  ${marker} ${num} - ${label}${hint ? `  ${dim(hint)}` : ""}`;
 }
 
 /**
@@ -147,7 +146,7 @@ function selectWithKeys(question, choices, start) {
   const write = (s) => out.write(s + "\n");
   let index = start;
 
-  const header = `  ${question} ${DIM}(↑↓ or 1-${choices.length}, enter to confirm)${RESET}`;
+  const header = `  ${question} ${dim(`(${sym("updown")} or 1-${choices.length}, enter to confirm)`)}`;
   const draw = () => choices.forEach((c, i) =>
     write(optionLine(c, i, i === index, out.columns || 80)));
   const erase = (lines) => {
@@ -170,7 +169,7 @@ function selectWithKeys(question, choices, start) {
       // Collapse the whole widget — header included — to the one line worth keeping in
       // the scrollback, so the finished transcript reads as a list of answers.
       erase(choices.length + 1);
-      write(`  ${question}: ${CYAN}${choices[index].label}${RESET}`);
+      write(`  ${question}: ${accent(choices[index].label)}`);
       resolve(value);
     };
 
@@ -201,7 +200,7 @@ async function selectByNumber(question, choices, start) {
   choices.forEach((c, i) => say(optionLine(c, i, i === start)));
   for (;;) {
     const raw = (await io().question(
-      `  ${DIM}Choose from 1-${choices.length} [${start + 1}]${RESET}: `,
+      `  ${dim(`Choose from 1-${choices.length} [${start + 1}]`)}: `,
     )).trim();
     if (!raw) return choices[start].value;
     const n = Number.parseInt(raw, 10);
@@ -212,7 +211,9 @@ async function selectByNumber(question, choices, start) {
 
 export async function confirm(question, { fallback = true } = {}) {
   if (!isInteractive()) return fallback;
-  const raw = (await io().question(`  ${question} ${DIM}(${fallback ? "Y/n" : "y/N"})${RESET}: `)).trim().toLowerCase();
+  const raw = (await io().question(
+    `  ${question} ${dim(fallback ? "(Y/n)" : "(y/N)")}: `,
+  )).trim().toLowerCase();
   if (!raw) return fallback;
   return raw.startsWith("y");
 }

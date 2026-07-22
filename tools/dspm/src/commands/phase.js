@@ -10,6 +10,7 @@
 
 import path from "node:path";
 import * as ask from "../ask.js";
+import { accent, bold, sym } from "../ui.js";
 import * as project from "../project.js";
 import * as router from "../router.js";
 import { resolveSource, loadGuides, parseRouting } from "../guides.js";
@@ -27,9 +28,11 @@ export default async function phase(name, target, flags) {
 
   if (!name) {
     ask.title(`${state.name} — ${state.phase}`);
+    // Same marker the choice list uses. One vocabulary across the tool: a reader who
+    // learned what ❯ means while picking a process model should not have to learn it twice.
     state.phases.forEach((p, i) => {
       const here = p === state.phase;
-      ask.say(`  ${here ? "▸" : " "} ${i + 1}. ${p}`);
+      ask.say(`  ${here ? accent(sym("pointer")) : " "} ${i + 1} - ${here ? bold(p) : p}`);
     });
     ask.note(`\n  Move with: dspm phase "${state.phases[state.phases.indexOf(state.phase) + 1] ?? state.phases[0]}"`);
     return 0;
@@ -65,9 +68,9 @@ export default async function phase(name, target, flags) {
   });
   await router.write(path.join(root, "CLAUDE.md"), block, { projectName: state.name });
 
-  ask.title(`${previous} → ${match}`);
+  ask.title(`${previous} ${sym("arrow")} ${match}`);
   ask.ok("project.md and the CLAUDE.md router block updated");
-  ask.note(`  phases.md says every phase ends in a decision — proceed, iterate or stop.`);
-  ask.note(`  Record why ${previous} closed, in Docs/Project/.`);
+  ask.under("phases.md says every phase ends in a decision — proceed, iterate or stop.");
+  ask.under(`Record why ${previous} closed, in Docs/Project/.`);
   return 0;
 }

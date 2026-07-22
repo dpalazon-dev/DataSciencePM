@@ -31,6 +31,32 @@ non-interactive caller can answer the same questions. `--model` is one of `crisp
   <the tree>             parsed from project-structure.md, not defined here
 ```
 
+## How it looks, and when it doesn't
+
+Every visual decision is in [`src/ui.js`](src/ui.js); nothing else writes an escape
+sequence. Three rules, none of which a web idiom has an answer for:
+
+**Colour only when something can render it.** `dspm init > setup.log`, a CI job, an agent
+capturing stdout — all get plain bytes. Colour there is corruption, not decoration, and
+since the non-interactive path is a first-class mode for this tool, the clean case is the
+common one. [NO_COLOR](https://no-color.org) is honoured (present and non-empty disables it,
+whatever the value) and `FORCE_COLOR` overrides the TTY check, which is how CI asks for
+colour on a pipe.
+
+**Every glyph has an ASCII twin.** A Windows console on a legacy code page renders `✓` as
+mojibake, so `sym()` picks per terminal. The fallbacks are strictly ASCII rather than the
+cp437 characters such a console can usually manage — if it is not trusted to draw `✓`,
+trusting it to draw `√` instead is the same bet with extra steps.
+
+**Width is unknown and changes while running.** Long paths are shortened by us, since
+nothing wraps them gracefully on our behalf: relative to the working directory when that is
+shorter, `~` for the home directory, and the middle elided last, keeping both ends because
+the start says where and the end says what.
+
+The palette is 16-colour ANSI with semantic roles — accent, success, warning, danger — and
+the accent is cyan rather than the orange a web palette would reach for, because 16-colour
+ANSI has no orange and cyan stays legible on dark and light terminal themes alike.
+
 ## Choosing from a list
 
 Two interfaces over the same list, because people reach for both:

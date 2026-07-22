@@ -426,7 +426,49 @@ streams, así que el camino de flechas se prueba de verdad con `PassThrough`: se
 `\x1b[B`, `\x1b[B`, `\x1b[A`, `\r` y se comprueba que resuelve la opción correcta. Lo que
 antes solo podía verse en pantalla ahora está cubierto.
 
-**Tests:** `node --test tools/dspm/test/`, 14 casos. Cubren lo que puede fallar de verdad —
+### 🎨 Paso de diseño de UI del CLI (2026-07-22)
+
+El usuario instaló `development-team/cli-ui-designer` de
+[claude-code-templates](https://www.aitmpl.com/) para esta parte. **No servía:** su primera
+línea dice que crea *"terminal-inspired **web interfaces** using modern web technologies"*.
+Todo su contenido es HTML/CSS — `border-radius`, `@media (max-width: 768px)`, `localStorage`,
+elementos «touch-friendly» — y sus tools son `Read/Write/Edit/Glob/Grep`, sin `Bash`, así que
+ni puede ejecutar un CLI. Diseña páginas web con aspecto de terminal; nosotros escribimos un
+programa de terminal.
+
+**Sigue instalado en `.claude/agents/`: donde sí encaja es en `viewer/`**, la SPA de React.
+Ahí es literalmente su especialidad.
+
+**Pero revisar `dspm` con ojo de diseño destapó un defecto real que llevaba en todas las
+pruebas sin que lo señalara: emitía ANSI aunque la salida no fuera una terminal.** Un
+`dspm init > log.txt` metía `^[[1m` en el fichero. Importa más de lo normal aquí porque el
+modo no interactivo es camino de primera clase: cuando un agente ejecute `dspm` dentro de un
+proyecto, esa basura le entra en el contexto.
+
+**Nuevo `src/ui.js`** con todas las decisiones visuales; nadie más escribe una secuencia de
+escape. Lo único que me llevé del agente fue la idea de centralizar (sus variables CSS) y su
+`⎿` para sublíneas. Tres reglas que el idioma web no contempla:
+
+- **Color solo si alguien puede verlo.** Respeta [NO_COLOR](https://no-color.org) (presente y
+  no vacío desactiva, valga lo que valga — `NO_COLOR=0` también) y `FORCE_COLOR`, que es como
+  CI pide color sobre un pipe. Cierra con 22/39 en vez de reset total, para que un color
+  anidado en negrita no apague la negrita al terminar.
+- **Cada glifo con gemelo ASCII.** Una consola de Windows en code page antigua pinta `✓` como
+  mojibake. Los fallbacks son **ASCII estricto**, no los caracteres cp437 que esa consola
+  suele aguantar: si no me fío de que dibuje `✓`, fiarme de que dibuje `√` es la misma
+  apuesta con pasos de más. Un test lo verifica sobre la tabla, no sobre esta máquina.
+- **El ancho es desconocido y cambia.** Las rutas se acortan aquí: relativa al cwd si es más
+  corta, `~` para el home, y elisión del medio como último recurso conservando ambos extremos
+  — el principio dice dónde y el final dice qué.
+
+Paleta ANSI de 16 colores con roles semánticos. **Acento en cian, no naranja** como habría
+puesto una paleta web: ANSI de 16 no tiene naranja, y el cian se lee bien en temas claros y
+oscuros.
+
+También unificado el vocabulario: `phase` usaba `▸` y el selector `❯`. Ahora ambos usan
+`sym("pointer")`.
+
+**Tests:** `node --test tools/dspm/test/`, 17 casos. Cubren lo que puede fallar de verdad —
 que el scaffold siga coincidiendo con la guía, que re-ejecutar no apile bloques ni se coma
 las notas, que la entrevista mapee bien. `ask.js` tiene una **costura de driver** porque
 falsear un TTY sobre un pipe no es fiel: readline entra en modo terminal y se traga toda la

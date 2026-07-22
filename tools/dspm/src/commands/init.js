@@ -18,6 +18,7 @@ import * as ask from "../ask.js";
 import * as project from "../project.js";
 import * as router from "../router.js";
 import * as scaffold from "../scaffold.js";
+import { shortPath } from "../ui.js";
 import {
   resolveSource, loadGuides, parseTree, parseRouting, phasesFor, MODELS, FRAMEWORKS,
 } from "../guides.js";
@@ -29,11 +30,11 @@ export default async function init(target, flags) {
   const interactive = ask.isInteractive() && !flags.yes;
 
   ask.title("dspm init");
-  ask.note(`  Scaffolding ${root}`);
+  ask.note(`  Scaffolding ${shortPath(root)}`);
 
   const source = await resolveSource({ guidesPath: flags.guides });
   if (source.kind === "local") {
-    ask.note(`  Guides: ${source.dir}`);
+    ask.note(`  Guides: ${shortPath(source.dir)}`);
   } else {
     ask.warn(`No local clone found — downloading the guides from GitHub (${source.dir}).`);
     if (interactive && !(await ask.confirm("Fetch them?", { fallback: true }))) {
@@ -118,7 +119,7 @@ export default async function init(target, flags) {
   ask.say(`  ${project.modelLabel(model)}${framework !== "none" ? ` + ${project.frameworkLabel(framework)}` : ""}, starting in ${state.phase}.`);
   if (!interactive) {
     ask.warn("Charter written as a template: a non-interactive run cannot invent its answers.");
-    ask.say("  Fill Docs/Project/Charter.md before starting data work.");
+    ask.under("Fill Docs/Project/Charter.md before starting data work.");
   }
   ask.say(`  Next: \`dspm phase "${phases[1] ?? phases[0]}"\` when this one closes.`);
   return 0;

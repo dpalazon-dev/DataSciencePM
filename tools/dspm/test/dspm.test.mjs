@@ -15,6 +15,7 @@ import { PassThrough } from "node:stream";
 import path from "node:path";
 
 import * as ask from "../src/ask.js";
+import * as ui from "../src/ui.js";
 import { optionLine } from "../src/ask.js";
 import * as router from "../src/router.js";
 import * as project from "../src/project.js";
@@ -37,6 +38,61 @@ function scripted(answers) {
     close: () => {},
   });
 }
+
+test("colour is written only when something can render it", () => {
+  const env = { ...process.env };
+  const set = (vars) => {
+    for (const k of ["NO_COLOR", "FORCE_COLOR", "TERM"]) delete process.env[k];
+    Object.assign(process.env, vars);
+  };
+  try {
+    // The case that matters: `dspm init > setup.log`, CI, or an agent capturing stdout.
+    set({});
+    assert.equal(ui.colorEnabled({ isTTY: false }), false, "a pipe must get clean bytes");
+    assert.equal(ui.colorEnabled({ isTTY: true }), true);
+
+    // no-color.org: present and non-empty disables, whatever the value.
+    set({ NO_COLOR: "1" });
+    assert.equal(ui.colorEnabled({ isTTY: true }), false);
+    set({ NO_COLOR: "0" });
+    assert.equal(ui.colorEnabled({ isTTY: true }), false, "NO_COLOR=0 still means no colour");
+    set({ NO_COLOR: "" });
+    assert.equal(ui.colorEnabled({ isTTY: true }), true, "an empty NO_COLOR is not set");
+
+    // FORCE_COLOR is how CI asks for colour on a pipe.
+    set({ FORCE_COLOR: "1" });
+    assert.equal(ui.colorEnabled({ isTTY: false }), true);
+    set({ FORCE_COLOR: "0" });
+    assert.equal(ui.colorEnabled({ isTTY: true }), false);
+
+    set({ TERM: "dumb" });
+    assert.equal(ui.colorEnabled({ isTTY: true }), false);
+  } finally {
+    for (const k of ["NO_COLOR", "FORCE_COLOR", "TERM"]) delete process.env[k];
+    Object.assign(process.env, env);
+  }
+});
+
+test("every symbol has an ASCII twin, for consoles that cannot draw it", () => {
+  // sym() picks by platform, so assert on the table rather than on this machine's answer:
+  // a symbol added with no fallback would render as mojibake on a legacy Windows console
+  // and nothing here would notice.
+  for (const [name, variants] of Object.entries(ui.SYMBOLS)) {
+    assert.equal(variants.length, 2, `${name} needs a unicode and an ascii form`);
+    assert.ok(variants[1].length > 0, `${name} has an empty ascii form`);
+    // eslint-disable-next-line no-control-regex
+    assert.ok(/^[\x20-\x7e]+$/.test(variants[1]), `${name} fallback is not ASCII: ${variants[1]}`);
+  }
+  assert.ok(["✓", "√"].includes(ui.sym("tick")));
+});
+
+test("a long path is shortened, keeping both ends", () => {
+  const long = path.join("C:", "Users", "someone", "a".repeat(40), "b".repeat(40), "project");
+  const out = ui.shortPath(long, 40);
+  assert.ok(out.length <= 40, `still ${out.length} columns: ${out}`);
+  assert.match(out, /project$/, "the end says what, and must survive");
+  assert.ok(out.includes("..."), "an elided path should show that it was elided");
+});
 
 test("arrow keys move the selection instead of leaking into the answer", () => {
   const total = 4;
