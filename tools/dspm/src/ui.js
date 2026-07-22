@@ -35,9 +35,14 @@ export function colorEnabled(stream = process.stdout) {
   return Boolean(stream.isTTY);
 }
 
+// Colour is a property of the status stream, since that is the only stream a human reads.
+// Checking stdout here would strip colour from an interactive run whose stdout happens to
+// be redirected — the exact case where the terminal is still showing the status.
+//
 // Closing with 22/39 rather than a blanket reset, so a colour nested inside bold text does
 // not switch the bold off when it ends.
-const paint = (open, close) => (s) => (colorEnabled() ? `\x1b[${open}m${s}\x1b[${close}m` : String(s));
+const paint = (open, close) => (s) =>
+  (colorEnabled(process.stderr) ? `\x1b[${open}m${s}\x1b[${close}m` : String(s));
 
 export const bold = paint(1, 22);
 export const dim = paint(2, 22);
@@ -90,7 +95,7 @@ export const sym = (name) => SYMBOLS[name][unicodeEnabled() ? 0 : 1];
  * directory, and elides the middle only if it is still too long — keeping both ends, since
  * the start says where and the end says what.
  */
-export function shortPath(target, width = (process.stdout.columns || 80) - 20) {
+export function shortPath(target, width = (process.stderr.columns || 80) - 20) {
   const abs = path.resolve(target);
   const rel = path.relative(process.cwd(), abs);
   let out = rel && !rel.startsWith("..") && rel.length < abs.length ? rel : abs;
@@ -106,5 +111,21 @@ export function shortPath(target, width = (process.stdout.columns || 80) - 20) {
   return `${out.slice(0, keepStart)}...${out.slice(-keepEnd)}`;
 }
 
-/** One line of output. Everything the CLI prints goes through here or its wrappers. */
-export const line = (s = "", stream = process.stdout) => stream.write(`${s}\n`);
+/**
+ * Status goes to stderr; stdout is reserved for data.
+ *
+ * The split exists so a caller can pipe the useful half without filtering ours out of it:
+ * `dspm find "when to stop data prep" --json | jq` has to receive JSON and nothing else,
+ * and no amount of care in the JSON writer helps if a progress tick is interleaved with it.
+ *
+ * The consequence worth knowing: `dspm init > setup.log` now writes an empty file, because
+ * init produces no data — only status. That is the convention working, not a regression;
+ * `2> setup.log` is how you capture it, the same as for git or cargo.
+ */
+export const line = (s = "", stream = process.stderr) => stream.write(`${s}\n`);
+
+/**
+ * Data. The only thing that reaches stdout, so a pipe stays parseable.
+ * Never coloured: a consumer of this is a program, not an eye.
+ */
+export const emit = (s) => process.stdout.write(`${s}\n`);

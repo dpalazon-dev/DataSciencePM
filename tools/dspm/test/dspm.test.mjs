@@ -40,6 +40,31 @@ function scripted(answers) {
   });
 }
 
+test("status goes to stderr and stdout stays clean for data", async () => {
+  // The rule that makes `dspm <cmd> --json | jq` possible at all: a progress tick
+  // interleaved with the JSON breaks the pipe no matter how careful the JSON writer is.
+  const root = await sandbox();
+  const wrote = { out: [], err: [] };
+  const realOut = process.stdout.write.bind(process.stdout);
+  const realErr = process.stderr.write.bind(process.stderr);
+  process.stdout.write = (s) => { wrote.out.push(s); return true; };
+  process.stderr.write = (s) => { wrote.err.push(s); return true; };
+
+  const restore = ask.setDriver({ interactive: () => false });
+  try {
+    await init(root, { name: "S", model: "crisp-dm", framework: "none" });
+  } finally {
+    process.stdout.write = realOut;
+    process.stderr.write = realErr;
+    restore();
+  }
+
+  assert.equal(wrote.out.join(""), "",
+    `init produces no data, so stdout must be empty. Got: ${wrote.out.join("").slice(0, 120)}`);
+  assert.ok(wrote.err.join("").includes("guides installed"), "the status went somewhere else");
+  await rm(root, { recursive: true, force: true });
+});
+
 test("colour is written only when something can render it", () => {
   const env = { ...process.env };
   const set = (vars) => {

@@ -27,7 +27,7 @@ let rl = null;
  * order, defaults and validation untested, which is exactly where the bugs would be.
  */
 let driver = {
-  interactive: () => Boolean(process.stdin.isTTY && process.stdout.isTTY),
+  interactive: () => Boolean(process.stdin.isTTY && process.stderr.isTTY),
   // Arrow-key selection needs raw mode. Not every interactive stdin has it — a dumb
   // terminal, some CI shells, anything piped — so it is asked for separately and the
   // numbered prompt is what answers when it is missing.
@@ -35,9 +35,12 @@ let driver = {
   // The streams the key-driven selector draws on, behind the seam for the same reason as
   // the rest: the redraw arithmetic is where this went wrong once already.
   input: () => process.stdin,
-  output: () => process.stdout,
+  // Prompts and the selector are read by a human, so they belong on stderr with the rest of
+  // the status. It also keeps stdout empty during an interview, which is what lets a command
+  // that both asks and emits data stay pipeable.
+  output: () => process.stderr,
   ask: (prompt) => (rl ??= readline.createInterface({
-    input: process.stdin, output: process.stdout,
+    input: process.stdin, output: process.stderr,
   })).question(prompt),
   close: () => { rl?.close(); rl = null; },
 };
@@ -101,7 +104,7 @@ export function keyAction(key, str, index, total) {
  * of a hand-rolled selector. The hint is the only variable-length part, so it is what gets
  * trimmed. Colour codes are excluded from the measurement; they occupy no columns.
  */
-export function optionLine(c, i, active, width = process.stdout.columns || 80) {
+export function optionLine(c, i, active, width = process.stderr.columns || 80) {
   const MIN_HINT = 12;   // below this a hint is noise, not help
   const head = `  ${active ? sym("pointer") : " "} ${i + 1} - ${c.label}`;
   const room = width - 1 - head.length - 2;   // 2 for the gap before the hint

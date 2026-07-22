@@ -9,6 +9,7 @@
 
 import { parseArgs } from "node:util";
 import * as ask from "../src/ask.js";
+import { emit } from "../src/ui.js";
 import init from "../src/commands/init.js";
 import sync from "../src/commands/sync.js";
 import phase from "../src/commands/phase.js";
@@ -58,7 +59,9 @@ async function main() {
   }
   const { values: flags, positionals } = parsed;
 
-  if (flags.version) { ask.say("dspm 0.1.0"); return 0; }
+  // Help and version are the answer to a question, not status, so they go to stdout —
+  // `dspm --help | less` and `dspm --version` in a script both expect to find them there.
+  if (flags.version) { emit("dspm 0.1.0"); return 0; }
   const [command, ...rest] = positionals;
   if (flags.help || !command) { process.stdout.write(HELP); return command ? 0 : 1; }
 

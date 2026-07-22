@@ -94,6 +94,20 @@ The palette is 16-colour ANSI with semantic roles — accent, success, warning, 
 the accent is cyan rather than the orange a web palette would reach for, because 16-colour
 ANSI has no orange and cyan stays legible on dark and light terminal themes alike.
 
+## Streams
+
+**Status goes to stderr. stdout is reserved for data.** Nothing dspm prints today is data,
+so `dspm init` writes to stdout exactly nothing — which is the point: it makes
+`dspm <command> --json | jq` possible without the JSON writer having to defend itself
+against an interleaved progress tick.
+
+Prompts and the selector are on stderr too, since a human reads them, which is also what
+lets a command both interview and emit data. `--help` and `--version` stay on stdout because
+they are the answer to a question rather than status, so `dspm --help | less` works.
+
+The consequence worth knowing: `dspm init > setup.log` writes an empty file. Use
+`2> setup.log`, the same as for git or cargo.
+
 ## Choosing from a list
 
 Two interfaces over the same list, because people reach for both:

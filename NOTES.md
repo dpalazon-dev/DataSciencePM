@@ -577,7 +577,30 @@ Las guías se quedan en `.claude/dspm/`, no dentro del directorio de la skill: d
 de esa carpeta y ahí vive `project.md`. La skill es un punto de entrada fino a ficheros que
 no le pertenecen. `sync` y `phase` la refrescan — también declara la fase y se quedaría rancia.
 
-**Tests:** `node --test tools/dspm/test/`, 25 casos. Cubren lo que puede fallar de verdad —
+### 🔀 stdout vs stderr (2026-07-22)
+
+Salió de auditar `dspm` contra la skill `rust-cli-builder` que instaló el usuario. Su código
+es de Rust y no sirve, pero sus principios son agnósticos, y de los cinco `dspm` ya cumplía
+cuatro (NO_COLOR, exit codes 0/1/2, CLI separado de la lógica, errores con contexto).
+
+**Fallaba el quinto: las 24 líneas de progreso iban a stdout y stderr recibía cero.**
+
+Hoy era inocuo porque `dspm` no emite nada parseable. Dejaba de serlo en cuanto llegara
+`--json` o `find`/`read`: un `dspm find X --json | jq` vendría contaminado con los `✓`. Se
+arregla **antes** de elegir comandos precisamente por eso — después habría que tocar cada uno.
+
+**Regla: todo lo que lee un humano va a stderr; stdout se reserva para datos.** Incluye los
+prompts y el selector, que es lo que permite que un comando entreviste y emita datos a la vez.
+`--help` y `--version` se quedan en stdout: son la respuesta a una pregunta, no estado.
+
+Efecto colateral que conviene saber: **`dspm init > setup.log` ahora escribe un fichero
+vacío**, porque `init` no produce datos. Es la convención funcionando, no una regresión —
+`2> setup.log` es como se captura, igual que en git o cargo.
+
+El color pasa a comprobarse contra stderr, no stdout: si no, una sesión interactiva con
+stdout redirigido perdería el color justo cuando la terminal sí está mostrando el estado.
+
+**Tests:** `node --test tools/dspm/test/`, 26 casos. Cubren lo que puede fallar de verdad —
 que el scaffold siga coincidiendo con la guía, que re-ejecutar no apile bloques ni se coma
 las notas, que la entrevista mapee bien. `ask.js` tiene una **costura de driver** porque
 falsear un TTY sobre un pipe no es fiel: readline entra en modo terminal y se traga toda la
