@@ -162,9 +162,9 @@ test("invariant: the interview still asks for the template, and the charter is s
   await withScript({
     "Project name": "Solo Project",
     "Who is working on this?": "1",        // just me
-    "What has to exist at the end?": "1",  // an answer to a question
+    "What has to exist at the end?": "1",  // a decision or an answer
     "Primary language": "1",
-    "Modelling stack": "1",
+    "What kind of work is this?": "1",
   }, async () => assert.equal(await init(root, {}), 0));
 
   const state = await project.load(root);

@@ -28,6 +28,7 @@ import { guidesVersion } from "../version.js";
 import { shortPath } from "../ui.js";
 import { resolveSource, loadGuides, parseRouting, phasesFor, MODELS, FRAMEWORKS } from "../guides.js";
 import { TEMPLATES, treeFor, codeDirFor, templateLabel } from "../templates.js";
+import { STACKS } from "../stacks.js";
 
 const GUIDE_DIR = ".claude/dspm";
 
@@ -59,7 +60,7 @@ export default async function init(target, flags) {
   validate("framework", flags.framework, FRAMEWORKS);
   validate("template", flags.template, TEMPLATES);
   validate("language", flags.language, interview.LANGUAGES);
-  validate("stack", flags.stack, interview.STACKS);
+  validate("stack", flags.stack, STACKS);
   validate("target", flags.target, interview.TARGETS);
   for (const q of QUESTIONS) validate(q.flag, flags[q.flag], q.options);
 
@@ -97,12 +98,23 @@ export default async function init(target, flags) {
   if (guards.length) ask.ok(`${guards.length} guard files keep real data out of the repository`);
 
   const codeDir = codeDirFor(answers.template);
-  const wrote = (await Promise.all([
+  const [ignore, deps, docker] = await Promise.all([
     scaffold.writeProjectGitignore(root, answers),
     scaffold.writeDependencies(root, { ...answers, codeDir }),
     scaffold.writeDockerfile(root, { ...answers, codeDir }),
-  ])).filter(Boolean);
-  if (wrote.length) ask.ok(`From your stack: ${wrote.join(", ")}`);
+  ]);
+  const plain = [ignore, docker].filter(Boolean);
+  if (plain.length) ask.ok(`Written: ${plain.join(", ")}`);
+  if (deps) {
+    // "extended" is the case worth naming: it means the project already declared
+    // dependencies and dspm added to them rather than refusing or overwriting.
+    ask.ok(deps.action === "extended"
+      ? `${deps.file} extended with ${deps.count} package${deps.count === 1 ? "" : "s"} your stack needs`
+      : deps.action === "manual"
+        ? `${deps.file} left alone — add these by hand: ${deps.added.join(", ")}`
+        : `${deps.file} written for the ${answers.stack} stack`);
+    if (deps.action === "extended") ask.under(`added: ${deps.added.join(", ")}`);
+  }
 
   const n = await scaffold.installGuides(root, guides, GUIDE_DIR);
   ask.ok(`${n} guides installed verbatim into ${GUIDE_DIR}/`);

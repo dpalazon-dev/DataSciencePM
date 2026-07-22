@@ -433,15 +433,15 @@ test("the interview asks about the situation and derives the configuration", asy
     "Who is working on this?": "3",        // a team with distinct roles
     "Where is the data?": "2",             // must be extracted from systems
     "Anything sensitive about it?": "1",   // nothing special
-    "What has to exist at the end?": "4",  // something another system calls
+    "What has to exist at the end?": "6",  // something another system calls
     "What does it replace?": "1",          // a manual process
-    "How much time is there?": "1",        // a fixed date
+    "How does this get delivered?": "1",   // in increments
     "What has been asked for?": "A dashboard showing who will churn",
     "What is actually needed?": "To retain the at-risk accounts",
     "Who has to agree this worked?": "Retention lead, support, the CFO",
     "How will you know it worked?": "Accounts retained per quarter vs the heuristic",
     "Primary language": "1",
-    "Modelling stack": "1",
+    "What kind of work is this?": "1",
   }, async () => assert.equal(await init(root, {}), 0));
 
   const state = await project.load(root);
@@ -469,10 +469,10 @@ test("working alone derives no coordination framework, and is not asked who sign
   await withScript({
     "Project name": "Solo",
     "Who is working on this?": "1",        // just me
-    "What has to exist at the end?": "1",  // an answer to a question
+    "What has to exist at the end?": "1",  // a decision or an answer
     "What does it replace?": "1",          // a manual process
     "Primary language": "1",
-    "Modelling stack": "1",
+    "What kind of work is this?": "1",
   }, async () => init(root, {}));
 
   const state = await project.load(root);
@@ -500,13 +500,15 @@ test("every technology answer changes a file — otherwise it is a survey", asyn
   try {
     await init(root, {
       name: "T", model: "crisp-dm", framework: "none", template: "tdsp",
-      language: "python", stack: "pytorch", target: "service",
+      language: "python", stack: "deep-learning", target: "service",
     });
   } finally { restore(); }
 
   const deps = await readFile(path.join(root, "requirements.txt"), "utf8");
   assert.match(deps, /^torch$/m, "the chosen stack must reach the dependency file");
-  assert.doesNotMatch(deps, /scikit-learn|tensorflow/, "and no stack that was not chosen");
+  // Stacks are role-shaped, so they overlap on the basics — scikit-learn belongs to the
+  // deep-learning set too. What must not appear is a package from a role nobody picked.
+  assert.doesNotMatch(deps, /tensorflow|transformers|duckdb/, "no other role's packages");
   // tests/ is a first-class folder in this layout, so the runner is not optional.
   assert.match(deps, /^pytest$/m);
 

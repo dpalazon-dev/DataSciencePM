@@ -14,6 +14,8 @@
 
 import { mkdir, writeFile, readFile, access } from "node:fs/promises";
 import path from "node:path";
+import { packagesFor } from "./stacks.js";
+import { applyStack } from "./deps.js";
 
 const exists = async (p) => { try { await access(p); return true; } catch { return false; } };
 
@@ -188,38 +190,20 @@ export async function writeProjectGitignore(root, { language, versionNotebooks }
     ? ".gitignore" : null;
 }
 
-const PY_STACK = {
-  sklearn: ["scikit-learn"],
-  pytorch: ["torch"],
-  tensorflow: ["tensorflow"],
-  undecided: [],
-};
-
 /**
- * `codeDir` defaults to "Code" — TDSP's name for it, and the only one that existed before the
- * template axis — so a caller that does not pass one keeps today's behaviour exactly.
+ * Dependencies, merged rather than refused.
+ *
+ * This used to be `writeNew`: if a `requirements.txt` was already there, dspm wrote nothing
+ * and said nothing — safe, and useless in the common case, which is a project that declares
+ * three packages and is missing four. deps.js does the merging; nothing already declared is
+ * touched, and a pyproject whose dependency array cannot be read confidently is reported
+ * rather than mangled.
  */
 export async function writeDependencies(root, { language, stack, codeDir = "Code" }) {
-  if (language === "sql-bi") return null;
-
-  if (language === "r") {
-    return (await writeNew(path.join(root, codeDir, "install.R"),
-      `# Packages this project needs. Run once: Rscript ${codeDir}/install.R\n` +
-      `install.packages(c("tidyverse", "targets", "testthat"))\n`))
-      ? `${codeDir}/install.R` : null;
-  }
-
-  const pkgs = [
-    "pandas", "numpy", "matplotlib", "jupyter",
-    ...(PY_STACK[stack] ?? []),
-    // tests/ is a first-class folder in this layout, so the test runner is not optional.
-    "pytest",
-  ];
-  return (await writeNew(path.join(root, "requirements.txt"),
-    `# Pin these before anything reaches production: project-structure.md asks you to match\n` +
-    `# software versions between development and production, or the model behaves differently.\n` +
-    `${pkgs.join("\n")}\n`))
-    ? "requirements.txt" : null;
+  const packages = packagesFor(stack, language);
+  const result = await applyStack(root, { language, packages, codeDir });
+  if (!result.file || result.action === "unchanged") return null;
+  return { ...result, count: result.added.length };
 }
 
 /**

@@ -739,7 +739,52 @@ fue escrita para ti.
 **Test guardián:** ninguna pregunta situacional puede nombrar una metodología, un framework
 ni un layout. Es la regresión exacta que señaló el usuario, y ahora falla el suite.
 
-**Tests:** `node --test "tools/dspm/test/*.test.mjs"`, **98 casos** en 7 ficheros. Cubren lo que puede fallar de verdad —
+**Tests:** 98 casos en esa fase.
+
+### 🔁 Revisión de las preguntas y stacks por rol (2026-07-22)
+
+Cuatro cosas pedidas por el usuario tras probar el configurador.
+
+**1. `what has to exist at the end` — revisado como arquitecto.** Le faltaban dos respuestas
+y le sobraba una:
+- **No había opción para entregar datos.** Una tabla curada, un feature set. Es una parte
+  enorme del trabajo real, y su ausencia era la señal de que la pregunta la escribió alguien
+  pensando en modelos, no en un equipo de datos.
+- **No había opción para «lo construyo yo, lo opera otro equipo».** Las guías llaman a eso el
+  *deployment gap* y lo señalan como *«the largest cause of projects that were technically
+  fine and delivered nothing»*. Ahora es respuesta de primera clase y dispara model card +
+  runbook.
+- `finding` y `notebook` derivaban a lo mismo → eran una pregunta con dos sombreros.
+
+**2. `what does it replace` — revisado.** Ofrecía «nada, esto es nuevo», que casi nunca es
+cierto y deja al proyecto sin baseline. Si nadie lo hace hoy, alguien está decidiendo igual, o
+se está omitiendo la decisión: ambas cosas son baselines. Añadidos `judgement` y `vendor` (su
+baseline lleva precio, lo que cambia si merece la pena batirlo).
+
+**3. `how much time is there` — ELIMINADA.** El usuario no la entendía y tenía motivo: **casi
+no hacía nada**, y lo poco que hacía no estaba fundado. Las guías nunca atan un framework a un
+plazo. Lo atan a la **cadencia**: *«The useful test is whether you are trying to deliver
+continuously or very frequently. If not ... take specific agile practices rather than a whole
+framework.»* Sustituida por `how does this get delivered` (continuo / con puerta / sin
+decidir), que sí decide.
+
+**4. Stacks por rol, no por librería.** Nadie se sienta necesitando scikit-learn; se sienta a
+hacer análisis, o a montar un pipeline. 8 conjuntos: analysis, classical-ml, deep-learning,
+nlp-llm, forecasting, data-engineering, serving, minimal. Honestidad sobre su procedencia: la
+guía nombra scikit-learn, TF, PyTorch, Airflow y matplotlib; **el resto es convencional, no
+derivado del corpus**, y el comentario lo dice en vez de disfrazarlo.
+
+**5. Merge de dependencias en vez de negarse.** Antes era `writeNew`: si había
+`requirements.txt`, dspm no escribía nada — seguro e inútil. Ahora `deps.js`:
+- **Nunca toca una línea existente.** Pins, extras, markers, comentarios y orden son
+  decisiones de alguien; solo se añade al final.
+- **Un paquete declarado lo está como sea que se escriba.** `scikit_learn>=1.3   # comentario`
+  es scikit-learn y no se duplica.
+- **Nunca destroza TOML.** Un `pyproject.toml` con `dynamic = ["dependencies"]` se deja
+  **intacto byte a byte** y se reporta para pegar a mano. Y si hay pyproject, no se crea
+  `requirements.txt`: una sola fuente de verdad.
+
+**Tests:** `node --test "tools/dspm/test/*.test.mjs"`, **106 casos** en 8 ficheros. Cubren lo que puede fallar de verdad —
 que el scaffold siga coincidiendo con la guía, que re-ejecutar no apile bloques ni se coma
 las notas, que la entrevista mapee bien. `ask.js` tiene una **costura de driver** porque
 falsear un TTY sobre un pipe no es fiel: readline entra en modo terminal y se traga toda la

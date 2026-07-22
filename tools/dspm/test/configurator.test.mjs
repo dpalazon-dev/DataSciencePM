@@ -29,7 +29,7 @@ const guides = async () => Object.fromEntries(await Promise.all(
 /** A situation with every answer set, so a test can vary one thing and mean it. */
 const situation = (over = {}) => ({
   team: "solo", data: "have", sensitivity: "none",
-  deliverable: "finding", replaces: "nothing", horizon: "open", ...over,
+  deliverable: "answer", replaces: "nothing", delivery: "continuous", ...over,
 });
 
 test("it reads the language instead of asking for it", async () => {
@@ -99,19 +99,23 @@ test("the situation, not the vocabulary, picks the process model", () => {
   const cases = [
     [{}, "crisp-dm", "nothing calls for heavier"],
     [{ sensitivity: "regulated" }, "crisp-ml-q", "a quality layer for regulatory exposure"],
-    [{ team: "multi", deliverable: "service" }, "tdsp", "production-bound and multi-role"],
-    [{ team: "multi", deliverable: "finding" }, "crisp-dm", "multi-role but nothing goes to production"],
-    [{ team: "solo", deliverable: "service" }, "crisp-dm", "production-bound but one person"],
+    [{ team: "multi", deliverable: "api" }, "tdsp", "production-bound and multi-role"],
+    [{ team: "multi", deliverable: "answer" }, "crisp-dm", "multi-role but nothing goes to production"],
+    [{ team: "solo", deliverable: "api" }, "crisp-dm", "production-bound but one person"],
   ];
   for (const [over, expected, why] of cases) {
     assert.equal(derive(situation(over)).model.value, expected, why);
   }
 });
 
-test("the framework follows the team and the deadline", () => {
-  assert.equal(derive(situation({ team: "small", horizon: "open" })).framework.value, "kanban");
-  assert.equal(derive(situation({ team: "small", horizon: "fixed" })).framework.value, "data-driven-scrum");
+test("the framework follows the team and the delivery cadence", () => {
+  // methodology.md ties a framework to cadence, never to a deadline: "The useful test is
+  // whether you are trying to deliver continuously or very frequently. If not ... take
+  // specific agile practices rather than a whole framework."
+  assert.equal(derive(situation({ team: "small" })).framework.value, "kanban");
   assert.equal(derive(situation({ team: "multi" })).framework.value, "data-driven-scrum");
+  assert.equal(derive(situation({ team: "multi", delivery: "gated" })).framework.value, "kanban",
+    "one gated output does not earn a whole framework");
 });
 
 test("asking what it replaces hands back the baseline practices.md requires", () => {
@@ -129,7 +133,11 @@ test("the situation decides which documents are owed", () => {
   assert.deepEqual(types({}), []);
   assert.ok(types({ sensitivity: "regulated" }).includes("model-card"));
   assert.ok(types({ sensitivity: "personal" }).includes("data-dictionary"));
-  assert.ok(types({ deliverable: "service" }).includes("runbook"));
+  assert.ok(types({ deliverable: "api" }).includes("runbook"));
+  // The deployment gap made a first-class answer: what crosses it is documentation.
+  assert.ok(types({ deliverable: "handover" }).includes("model-card"));
+  assert.ok(types({ deliverable: "dataset" }).includes("data-dictionary"),
+    "when the data is the deliverable its schema is the contract");
   // Reached by two routes — sensitive data and data that must be extracted — but one document.
   const both = types({ sensitivity: "personal", data: "extract" });
   assert.equal(both.filter((t) => t === "data-dictionary").length, 1);
@@ -138,9 +146,10 @@ test("the situation decides which documents are owed", () => {
 test("every derivation can say why, and every citation resolves", async () => {
   const g = await guides();
   const situations = [
-    situation(), situation({ team: "multi", deliverable: "service" }),
+    situation(), situation({ team: "multi", deliverable: "api" }),
     situation({ sensitivity: "regulated" }), situation({ data: "none", replaces: "nothing" }),
-    situation({ team: "small", horizon: "fixed", deliverable: "job" }),
+    situation({ team: "small", delivery: "gated", deliverable: "pipeline" }),
+    situation({ deliverable: "handover", replaces: "vendor" }),
   ];
   for (const s of situations) {
     const d = derive(s);

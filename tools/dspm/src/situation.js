@@ -44,37 +44,77 @@ export const SENSITIVITY = [
 ];
 
 /**
- * What has to exist at the end. Replaces "where does this end up?", which was the same
- * question asked in the tool's vocabulary rather than the deliverable's.
+ * What has to exist at the end.
+ *
+ * Reviewed as an architect would, and the first pass was thin in three ways.
+ *
+ * It had no answer for **data as the deliverable** — a curated table, a feature set, a
+ * cleaned extract that other people build on. That is a large share of real work and the
+ * omission is exactly the sign that the question was written by someone thinking about
+ * models rather than about a data team.
+ *
+ * It had no answer for **building something another team will run**, which the guides call
+ * the deployment gap and name as "the largest cause of projects that were technically fine
+ * and delivered nothing". Making it a first-class answer is what lets the tool say so.
+ *
+ * And "a finding" and "a notebook someone re-runs" derived to the same configuration, which
+ * by this project's own rule means they were one question wearing two hats.
  */
 export const DELIVERABLE = [
-  { value: "finding", label: "An answer to a question", hint: "a memo, a chart, a decision — then it is done" },
-  { value: "notebook", label: "A notebook someone re-runs", hint: "repeatable analysis, run by a human" },
-  { value: "job", label: "A scheduled job", hint: "it runs without anyone starting it" },
-  { value: "service", label: "Something another system calls", hint: "online inference behind an interface" },
-  { value: "dashboard", label: "A dashboard people watch", hint: "the visualisation is the product" },
+  { value: "answer", label: "A decision or an answer",
+    hint: "a memo, a number, a recommendation — then the work is done" },
+  { value: "analysis", label: "An analysis that gets re-run",
+    hint: "a notebook or report someone regenerates when they need it" },
+  { value: "dataset", label: "A dataset others build on",
+    hint: "a curated table, a feature set — the data is the product" },
+  { value: "dashboard", label: "A dashboard people watch",
+    hint: "refreshed on its own; the visualisation is the deliverable" },
+  { value: "pipeline", label: "A pipeline that runs on a schedule",
+    hint: "scoring or transformation, unattended" },
+  { value: "api", label: "Something other systems call",
+    hint: "online inference behind an interface" },
+  { value: "handover", label: "A model another team will run",
+    hint: "you build it, somebody else operates it" },
 ];
 
 /**
  * What it replaces — the question that hands you a baseline for free.
  *
- * practices.md is explicit that a non-ML heuristic baseline must be set alongside the
- * success criteria, "both to communicate impact to stakeholders and to test whether the ML
- * problem is even formulated correctly". Nobody fills that in when asked abstractly. Asked
- * this way, most projects answer it without noticing they have.
+ * practices.md requires a non-ML heuristic baseline "both to communicate impact to
+ * stakeholders and to test whether the ML problem is even formulated correctly". Asked
+ * abstractly, nobody fills it in. Asked this way, most projects answer it without noticing.
+ *
+ * The first pass offered "nothing — this is new", which is almost never true and lets a
+ * project off the hook. If nobody does this today, somebody is still deciding, or the
+ * decision is being skipped: both are baselines, and both are more useful than "nothing".
+ * A bought tool is separated out because its baseline comes with a price attached, which
+ * changes what beating it is worth.
  */
 export const REPLACES = [
   { value: "manual", label: "A manual process", hint: "someone does this by hand today" },
+  { value: "judgement", label: "Someone's judgement", hint: "decided case by case, with nothing written down" },
   { value: "rules", label: "Rules or a heuristic", hint: "a threshold, a query, a spreadsheet" },
   { value: "model", label: "A model already in production", hint: "this is a replacement or a version 2" },
-  { value: "nothing", label: "Nothing — this is new", hint: "no incumbent to beat" },
+  { value: "vendor", label: "A bought tool", hint: "bringing in-house what a vendor does now" },
+  { value: "nothing", label: "Nothing — the decision is not made today", hint: "no incumbent at all" },
 ];
 
-/** How much room there is. Decides how much process is proportionate. */
-export const HORIZON = [
-  { value: "fixed", label: "A fixed date", hint: "something external depends on it" },
-  { value: "rough", label: "Roughly a quarter", hint: "a target, not a commitment" },
-  { value: "open", label: "Open-ended", hint: "it takes what it takes" },
+/**
+ * How this gets delivered — which replaced "how much time is there?".
+ *
+ * That question was not understood, and it deserved not to be: it decided almost nothing,
+ * and what little it decided was ungrounded. The guides never tie a coordination framework
+ * to a deadline. They tie it to cadence, and say so directly: "Agility is not automatically
+ * the right answer. The useful test is whether you are trying to deliver continuously or
+ * very frequently. If not — a single academic output, a deliverable gated on regulatory
+ * validation — take specific agile practices rather than a whole framework."
+ *
+ * So this asks the test the guides actually name, and the answer does real work.
+ */
+export const DELIVERY = [
+  { value: "continuous", label: "In increments, repeatedly", hint: "something usable lands more than once" },
+  { value: "gated", label: "One output, gated", hint: "it has to pass a review, a validation or a sign-off to count" },
+  { value: "unsettled", label: "Not settled yet", hint: "nobody has decided how this lands" },
 ];
 
 /**
@@ -114,5 +154,5 @@ export const QUESTIONS = [
   { id: "sensitivity", ask: "Anything sensitive about it?", options: SENSITIVITY, flag: "sensitivity" },
   { id: "deliverable", ask: "What has to exist at the end?", options: DELIVERABLE, flag: "deliverable" },
   { id: "replaces", ask: "What does it replace?", options: REPLACES, flag: "replaces" },
-  { id: "horizon", ask: "How much time is there?", options: HORIZON, flag: "horizon" },
+  { id: "delivery", ask: "How does this get delivered?", options: DELIVERY, flag: "delivery" },
 ];

@@ -23,6 +23,7 @@
 import * as ask from "./ask.js";
 import { MODELS, FRAMEWORKS } from "./guides.js";
 import { TEMPLATES } from "./templates.js";
+import { STACKS } from "./stacks.js";
 import { CHARTER, QUESTIONS } from "./situation.js";
 import { derive, OVERRIDABLE } from "./derive.js";
 import { detect } from "./detect.js";
@@ -34,14 +35,6 @@ export const LANGUAGES = [
   { value: "r", label: "R", hint: "statistics-led work, or an existing R team" },
   { value: "python-r", label: "Python and R", hint: "both, sharing one pipeline" },
   { value: "sql-bi", label: "SQL and BI tools", hint: "analytics and reporting, no model yet" },
-];
-
-/** project-structure.md: "scikit-learn, TensorFlow or PyTorch for modelling". */
-export const STACKS = [
-  { value: "sklearn", label: "scikit-learn", hint: "classical ML — start here unless you need otherwise" },
-  { value: "pytorch", label: "PyTorch", hint: "deep learning" },
-  { value: "tensorflow", label: "TensorFlow", hint: "deep learning" },
-  { value: "undecided", label: "Not decided yet", hint: "keeps the dependency file minimal" },
 ];
 
 /** Kept for the flag surface and for anyone reading state written by an older version. */
@@ -114,11 +107,12 @@ export async function run({ flags, defaultName, root }) {
   answers.language = chooseByFlag(flags, "language", LANGUAGES)
     ?? detected?.language?.value
     ?? (interactive ? await ask.choose("Primary language", LANGUAGES) : "python");
-  answers.stack = usesPython(answers.language)
-    ? (chooseByFlag(flags, "stack", STACKS)
-      ?? detected?.stack?.value
-      ?? (interactive ? await ask.choose("Modelling stack", STACKS) : "sklearn"))
-    : "undecided";
+    // Asked by role rather than by library: nobody sits down needing scikit-learn, they sit
+  // down doing analysis or building a pipeline. Detection still wins when the project has
+  // already declared what it uses.
+  answers.stack = chooseByFlag(flags, "stack", STACKS)
+    ?? detected?.stack?.value
+    ?? (interactive ? await ask.choose("What kind of work is this?", STACKS) : "minimal");
 
   for (const key of OVERRIDABLE) {
     answers[key] = chooseByFlag(flags, key, OPTIONS[key]) ?? derived[key].value;

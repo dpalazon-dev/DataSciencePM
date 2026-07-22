@@ -39,11 +39,13 @@ Options for init
   --team <id>           solo | small | multi — who is doing the work
   --data <id>           have | extract | collect | none
   --sensitivity <id>    none | personal | regulated
-  --deliverable <id>    finding | notebook | job | service | dashboard
-  --replaces <id>       manual | rules | model | nothing
-  --horizon <id>        fixed | rough | open
+  --deliverable <id>    answer | analysis | dataset | dashboard | pipeline | api | handover
+  --replaces <id>       manual | judgement | rules | model | vendor | nothing
+  --delivery <id>       continuous | gated | unsettled
 Overrides for what init would otherwise derive
-  --model, --framework, --template, --target, --language, --stack
+  --model, --framework, --template, --target, --language
+  --stack <id>          analysis | classical-ml | deep-learning | nlp-llm | forecasting
+                        | data-engineering | serving | minimal — by role, not by library
 Options for phase
   --reason <text>       why the phase moved; recorded in project.md
 Options for find, read and deep
@@ -73,7 +75,7 @@ const OPTIONS = {
   sensitivity: { type: "string" },
   deliverable: { type: "string" },
   replaces: { type: "string" },
-  horizon: { type: "string" },
+  delivery: { type: "string" },
   reason: { type: "string" },
   language: { type: "string" },
   stack: { type: "string" },
