@@ -17,6 +17,7 @@ import path from "node:path";
 import * as ask from "../src/ask.js";
 import * as ui from "../src/ui.js";
 import * as search from "../src/search.js";
+import { audit } from "../src/audit.js";
 import { optionLine } from "../src/ask.js";
 import * as router from "../src/router.js";
 import * as skill from "../src/skill.js";
@@ -271,6 +272,82 @@ test("--json is shorthand for --format json, and an unknown format is refused", 
   // They cannot disagree: --json only ever means json, and an explicit --format wins.
   assert.equal(ui.resolveFormat({ format: "text", json: true }), "text");
   assert.throws(() => ui.resolveFormat({ format: "yaml" }), /Unknown --format yaml/);
+});
+
+test("checklist hands back the phase's own closing criterion", async () => {
+  const phasesMd = await guide("phases.md");
+  const brief = search.phaseBrief(phasesMd, "Data Preparation");
+  assert.equal(brief.cite, "phases.md#data-preparation");
+  assert.match(brief.doneWhen, /reproducible pipeline turns raw sources/);
+
+  // Items wrap across lines in the guide; taking only the first line turns "a KPI such as
+  // time saved per user per session" into "a KPI such as", which is a truncated thought.
+  const bu = search.phaseBrief(phasesMd, "Business Understanding");
+  assert.ok(bu.produces.length >= 4);
+  for (const item of bu.produces) {
+    assert.ok(/[.?"]$/.test(item.trim()), `item reads as truncated: ${item}`);
+  }
+});
+
+test("checklist says so rather than approximating a phase the guides do not cover", () => {
+  // TDSP ends in "Customer Acceptance" and Domino opens with "Ideation"; phases.md has
+  // neither. Answering from the nearest section would assert something the corpus never said.
+  const phasesMd = "## Modeling\n\n**Done when:** a model exists.\n";
+  assert.equal(search.phaseBrief(phasesMd, "Customer Acceptance"), null);
+  assert.ok(search.phaseBrief(phasesMd, "Modeling"));
+});
+
+test("a fresh project is unfinished, not broken", async () => {
+  const root = await sandbox();
+  const restore = ask.setDriver({ interactive: () => false });
+  try {
+    await init(root, { name: "F", model: "crisp-dm", framework: "none" });
+  } finally { restore(); }
+
+  const result = await audit(root, await project.load(root));
+  // Warnings are fine on day one — a team must be able to put check in CI immediately
+  // without the build going red over a stub document.
+  assert.equal(result.errors, 0, JSON.stringify(result.findings.filter((f) => !f.ok), null, 1));
+  assert.ok(result.warnings > 0, "a fresh project has work outstanding and should say so");
+  await rm(root, { recursive: true, force: true });
+});
+
+test("check escalates once the project moves on without doing the work", async () => {
+  const root = await sandbox();
+  const restore = ask.setDriver({ interactive: () => false });
+  try {
+    await init(root, { name: "E", model: "crisp-dm", framework: "none" });
+  } finally { restore(); }
+
+  const state = await project.load(root);
+  const before = await audit(root, state);
+  const after = await audit(root, { ...state, phase: "Modeling" });
+
+  assert.equal(before.errors, 0);
+  assert.ok(after.errors > 0,
+    "an unwritten charter is advice on day one and a defect once modelling has started");
+  const metric = after.findings.find((f) => f.id === "success-metric");
+  assert.equal(metric.level, "error");
+  assert.match(metric.cite, /^practices\.md#/);
+  await rm(root, { recursive: true, force: true });
+});
+
+test("every rule cites the guide that mandates it", async () => {
+  const root = await sandbox();
+  const restore = ask.setDriver({ interactive: () => false });
+  try {
+    await init(root, { name: "C", model: "crisp-dm", framework: "none" });
+  } finally { restore(); }
+
+  const { findings } = await audit(root, await project.load(root));
+  const guides = await allGuides();
+  for (const f of findings) {
+    if (!f.cite) continue;   // the two "run dspm sync" rules are about dspm, not the guides
+    // A rule you cannot trace to the text that mandates it is one nobody can argue with,
+    // which is worse than a wrong rule. So the citation has to actually resolve.
+    assert.doesNotThrow(() => search.read(guides, f.cite), `${f.id} cites a dead anchor: ${f.cite}`);
+  }
+  await rm(root, { recursive: true, force: true });
 });
 
 test("the folder tree comes from project-structure.md, not from the tool", async () => {

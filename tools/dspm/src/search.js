@@ -178,6 +178,62 @@ export function find(guides, query, { limit = 5 } = {}) {
     }));
 }
 
+const norm = (s) => s.toLowerCase().replace(/[^a-z]/g, "");
+
+/**
+ * What a phase owes, read out of `phases.md`.
+ *
+ * Every phase section there ends in a **Done when:** line, which is the whole reason this
+ * is mechanisable: the guide already states the closing criterion in a consistent place, so
+ * the tool can hand it back instead of a person remembering to look. The items above it are
+ * what the phase produces.
+ *
+ * Returns null rather than guessing when the project's process model names a phase the
+ * guide does not cover — TDSP's "Customer Acceptance" has no section, and inventing one
+ * would be the tool asserting something the corpus never said.
+ */
+export function phaseBrief(phasesMd, phaseName) {
+  const all = sections(phasesMd, "phases");
+  const wanted = norm(phaseName);
+  const section = all.find((s) => norm(s.heading) === wanted)
+    ?? all.find((s) => norm(s.heading).startsWith(wanted))
+    ?? all.find((s) => wanted.startsWith(norm(s.heading)) && s.heading.length > 6);
+  if (!section) return null;
+
+  const doneWhen = /\*\*Done when:\*\*\s*([\s\S]*?)(?:\n\n|$)/.exec(section.body.join("\n"));
+
+  /**
+   * Numbered items and bold-led bullets are how this guide states deliverables. They wrap
+   * across lines, so a continuation has to be joined back on: taking only the first line
+   * turns "a KPI such as time saved per user per session" into "a KPI such as", which reads
+   * as a truncated thought rather than a deliverable.
+   */
+  const ITEM = /^\s*(\d+\.|[-*])\s+\*\*/;
+  const produces = [];
+  let building = null;
+  for (const raw of section.body) {
+    if (ITEM.test(raw)) {
+      if (building) produces.push(building);
+      building = plain(raw).replace(/^\s*(\d+\.|[-*])\s*/, "").trim();
+    } else if (building && /^\s+\S/.test(raw)) {
+      building = `${building} ${plain(raw)}`.replace(/\s+/g, " ").trim();
+    } else if (building) {
+      produces.push(building);
+      building = null;
+    }
+  }
+  if (building) produces.push(building);
+
+  return {
+    phase: section.heading,
+    guide: "phases",
+    anchor: section.anchor,
+    cite: `phases.md#${section.anchor}`,
+    produces,
+    doneWhen: doneWhen ? plain(doneWhen[1]).replace(/\s+/g, " ").trim() : null,
+  };
+}
+
 /**
  * Resolve `phases`, `phases.md`, `phases#modeling` or `phases.md#modeling` to a section or
  * a whole guide. Being forgiving here is the point: the citation format the guides use

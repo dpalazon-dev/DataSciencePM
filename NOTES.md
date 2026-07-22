@@ -600,7 +600,52 @@ vacío**, porque `init` no produce datos. Es la convención funcionando, no una 
 El color pasa a comprobarse contra stderr, no stdout: si no, una sesión interactiva con
 stdout redirigido perdería el color justo cuando la terminal sí está mostrando el estado.
 
-**Tests:** `node --test tools/dspm/test/`, 26 casos. Cubren lo que puede fallar de verdad —
+### 🧭 Superficie de comandos — entrevista y construcción (2026-07-22)
+
+Elegida con el **método** de la skill `rust-cli-builder` (su código es Rust y no sirve; sus
+rondas de entrevista sí). Tres decisiones del usuario: los cuatro grupos de comandos,
+`--format` con `--json` de atajo, y **sin configuración** más allá de flags y `project.md`.
+
+**`find` + `read`.** Devuelven la **sección**, no el fichero. Dos cosas los separan de un
+buscador que solo lo parece:
+
+- **Stemming a 5 caracteres.** «when do I stop **preparing** data» no casaba con la sección
+  «Data **Preparation**» —la única que responde— y devolvía su segundo mejor resultado con
+  toda la confianza. Cubre las terminaciones que difieren en este corpus:
+  preparing/preparation, modelling/modeling, deploy/deployment.
+- **Umbral de relevancia.** «kubernetes ingress controller tuning» devolvía cinco resultados
+  encabezados por CRISP-DM, porque «controller» y «tuning» rozan «version control» y
+  «hyperparameter tuning». Ahora una sección debe estar **titulada** con algo preguntado, o
+  contener todos los términos. **Un buscador que siempre devuelve algo es un buscador que
+  miente.**
+
+Dentro de un proyecto leen **sus** guías instaladas, no el clon: son las que cita su
+`CLAUDE.md` y las que revisó su equipo.
+
+**`check`.** Lo único de `dspm` que puede tumbar un build.
+
+- **Cada regla cita la sección de guía que la manda.** Separa enseñar de regañar, permite
+  discutirla yendo al texto, e impide añadir una regla sin apuntar a lo que la justifica. Un
+  test verifica que **todas las citas resuelven a un ancla real**, así que una regla no puede
+  sobrevivir al consejo que la respaldaba.
+- **Errores tumban, avisos no.** Errores = lo que las guías llaman innegociable o lo
+  irreversible (datos reales en un historial de git). Eso es lo que permite meterlo en CI el
+  primer día sin que el build se ponga rojo por un documento stub.
+- **Reglas conscientes de la fase.** Un charter sin rellenar es un consejo el primer día y un
+  defecto cuando ya se está modelando. Proyecto recién creado: 4 avisos, exit 0. Proyecto
+  movido a Modeling con el charter vacío: 2 errores, exit 1.
+
+**`checklist`.** Devuelve lo que la fase produce y la línea **Done when:** con la que
+`phases.md` ya cierra cada fase — no tiene opinión propia. Si el modelo de proceso nombra una
+fase que las guías no cubren (`Customer Acceptance` de TDSP, `Ideation` de Domino), **lo dice
+en vez de responder desde la sección más parecida**.
+
+⚠️ Bug cazado al probarlo: los ítems se truncaban a media frase («A KPI such as») porque la
+guía envuelve las líneas y yo solo cogía la primera.
+
+**Pendiente:** `doc <tipo>` (model-card, data-dictionary, experiment, runbook).
+
+**Tests:** `node --test tools/dspm/test/`, 37 casos. Cubren lo que puede fallar de verdad —
 que el scaffold siga coincidiendo con la guía, que re-ejecutar no apile bloques ni se coma
 las notas, que la entrevista mapee bien. `ask.js` tiene una **costura de driver** porque
 falsear un TTY sobre un pipe no es fiel: readline entra en modo terminal y se traga toda la

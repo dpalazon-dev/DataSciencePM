@@ -15,6 +15,8 @@ import sync from "../src/commands/sync.js";
 import phase from "../src/commands/phase.js";
 import find from "../src/commands/find.js";
 import read from "../src/commands/read.js";
+import check from "../src/commands/check.js";
+import checklist from "../src/commands/checklist.js";
 
 const HELP = `dspm — data science project scaffolding
 
@@ -23,6 +25,8 @@ const HELP = `dspm — data science project scaffolding
   dspm phase [name]     show the phases, or move to one
   dspm find <question>  find the passage that answers it, cited by anchor
   dspm read <ref>       print a guide, or one section: read phases.md#modeling
+  dspm check [path]     audit the project against the guides; exits 1 on an error
+  dspm checklist [phase]  what the phase owes, and what closes it
 
 Options for init
   --name <name>         project name
@@ -34,6 +38,8 @@ Options for init
 Options for find and read
   --format text|json    output format; --json is shorthand for --format json
   --limit <n>           how many results find returns (default 5)
+Options for check
+  --all                 show passing rules too, not only failures
 Anywhere
   --guides <path>       use guides from here instead of a clone or GitHub
   --yes                 take defaults and ask nothing, even on a terminal
@@ -56,6 +62,8 @@ const OPTIONS = {
   format: { type: "string" },
   json: { type: "boolean", default: false },
   limit: { type: "string" },
+  all: { type: "boolean", default: false },
+  force: { type: "boolean", default: false },
   yes: { type: "boolean", default: false },
   help: { type: "boolean", short: "h", default: false },
   version: { type: "boolean", short: "v", default: false },
@@ -84,6 +92,8 @@ async function main() {
     case "phase": return phase(rest.join(" ") || null, ".", flags);
     case "find":  return find(rest.join(" ") || null, ".", flags);
     case "read":  return read(rest[0] || null, ".", flags);
+    case "check": return check(rest[0], flags);
+    case "checklist": return checklist(rest.join(" ") || null, ".", flags);
     default:
       process.stderr.write(`dspm: unknown command '${command}'\n\nRun \`dspm --help\`.\n`);
       return 2;

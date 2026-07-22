@@ -17,6 +17,8 @@ No dependencies and no install step: Node 20+ ships everything it uses.
 | `dspm phase [name]` | Show the phases, or move to one |
 | `dspm find <question>` | Find the passage that answers it, cited by anchor |
 | `dspm read <ref>` | Print a guide, or one section: `read phases.md#modeling` |
+| `dspm check [path]` | Audit the project against the guides; exits 1 on an error |
+| `dspm checklist [phase]` | What the phase owes, and what closes it |
 
 ## Asking the guides
 
@@ -120,6 +122,37 @@ the start says where and the end says what.
 The palette is 16-colour ANSI with semantic roles — accent, success, warning, danger — and
 the accent is cyan rather than the orange a web palette would reach for, because 16-colour
 ANSI has no orange and cyan stays legible on dark and light terminal themes alike.
+
+## Checking a project
+
+`check` is the only part of dspm that can fail a build — everything else is advisory.
+
+```
+$ dspm check
+✗ Modelling has started and the charter does not say how value is measured
+  ⎿ A number you could check in three months, agreed before modelling.
+  ⎿ practices.md#decide-what-success-means-before-you-model
+```
+
+**Every rule cites the guide section that mandates it.** That is what separates a tool that
+teaches from one that nags, it lets someone who disagrees go read the argument, and it means
+no rule can be added without pointing at the text that justifies it. A test asserts every
+citation resolves to a real anchor, so a rule cannot outlive the advice behind it.
+
+**Errors fail; warnings do not.** Errors are what the guides call non-negotiable or what
+cannot be undone — real data reaching a git history is the archetype. That split is what
+lets a team put `dspm check` in CI on day one without the build going red over a stub
+document.
+
+**Some rules are phase-aware.** An unwritten charter is advice on the first day and a defect
+once modelling has started, so a fresh project reports warnings and exits 0, while one that
+moved on without doing the work reports errors and exits 1.
+
+`checklist` is the read-only companion: it hands back what the current phase produces and
+the **Done when:** line `phases.md` already ends every phase with. Nothing in it has an
+opinion — change the guide and the checklist changes. When a process model names a phase the
+guides do not cover, such as TDSP's Customer Acceptance, it says so rather than answering
+from the nearest section.
 
 ## Streams
 
