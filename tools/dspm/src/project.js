@@ -14,7 +14,10 @@ import { MODELS, FRAMEWORKS } from "./guides.js";
 export const projectFile = (root) => path.join(root, ".claude", "dspm", "project.md");
 
 /** Only ids are persisted. Labels are looked up, so they can never drift from the id. */
-const FIELDS = ["name", "model", "framework", "phase", "created", "guides_source"];
+const FIELDS = [
+  "name", "model", "framework", "language", "stack", "target",
+  "phase", "created", "guides_source",
+];
 const NOTES = "## Notes";
 
 export const modelLabel = (id) => MODELS.find((m) => m.value === id)?.label ?? id;
@@ -42,6 +45,8 @@ hand, then run \`dspm sync\` to re-render the router block in \`CLAUDE.md\`.
 | --- | --- | --- |
 | Process model | ${modelLabel(state.model)} | re-run \`dspm init\` |
 | Coordination framework | ${frameworkLabel(state.framework)} | re-run \`dspm init\` |
+| Language | ${state.language ?? "—"} | re-run \`dspm init\` |
+| Delivers | ${state.target ?? "—"} | re-run \`dspm init\` |
 | Current phase | ${state.phase} | \`dspm phase <name>\` |
 
 ## Phases

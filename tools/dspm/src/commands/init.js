@@ -2,14 +2,17 @@
  * `dspm init [path]` — interview, then scaffold.
  *
  * The order is the point. project-structure.md opens with "write the charter before creating
- * any folder", so this asks the charter questions before a single directory exists. A tool
- * that scaffolds first and asks what the project is afterwards teaches the opposite of the
- * guide it installs.
+ * any folder", so the interview runs to completion — and gets confirmed — before a single
+ * directory exists. A tool that scaffolds first and asks what the project is afterwards
+ * teaches the opposite of the guide it installs.
  *
  * Every question has a flag, because a non-TTY run — an agent invoking dspm inside a
  * project — is a first-class mode, not a degraded one. What the interview cannot do without
  * a human is invent charter answers, so non-interactive runs get a charter template with
  * TODOs and are told so plainly.
+ *
+ * What each question is allowed to be is decided in interview.js; what the answers write is
+ * here and in scaffold.js.
  */
 
 import path from "node:path";
@@ -18,16 +21,39 @@ import * as ask from "../ask.js";
 import * as project from "../project.js";
 import * as router from "../router.js";
 import * as scaffold from "../scaffold.js";
+import * as interview from "../interview.js";
 import { shortPath } from "../ui.js";
-import {
-  resolveSource, loadGuides, parseTree, parseRouting, phasesFor, MODELS, FRAMEWORKS,
-} from "../guides.js";
+import { resolveSource, loadGuides, parseTree, parseRouting, phasesFor, MODELS, FRAMEWORKS } from "../guides.js";
 
 const GUIDE_DIR = ".claude/dspm";
 
+const validate = (name, value, list) => {
+  if (value != null && !list.some((x) => x.value === value)) {
+    throw new Error(`Unknown --${name} ${value}. One of: ${list.map((x) => x.value).join(", ")}`);
+  }
+};
+
 export default async function init(target, flags) {
-  const root = path.resolve(target ?? ".");
   const interactive = ask.isInteractive() && !flags.yes;
+
+  // Defaulting to the working directory is convenient interactively, where the review step
+  // shows the resolved path and waits for a yes. With nobody to ask it is a footgun: a
+  // caller that passes no path — an agent, a script, a wrapper with an undefined variable —
+  // silently scaffolds whatever directory it happened to be standing in. Make it say so.
+  if (target == null && !interactive) {
+    throw new Error(
+      "Refusing to scaffold the current directory without being asked to.\n" +
+      `  Name the target — \`dspm init ${path.basename(process.cwd())}\` — or pass --yes to mean here.`,
+    );
+  }
+
+  const root = path.resolve(target ?? ".");
+
+  validate("model", flags.model, MODELS);
+  validate("framework", flags.framework, FRAMEWORKS);
+  validate("language", flags.language, interview.LANGUAGES);
+  validate("stack", flags.stack, interview.STACKS);
+  validate("target", flags.target, interview.TARGETS);
 
   ask.title("dspm init");
   ask.note(`  Scaffolding ${shortPath(root)}`);
@@ -44,55 +70,44 @@ export default async function init(target, flags) {
   }
   const guides = await loadGuides(source);
 
-  // ---- the charter, before anything is created -------------------------------------
-  ask.title("First, what is this project?");
-  ask.note("  project-structure.md: a project that cannot answer these is not ready to be");
-  ask.note("  scaffolded. Nothing is written until they are done.");
-
-  const name = flags.name
-    ?? await ask.text("Project name", { fallback: path.basename(root) });
-
-  const charter = { name };
-  if (interactive) {
-    charter.request = await ask.text("What is the business asking for?", { hint: "In their words." });
-    charter.need = await ask.text("What does it actually need?", { hint: "Often not the same thing." });
-    charter.stakeholders = await ask.text("Who are the stakeholders?", { hint: "Everyone affected, not only the sponsor." });
-    charter.value = await ask.text("How will value be measured?", { hint: "A measurable criterion, not 'improve retention'." });
+  const answers = await interview.run({ flags, defaultName: path.basename(root) });
+  if (!(await interview.review(answers, shortPath(root)))) {
+    ask.say("\n  Nothing written.");
+    return 1;
   }
 
-  // ---- how the work will be run ------------------------------------------------------
-  ask.title("How will the work be run?");
-  const model = flags.model ?? await ask.choose("Process model", MODELS);
-  const framework = flags.framework ?? await ask.choose("Coordination framework", FRAMEWORKS);
-  if (!MODELS.some((m) => m.value === model)) {
-    throw new Error(`Unknown --model ${model}. One of: ${MODELS.map((m) => m.value).join(", ")}`);
-  }
-  if (!FRAMEWORKS.some((f) => f.value === framework)) {
-    throw new Error(`Unknown --framework ${framework}. One of: ${FRAMEWORKS.map((f) => f.value).join(", ")}`);
-  }
+  const phases = phasesFor(answers.model, guides["phases.md"]);
 
-  const phases = phasesFor(model, guides["phases.md"]);
-
-  // ---- now write ---------------------------------------------------------------------
   ask.title("Writing");
   await mkdir(root, { recursive: true });
 
   const created = await scaffold.createTree(root, parseTree(guides["project-structure.md"]));
   ask.ok(`${created.length} folders created${created.length ? "" : " (tree already present)"}`);
 
-  const rules = await scaffold.enforceDataRules(root);
-  if (rules.length) ask.ok(`${rules.length} guard files: ${rules.join(", ")}`);
+  const guards = await scaffold.enforceDataRules(root);
+  if (guards.length) ask.ok(`${guards.length} guard files keep real data out of the repository`);
+
+  const wrote = (await Promise.all([
+    scaffold.writeProjectGitignore(root, answers),
+    scaffold.writeDependencies(root, answers),
+    scaffold.writeDockerfile(root, answers),
+  ])).filter(Boolean);
+  if (wrote.length) ask.ok(`From your stack: ${wrote.join(", ")}`);
 
   const n = await scaffold.installGuides(root, guides, GUIDE_DIR);
   ask.ok(`${n} guides installed verbatim into ${GUIDE_DIR}/`);
 
-  const charterFile = await scaffold.writeCharter(root, charter);
+  const charterFile = await scaffold.writeCharter(root, answers);
   ask.ok(charterFile ? "Docs/Project/Charter.md written" : "Docs/Project/Charter.md already existed — left alone");
-  const exitFile = await scaffold.writeExitReport(root, name);
-  if (exitFile) ask.ok("Docs/Project/Exit Report.md stubbed");
+  if (await scaffold.writeExitReport(root, answers.name)) ask.ok("Docs/Project/Exit Report.md stubbed");
 
   const state = {
-    name, model, framework,
+    name: answers.name,
+    model: answers.model,
+    framework: answers.framework,
+    language: answers.language,
+    stack: answers.stack,
+    target: answers.target,
     phase: phases[0],
     phases,
     guides_source: source.kind,
@@ -102,12 +117,12 @@ export default async function init(target, flags) {
 
   const block = router.renderBlock({
     routing: parseRouting(guides["README.md"]),
-    model_label: project.modelLabel(model),
-    framework_label: project.frameworkLabel(framework),
+    model_label: project.modelLabel(answers.model),
+    framework_label: project.frameworkLabel(answers.framework),
     phase: state.phase,
     guideDir: GUIDE_DIR,
   });
-  const what = await router.write(path.join(root, "CLAUDE.md"), block, { projectName: name });
+  const what = await router.write(path.join(root, "CLAUDE.md"), block, { projectName: answers.name });
   ask.ok({
     created: "CLAUDE.md created with the router block",
     replaced: "CLAUDE.md router block replaced — the rest of your file untouched",
@@ -116,7 +131,9 @@ export default async function init(target, flags) {
   }[what]);
 
   ask.title("Done");
-  ask.say(`  ${project.modelLabel(model)}${framework !== "none" ? ` + ${project.frameworkLabel(framework)}` : ""}, starting in ${state.phase}.`);
+  ask.say(`  ${project.modelLabel(answers.model)}`
+    + `${answers.framework !== "none" ? ` + ${project.frameworkLabel(answers.framework)}` : ""}`
+    + `, starting in ${state.phase}.`);
   if (!interactive) {
     ask.warn("Charter written as a template: a non-interactive run cannot invent its answers.");
     ask.under("Fill Docs/Project/Charter.md before starting data work.");

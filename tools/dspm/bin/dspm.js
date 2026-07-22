@@ -19,10 +19,14 @@ const HELP = `dspm — data science project scaffolding
   dspm sync [path]      refresh the guides and re-render the CLAUDE.md router block
   dspm phase [name]     show the phases, or move to one
 
-Options
-  --name <name>         project name                         (init)
-  --model <id>          crisp-dm | crisp-ml-q | tdsp | domino (init)
-  --framework <id>      data-driven-scrum | scrum | kanban | none (init)
+Options for init
+  --name <name>         project name
+  --model <id>          crisp-dm | crisp-ml-q | tdsp | domino
+  --framework <id>      data-driven-scrum | scrum | kanban | none
+  --language <id>       python | r | python-r | sql-bi
+  --stack <id>          sklearn | pytorch | tensorflow | undecided
+  --target <id>         report | batch | service | dashboard
+Anywhere
   --guides <path>       use guides from here instead of a clone or GitHub
   --yes                 take defaults and ask nothing, even on a terminal
   --help, --version
@@ -35,6 +39,9 @@ const OPTIONS = {
   name: { type: "string" },
   model: { type: "string" },
   framework: { type: "string" },
+  language: { type: "string" },
+  stack: { type: "string" },
+  target: { type: "string" },
   guides: { type: "string" },
   yes: { type: "boolean", default: false },
   help: { type: "boolean", short: "h", default: false },

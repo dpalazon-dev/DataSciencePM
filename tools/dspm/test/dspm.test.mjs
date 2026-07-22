@@ -214,8 +214,13 @@ test("the guided interview records what it was told", async () => {
     "To retain the at-risk accounts",               // need
     "Retention lead, support, the CFO",             // stakeholders
     "Accounts retained per quarter vs the heuristic", // value
-    "3",                                            // model  -> tdsp
+    "3",                                            // model     -> tdsp
     "2",                                            // framework -> scrum
+    "1",                                            // language  -> python
+    "2",                                            // stack     -> pytorch
+    "3",                                            // target    -> service
+    "y",                                            // commit notebooks
+    "y",                                            // review: create it
   ]);
   try {
     assert.equal(await init(root, {}), 0);
@@ -225,6 +230,9 @@ test("the guided interview records what it was told", async () => {
   assert.equal(state.name, "Churn Model");
   assert.equal(state.model, "tdsp");
   assert.equal(state.framework, "scrum");
+  assert.equal(state.language, "python");
+  assert.equal(state.stack, "pytorch");
+  assert.equal(state.target, "service");
   assert.equal(state.phase, "Business Understanding");
 
   const charter = await readFile(path.join(root, "Docs/Project/Charter.md"), "utf8");
@@ -251,6 +259,102 @@ test("a non-interactive run leaves the charter honestly marked TODO", async () =
 
   const charter = await readFile(path.join(root, "Docs/Project/Charter.md"), "utf8");
   assert.match(charter, /TODO/, "an unanswered charter must say so rather than look complete");
+  await rm(root, { recursive: true, force: true });
+});
+
+test("every technology answer changes a file — otherwise it is a survey", async () => {
+  const root = await sandbox();
+  const restore = ask.setDriver({ interactive: () => false });
+  try {
+    await init(root, {
+      name: "T", model: "crisp-dm", framework: "none",
+      language: "python", stack: "pytorch", target: "service",
+    });
+  } finally { restore(); }
+
+  const deps = await readFile(path.join(root, "requirements.txt"), "utf8");
+  assert.match(deps, /^torch$/m, "the chosen stack must reach the dependency file");
+  assert.doesNotMatch(deps, /scikit-learn|tensorflow/, "and no stack that was not chosen");
+  // tests/ is a first-class folder in this layout, so the runner is not optional.
+  assert.match(deps, /^pytest$/m);
+
+  const ignore = await readFile(path.join(root, ".gitignore"), "utf8");
+  assert.match(ignore, /__pycache__\//, "the language must shape the ignore file");
+  assert.doesNotMatch(ignore, /\.Rhistory/);
+
+  const docker = await readFile(path.join(root, "Code/deployment/Dockerfile"), "utf8");
+  assert.match(docker, /FROM python:3\.12-slim/, "a served model needs a pinned base image");
+  await rm(root, { recursive: true, force: true });
+});
+
+test("R gets R's files, and a notebook-only project gets no Dockerfile", async () => {
+  const root = await sandbox();
+  const restore = ask.setDriver({ interactive: () => false });
+  try {
+    await init(root, {
+      name: "R", model: "crisp-dm", framework: "none",
+      language: "r", target: "report",
+    });
+  } finally { restore(); }
+
+  assert.match(await readFile(path.join(root, "Code/install.R"), "utf8"), /install\.packages/);
+  assert.match(await readFile(path.join(root, ".gitignore"), "utf8"), /\.Rhistory/);
+  await assert.rejects(readFile(path.join(root, "requirements.txt"), "utf8"),
+    "an R project must not get a Python dependency file");
+  await assert.rejects(readFile(path.join(root, "Code/deployment/Dockerfile"), "utf8"),
+    "nothing is served, so nothing needs a container");
+  await rm(root, { recursive: true, force: true });
+});
+
+test("a headless run refuses to scaffold the current directory unasked", async () => {
+  // How this got written: a script called init() with an undefined path and scaffolded the
+  // repository it was being developed in. Interactively the review step catches that — it
+  // prints the resolved path and waits — but with nobody to ask, nothing did.
+  const restore = ask.setDriver({ interactive: () => false });
+  try {
+    await assert.rejects(
+      init(undefined, { name: "X", model: "crisp-dm", framework: "none" }),
+      /Refusing to scaffold the current directory/,
+    );
+    // Naming the target, or saying --yes, is still fine.
+    const root = await sandbox();
+    assert.equal(await init(root, { name: "X", model: "crisp-dm", framework: "none" }), 0);
+    await rm(root, { recursive: true, force: true });
+  } finally { restore(); }
+});
+
+test("declining the review writes nothing at all", async () => {
+  const root = await sandbox();
+  const restore = scripted([
+    "Nope", "", "", "", "",     // name, then four skipped charter questions
+    "", "", "", "", "",         // model, framework, language, stack, target: defaults
+    "y",                        // commit notebooks
+    "n",                        // review: do not create it
+  ]);
+  try {
+    assert.equal(await init(root, {}), 1, "declining must be a non-zero exit");
+  } finally { restore(); }
+
+  // The charter comes before the folders precisely so that "no" can still mean nothing.
+  await assert.rejects(readFile(path.join(root, "CLAUDE.md"), "utf8"));
+  await assert.rejects(readFile(path.join(root, "Docs/Project/Charter.md"), "utf8"));
+  await rm(root, { recursive: true, force: true });
+});
+
+test("choosing not to version notebooks is recorded where it takes effect", async () => {
+  const root = await sandbox();
+  const restore = scripted([
+    "NB", "", "", "", "", "", "", "", "", "",
+    "n",   // do not commit notebooks
+    "y",   // create it
+  ]);
+  try {
+    await init(root, {});
+  } finally { restore(); }
+
+  const ignore = await readFile(path.join(root, ".gitignore"), "utf8");
+  assert.match(ignore, /notebooks\/\*\.ipynb/,
+    "project-structure.md says decide this early; the decision belongs in .gitignore");
   await rm(root, { recursive: true, force: true });
 });
 

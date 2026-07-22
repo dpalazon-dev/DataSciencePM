@@ -474,7 +474,49 @@ oscuros.
 También unificado el vocabulario: `phase` usaba `▸` y el selector `❯`. Ahora ambos usan
 `sym("pointer")`.
 
-**Tests:** `node --test tools/dspm/test/`, 17 casos. Cubren lo que puede fallar de verdad —
+### ❓ Rediseño de la entrevista (2026-07-22)
+
+El usuario probó el interactivo: **funciona, pero las preguntas no valían**. Diagnóstico más
+duro que «faltan preguntas»: **varias no cambiaban nada**. Preguntar algo cuyo resultado no
+altera lo que se escribe es hacer trabajar al usuario para nada.
+
+**Regla del rediseño: una pregunta o rellena una sección del charter, o cambia un fichero que
+se escribe.** Quitó tanto como añadió.
+
+**Tecnologías, sacadas de la guía y no inventadas.** `project-structure.md` ya enumera el
+tooling que el layout debe acomodar («Python, R and SQL for analysis; scikit-learn,
+TensorFlow or PyTorch for modelling; ... Docker for the runtime») y su escalera de entregables
+da el «¿dónde acaba esto?». Y en su línea 97 **manda decidir explícitamente** si los notebooks
+se versionan — eso es una pregunta que cambia el `.gitignore`, no una opinión mía.
+
+Cada respuesta escribe algo, que es lo que le da derecho a existir:
+
+| Respuesta | Escribe |
+|---|---|
+| Python | `requirements.txt` con el stack elegido + `pytest` (aquí `tests/` es de primer nivel) |
+| R | `Code/install.R` |
+| cualquiera | un `.gitignore` conforme al lenguaje |
+| notebooks sin versionar | `notebooks/*.ipynb` en el `.gitignore` |
+| API service o batch | `Code/deployment/Dockerfile` con imagen base pineada |
+
+Estructura en 3 secciones numeradas (`1/3`, `2/3`, `3/3`) y **pantalla de revisión antes de
+escribir**: se muestran las respuestas y se confirma. Es el momento barato de cazar un nombre
+mal escrito, y hace que «no» signifique que no se escribe nada — coherente con la regla de la
+guía de decidir qué es el proyecto antes de montarlo.
+
+⚠️ **Accidente durante el desarrollo, y la barrera que salió de él.** Un script de demo mío
+pasó la ruta como `undefined`; `init` resolvió a `.` y **scaffoldeó este mismo repo** — creó
+`Code/`, `Docs/`, `data/`… y anexó el bloque enrutador al `CLAUDE.md` del repo. Revertido por
+completo (`git checkout CLAUDE.md` + borrado de lo creado; nada preexistente se tocó porque
+`writeNew` no pisa ficheros existentes).
+
+**El fallo era de `dspm`, no solo del script.** `dspm init` sin ruta usa el cwd, y en modo no
+interactivo lo hacía **sin preguntar**. Interactivamente la pantalla de revisión lo caza —
+enseña la ruta resuelta y espera un sí — pero sin nadie a quien preguntar, nada lo paraba.
+Ahora un run headless sin ruta **se niega** y pide o el destino o `--yes`. El test lleva
+escrito de dónde salió.
+
+**Tests:** `node --test tools/dspm/test/`, 22 casos. Cubren lo que puede fallar de verdad —
 que el scaffold siga coincidiendo con la guía, que re-ejecutar no apile bloques ni se coma
 las notas, que la entrevista mapee bien. `ask.js` tiene una **costura de driver** porque
 falsear un TTY sobre un pipe no es fiel: readline entra en modo terminal y se traga toda la

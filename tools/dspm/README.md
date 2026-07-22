@@ -16,10 +16,46 @@ No dependencies and no install step: Node 20+ ships everything it uses.
 | `dspm sync [path]` | Refresh the guides and re-render the `CLAUDE.md` router block |
 | `dspm phase [name]` | Show the phases, or move to one |
 
-Flags — `--name`, `--model`, `--framework`, `--guides <path>`, `--yes` — exist so a
-non-interactive caller can answer the same questions. `--model` is one of `crisp-dm`,
-`crisp-ml-q`, `tdsp`, `domino`; `--framework` one of `data-driven-scrum`, `scrum`,
-`kanban`, `none`.
+Flags exist so a non-interactive caller can answer the same questions: `--name`, `--model`
+(`crisp-dm` · `crisp-ml-q` · `tdsp` · `domino`), `--framework` (`data-driven-scrum` ·
+`scrum` · `kanban` · `none`), `--language` (`python` · `r` · `python-r` · `sql-bi`),
+`--stack` (`sklearn` · `pytorch` · `tensorflow` · `undecided`), `--target` (`report` ·
+`batch` · `service` · `dashboard`), plus `--guides <path>` and `--yes`.
+
+`dspm init` with no path means the current directory, but only when a human is there to
+confirm it at the review step. Headless, it refuses and asks you to name the target or pass
+`--yes` — a caller that passes no path scaffolds whatever directory it happened to be
+standing in, and that has already happened once during development.
+
+## The interview
+
+Every question either fills a section of the charter or changes a file that gets written.
+That rule is what the question set is for; anything that fails it is making the user work to
+produce something nobody reads.
+
+**1 · What the project is** — name, what has been asked for, what is actually needed, who
+has to agree it worked, how you will know. These become `Docs/Project/Charter.md`. Enter
+skips one and leaves it as a visible `TODO`, which is the honest state for a question nobody
+has answered.
+
+**2 · How the work runs** — process model and coordination framework. These set the phase
+list and the router block.
+
+**3 · What you build it with** — language, modelling stack, where it ends up, and whether
+notebooks are committed. `project-structure.md` names the tooling the layout has to
+accommodate and tells you to decide the notebook question early, so these are transcribed
+from the guide rather than invented, and each one writes something:
+
+| Answer | Writes |
+| --- | --- |
+| Python | `requirements.txt` with the chosen stack, plus `pytest` — `tests/` is first-class here |
+| R | `Code/install.R` |
+| any language | a `.gitignore` shaped by it |
+| notebooks not committed | `notebooks/*.ipynb` in `.gitignore` |
+| an API service or batch pipeline | `Code/deployment/Dockerfile`, base image pinned |
+
+Then the answers are shown back and confirmed before anything is created — the cheap moment
+to catch a mistyped name, and the reason "no" can still mean nothing was written.
 
 ## What it writes
 

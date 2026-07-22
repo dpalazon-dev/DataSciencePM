@@ -160,4 +160,89 @@ itself.
   return wrote ? file : null;
 }
 
+/**
+ * The files the technology answers actually produce.
+ *
+ * This is what earns those questions their place in the interview. A choice that changed
+ * nothing on disk would be a survey, not a setup step.
+ */
+
+const PY_IGNORE = [
+  "__pycache__/", "*.py[cod]", ".venv/", "venv/", ".pytest_cache/", ".ipynb_checkpoints/",
+];
+const R_IGNORE = [".Rhistory", ".RData", ".Rproj.user/", "renv/library/"];
+
+export async function writeProjectGitignore(root, { language, versionNotebooks }) {
+  const blocks = [];
+  if (language === "python" || language === "python-r") blocks.push(["Python", PY_IGNORE]);
+  if (language === "r" || language === "python-r") blocks.push(["R", R_IGNORE]);
+  if (!versionNotebooks) {
+    // project-structure.md tells you to decide this early; here is the decision, recorded
+    // where it takes effect rather than in a wiki nobody re-reads.
+    blocks.push(["Notebooks are not versioned on this project", ["notebooks/*.ipynb"]]);
+  }
+  blocks.push(["Editors and OS", [".DS_Store", "Thumbs.db", ".idea/", ".vscode/"]]);
+
+  const body = blocks.map(([title, lines]) => `# ${title}\n${lines.join("\n")}`).join("\n\n");
+  return (await writeNew(path.join(root, ".gitignore"), `${body}\n`))
+    ? ".gitignore" : null;
+}
+
+const PY_STACK = {
+  sklearn: ["scikit-learn"],
+  pytorch: ["torch"],
+  tensorflow: ["tensorflow"],
+  undecided: [],
+};
+
+export async function writeDependencies(root, { language, stack }) {
+  if (language === "sql-bi") return null;
+
+  if (language === "r") {
+    return (await writeNew(path.join(root, "Code", "install.R"),
+      `# Packages this project needs. Run once: Rscript Code/install.R\n` +
+      `install.packages(c("tidyverse", "targets", "testthat"))\n`))
+      ? "Code/install.R" : null;
+  }
+
+  const pkgs = [
+    "pandas", "numpy", "matplotlib", "jupyter",
+    ...(PY_STACK[stack] ?? []),
+    // tests/ is a first-class folder in this layout, so the test runner is not optional.
+    "pytest",
+  ];
+  return (await writeNew(path.join(root, "requirements.txt"),
+    `# Pin these before anything reaches production: project-structure.md asks you to match\n` +
+    `# software versions between development and production, or the model behaves differently.\n` +
+    `${pkgs.join("\n")}\n`))
+    ? "requirements.txt" : null;
+}
+
+/**
+ * A container, for the targets that need one.
+ *
+ * project-structure.md: "ship in a container and document its image version, and prefer the
+ * same language for training and serving". A notebook or a dashboard does not need this; a
+ * served model or a scheduled pipeline does.
+ */
+export async function writeDockerfile(root, { target, language }) {
+  if (target !== "service" && target !== "batch") return null;
+  if (language === "r" || language === "sql-bi") return null;
+
+  const run = target === "service"
+    ? `# Serving: replace with your entry point, e.g.\n# CMD ["uvicorn", "Code.deployment.app:app", "--host", "0.0.0.0"]`
+    : `# Batch: replace with the pipeline entry point, e.g.\n# CMD ["python", "-m", "Code.data-engineering.run"]`;
+
+  return (await writeNew(path.join(root, "Code", "deployment", "Dockerfile"),
+    `# Pinned on purpose. An unpinned base image is how a model starts behaving differently\n` +
+    `# in production than it did in training.\n` +
+    `FROM python:3.12-slim\n\n` +
+    `WORKDIR /app\n` +
+    `COPY requirements.txt .\n` +
+    `RUN pip install --no-cache-dir -r requirements.txt\n` +
+    `COPY . .\n\n` +
+    `${run}\n`))
+    ? "Code/deployment/Dockerfile" : null;
+}
+
 export { exists, writeNew };
