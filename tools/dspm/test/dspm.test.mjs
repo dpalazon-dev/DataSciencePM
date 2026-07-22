@@ -16,6 +16,7 @@ import path from "node:path";
 
 import * as ask from "../src/ask.js";
 import * as ui from "../src/ui.js";
+import * as search from "../src/search.js";
 import { optionLine } from "../src/ask.js";
 import * as router from "../src/router.js";
 import * as skill from "../src/skill.js";
@@ -204,6 +205,72 @@ test("driving the list with arrow keys resolves the option it lands on", async (
 
   const final = written.at(-1);
   assert.match(final, /Pick: .*B/, "the collapsed line must name the chosen option");
+});
+
+const allGuides = async () => Object.fromEntries(await Promise.all(
+  [...GUIDE_IDS, "README"].map(async (id) => [`${id}.md`, await guide(`${id}.md`)]),
+));
+
+test("find returns the section that answers the question, not merely one that mentions it", async () => {
+  const guides = await allGuides();
+  const cases = [
+    // The stemming case: "preparing" must reach the section headed "Data Preparation".
+    ["when do I stop preparing data", "phases.md#data-preparation"],
+    ["should we use scrum", "methodology.md#scrum"],
+    ["how do I know the model is good enough to deploy",
+      "ai-assisted-delivery.md#evaluating-a-model-and-deciding-to-deploy"],
+    ["where do notebooks live", "project-structure.md#the-repository-layout"],
+  ];
+  for (const [question, expected] of cases) {
+    const [top] = search.find(guides, question, { limit: 1 });
+    assert.equal(top?.cite, expected, `"${question}" should land on ${expected}`);
+  }
+});
+
+test("a snippet is prose, never a table row", async () => {
+  const guides = await allGuides();
+  // This section leads with a five-column table; "| Role | Owns the call on |" is not an answer.
+  const [top] = search.find(guides, "which roles does a data science team need", { limit: 1 });
+  assert.ok(top, "expected a result");
+  assert.doesNotMatch(top.snippet, /^\s*\|/, `snippet is a table row: ${top.snippet}`);
+  assert.ok(top.snippet.length > 40, "snippet too thin to be useful");
+});
+
+test("find says so when the guides do not cover something", async () => {
+  const guides = await allGuides();
+  assert.deepEqual(search.find(guides, "kubernetes ingress controller tuning"), [],
+    "the corpus is one website plus five sources, not everything ever written");
+});
+
+test("read resolves the citation find just produced", async () => {
+  const guides = await allGuides();
+  const [top] = search.find(guides, "when do I stop preparing data", { limit: 1 });
+  // A citation you cannot paste back into the tool is one that sends people to the file.
+  const section = search.read(guides, top.cite);
+  assert.equal(section.heading, "Data Preparation");
+  assert.match(section.text, /Done when/);
+  // The section, not the file: the whole guide is ~15x longer.
+  assert.ok(section.text.length < guides["phases.md"].length / 5);
+
+  for (const form of ["phases#data-preparation", "phases.md#data-preparation"]) {
+    assert.equal(search.read(guides, form).heading, "Data Preparation", `${form} should work`);
+  }
+  assert.equal(search.read(guides, "phases").anchor, null, "no anchor means the whole guide");
+});
+
+test("read fails helpfully on a name or anchor that does not exist", async () => {
+  const guides = await allGuides();
+  assert.throws(() => search.read(guides, "nonsense"), /No guide called nonsense.*methodology/s);
+  assert.throws(() => search.read(guides, "phases#nope"), /no section #nope.*dspm find/s);
+});
+
+test("--json is shorthand for --format json, and an unknown format is refused", () => {
+  assert.equal(ui.resolveFormat({}), "text");
+  assert.equal(ui.resolveFormat({ json: true }), "json");
+  assert.equal(ui.resolveFormat({ format: "json" }), "json");
+  // They cannot disagree: --json only ever means json, and an explicit --format wins.
+  assert.equal(ui.resolveFormat({ format: "text", json: true }), "text");
+  assert.throws(() => ui.resolveFormat({ format: "yaml" }), /Unknown --format yaml/);
 });
 
 test("the folder tree comes from project-structure.md, not from the tool", async () => {

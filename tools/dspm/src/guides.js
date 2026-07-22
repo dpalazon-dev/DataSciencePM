@@ -36,10 +36,14 @@ const exists = async (p) => { try { await access(p); return true; } catch { retu
  * reported to the user rather than taken silently — installing markdown fetched from the
  * internet into someone's project should never be the invisible default.
  */
-export async function resolveSource({ guidesPath } = {}) {
+export async function resolveSource({ guidesPath, projectRoot } = {}) {
   const candidates = [
     guidesPath,
     process.env.DSPM_GUIDES,
+    // A project's own installed copy comes before the clone. Those are the guides its
+    // CLAUDE.md cites and the ones its team reviewed; if the clone has moved on, answering
+    // from the newer text would quote something the project does not actually have.
+    projectRoot ? path.resolve(projectRoot, ".claude/dspm") : null,
     path.resolve(HERE, "../../../knowledge"),   // running from a clone of this repo
     path.resolve(process.cwd(), "knowledge"),
   ].filter(Boolean);

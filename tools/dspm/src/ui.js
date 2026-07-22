@@ -129,3 +129,35 @@ export const line = (s = "", stream = process.stderr) => stream.write(`${s}\n`);
  * Never coloured: a consumer of this is a program, not an eye.
  */
 export const emit = (s) => process.stdout.write(`${s}\n`);
+
+export const FORMATS = ["text", "json"];
+
+/**
+ * `--format` is the mechanism; `--json` is a shorthand for `--format json`.
+ *
+ * Two spellings of one idea is surface to justify, and this one earns it: `--json` is what
+ * people type and what every example shows, while `--format` is what keeps `markdown` or
+ * `tsv` addable later without a second flag. They cannot disagree, because --json only ever
+ * means json and an explicit --format wins if both are given.
+ */
+export function resolveFormat({ format, json } = {}) {
+  if (format != null) {
+    if (!FORMATS.includes(format)) {
+      throw new Error(`Unknown --format ${format}. One of: ${FORMATS.join(", ")}`);
+    }
+    return format;
+  }
+  return json ? "json" : "text";
+}
+
+/**
+ * Write the answer to stdout.
+ *
+ * `render` turns the value into lines for a human; JSON is emitted verbatim. Both go to
+ * stdout because both are the answer that was asked for — status is what goes to stderr.
+ */
+export function emitData(value, format, render) {
+  if (format === "json") return emit(JSON.stringify(value, null, 2));
+  const rendered = render(value);
+  for (const l of Array.isArray(rendered) ? rendered : [rendered]) emit(l);
+}

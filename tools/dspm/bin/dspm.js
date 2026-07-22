@@ -13,12 +13,16 @@ import { emit } from "../src/ui.js";
 import init from "../src/commands/init.js";
 import sync from "../src/commands/sync.js";
 import phase from "../src/commands/phase.js";
+import find from "../src/commands/find.js";
+import read from "../src/commands/read.js";
 
 const HELP = `dspm — data science project scaffolding
 
   dspm init [path]      interview, then scaffold the project and install the guides
   dspm sync [path]      refresh the guides and re-render the CLAUDE.md router block
   dspm phase [name]     show the phases, or move to one
+  dspm find <question>  find the passage that answers it, cited by anchor
+  dspm read <ref>       print a guide, or one section: read phases.md#modeling
 
 Options for init
   --name <name>         project name
@@ -27,10 +31,15 @@ Options for init
   --language <id>       python | r | python-r | sql-bi
   --stack <id>          sklearn | pytorch | tensorflow | undecided
   --target <id>         report | batch | service | dashboard
+Options for find and read
+  --format text|json    output format; --json is shorthand for --format json
+  --limit <n>           how many results find returns (default 5)
 Anywhere
   --guides <path>       use guides from here instead of a clone or GitHub
   --yes                 take defaults and ask nothing, even on a terminal
   --help, --version
+
+Status goes to stderr and data to stdout, so \`dspm find X --json | jq\` is clean.
 
 Run it with no terminal attached and it asks nothing: pass --name/--model/--framework and
 the charter is written as a template for a human to fill in.
@@ -44,6 +53,9 @@ const OPTIONS = {
   stack: { type: "string" },
   target: { type: "string" },
   guides: { type: "string" },
+  format: { type: "string" },
+  json: { type: "boolean", default: false },
+  limit: { type: "string" },
   yes: { type: "boolean", default: false },
   help: { type: "boolean", short: "h", default: false },
   version: { type: "boolean", short: "v", default: false },
@@ -68,8 +80,10 @@ async function main() {
   switch (command) {
     case "init":  return init(rest[0], flags);
     case "sync":  return sync(rest[0], flags);
-    // `dspm phase` takes the phase name as its argument, so the target directory is the cwd.
+    // These take their subject as the argument, so the project is always the cwd.
     case "phase": return phase(rest.join(" ") || null, ".", flags);
+    case "find":  return find(rest.join(" ") || null, ".", flags);
+    case "read":  return read(rest[0] || null, ".", flags);
     default:
       process.stderr.write(`dspm: unknown command '${command}'\n\nRun \`dspm --help\`.\n`);
       return 2;

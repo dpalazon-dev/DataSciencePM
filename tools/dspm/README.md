@@ -15,6 +15,33 @@ No dependencies and no install step: Node 20+ ships everything it uses.
 | `dspm init [path]` | Interview, then scaffold the project and install the guides |
 | `dspm sync [path]` | Refresh the guides and re-render the `CLAUDE.md` router block |
 | `dspm phase [name]` | Show the phases, or move to one |
+| `dspm find <question>` | Find the passage that answers it, cited by anchor |
+| `dspm read <ref>` | Print a guide, or one section: `read phases.md#modeling` |
+
+## Asking the guides
+
+```
+$ dspm find "when do I stop preparing data"
+phases.md#data-preparation
+  Data Preparation
+  Preparation errors propagate: bad data here becomes wrong insight later.
+```
+
+`find` returns the *section*, not the file, which is the difference between an answer
+costing a paragraph and costing 2,500 words. What it prints as a citation is what `read`
+takes as an argument — `dspm read phases.md#data-preparation` — because a citation you
+cannot paste back into the tool is one that makes people open the file instead.
+
+Two things keep it honest. Query terms are stemmed, so "when do I stop **preparing** data"
+reaches the section headed "Data **Preparation**" rather than quietly returning its
+second-best result. And a section has to be *titled* with something you asked about, or
+contain every term, before it counts as a hit — otherwise asking about Kubernetes ingress
+returns CRISP-DM, because "controller" and "tuning" brush against "version control" and
+"hyperparameter tuning". A search that always returns something is a search that lies.
+
+Inside a project, both commands read that project's installed guides rather than the clone:
+those are the ones its `CLAUDE.md` cites and its team reviewed, and answering from a newer
+copy would quote text the project does not have.
 
 Flags exist so a non-interactive caller can answer the same questions: `--name`, `--model`
 (`crisp-dm` · `crisp-ml-q` · `tdsp` · `domino`), `--framework` (`data-driven-scrum` ·
