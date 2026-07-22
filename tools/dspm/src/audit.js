@@ -10,12 +10,21 @@
  * undone — real data reaching a git history is the archetype. **warn** is for advice a
  * project may reasonably be behind on. Only errors fail the exit code, so `check` can sit
  * in CI without failing a build over a stub document.
+ *
+ * A project can override either level per rule via `.dspmrc.json` (see check-config.js) —
+ * one disagreeable rule should not be a reason to turn the whole tool off. An override never
+ * removes the finding: a disabled rule still runs and still appears in the report, carrying
+ * the reason the project gave, because a rule turned off silently is indistinguishable from
+ * one nobody understood. An id in that file that matches no rule here is reported as its own
+ * finding rather than quietly doing nothing — a typo that disables nothing is worse than an
+ * error, because nobody notices until the thing it should have caught gets through.
  */
 
 import { readdir, stat, readFile, access } from "node:fs/promises";
 import path from "node:path";
 import { GUIDE_IDS } from "./guides.js";
 import { START } from "./router.js";
+import { loadCheckConfig, CONFIG_FILE } from "./check-config.js";
 
 const exists = async (p) => { try { await access(p); return true; } catch { return false; } };
 const read = async (p) => { try { return await readFile(p, "utf8"); } catch { return null; } };
@@ -178,13 +187,58 @@ const RULES = [
   },
 ];
 
+/**
+ * Applies one `.dspmrc.json` override to the finding its rule produced.
+ *
+ * "off" always forces `ok: true` so the rule can never fail the build, whatever it found —
+ * but it keeps the original level, message, fix and cite, and adds `overridden`/`reason`, so
+ * the report can still say what the rule would have said. "warn" only touches an `error`
+ * finding; a rule already at `warn` is left alone beyond carrying the reason, since there is
+ * nothing left to downgrade.
+ */
+function applyOverride(finding, override) {
+  if (!override) return finding;
+  if (override.status === "off") {
+    return { ...finding, ok: true, overridden: "off", reason: override.reason };
+  }
+  return {
+    ...finding,
+    level: finding.level === "error" ? "warn" : finding.level,
+    overridden: "warn",
+    reason: override.reason,
+  };
+}
+
 export async function audit(root, state) {
-  const findings = [];
-  for (const rule of RULES) findings.push(await rule(root, state));
+  const { overrides, problems } = await loadCheckConfig(root);
+
+  const rawFindings = [];
+  for (const rule of RULES) rawFindings.push(await rule(root, state));
+  // The set of ids this run actually produced is the one place that knows every valid rule
+  // id, so an override that names anything else is unknown by construction — no separate
+  // list to keep in sync, and no way for the two to drift apart.
+  const knownIds = new Set(rawFindings.map((f) => f.id));
+
+  const findings = rawFindings.map((f) => applyOverride(f, overrides[f.id]));
+
+  for (const id of Object.keys(overrides)) {
+    if (!knownIds.has(id)) {
+      findings.push(bad(`config:${id}`, "error",
+        `${CONFIG_FILE} configures unknown rule "${id}" — not one of check's rule ids`, null));
+    }
+  }
+  for (const p of problems) {
+    findings.push(bad(p.ruleId ? `config:${p.ruleId}` : "config", "error",
+      `${CONFIG_FILE} ${p.message}`, null));
+  }
+
   return {
     findings,
     errors: findings.filter((f) => !f.ok && f.level === "error").length,
     warnings: findings.filter((f) => !f.ok && f.level === "warn").length,
-    passed: findings.filter((f) => f.ok).length,
+    // A disabled rule is neither: it was not checked on the project's behalf, so counting it
+    // as passing would claim a verification that config just switched off.
+    passed: findings.filter((f) => f.ok && f.overridden !== "off").length,
+    disabled: findings.filter((f) => f.overridden === "off").length,
   };
 }

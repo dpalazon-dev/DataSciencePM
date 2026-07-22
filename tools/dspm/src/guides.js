@@ -97,7 +97,10 @@ export function frontmatter(text) {
 }
 
 /**
- * The scaffold, read out of the fenced block in project-structure.md.
+ * The scaffold, read out of the fenced block in project-structure.md. This is TDSP's tree —
+ * one of the templates in templates.js, which also has a smaller one adapted from Cookiecutter
+ * Data Science. TDSP's stays parsed rather than transcribed, same reasoning as ever: the tool
+ * must not be able to disagree with the guide.
  * Two spaces of indent is one level; the text after the folder name is the guide's own
  * description of what belongs there, which becomes the note dspm writes beside it.
  */

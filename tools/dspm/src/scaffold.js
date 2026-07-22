@@ -195,14 +195,18 @@ const PY_STACK = {
   undecided: [],
 };
 
-export async function writeDependencies(root, { language, stack }) {
+/**
+ * `codeDir` defaults to "Code" — TDSP's name for it, and the only one that existed before the
+ * template axis — so a caller that does not pass one keeps today's behaviour exactly.
+ */
+export async function writeDependencies(root, { language, stack, codeDir = "Code" }) {
   if (language === "sql-bi") return null;
 
   if (language === "r") {
-    return (await writeNew(path.join(root, "Code", "install.R"),
-      `# Packages this project needs. Run once: Rscript Code/install.R\n` +
+    return (await writeNew(path.join(root, codeDir, "install.R"),
+      `# Packages this project needs. Run once: Rscript ${codeDir}/install.R\n` +
       `install.packages(c("tidyverse", "targets", "testthat"))\n`))
-      ? "Code/install.R" : null;
+      ? `${codeDir}/install.R` : null;
   }
 
   const pkgs = [
@@ -225,15 +229,16 @@ export async function writeDependencies(root, { language, stack }) {
  * same language for training and serving". A notebook or a dashboard does not need this; a
  * served model or a scheduled pipeline does.
  */
-export async function writeDockerfile(root, { target, language }) {
+export async function writeDockerfile(root, { target, language, codeDir = "Code" }) {
   if (target !== "service" && target !== "batch") return null;
   if (language === "r" || language === "sql-bi") return null;
 
+  const entry = codeDir.replace(/\//g, ".");
   const run = target === "service"
-    ? `# Serving: replace with your entry point, e.g.\n# CMD ["uvicorn", "Code.deployment.app:app", "--host", "0.0.0.0"]`
-    : `# Batch: replace with the pipeline entry point, e.g.\n# CMD ["python", "-m", "Code.data-engineering.run"]`;
+    ? `# Serving: replace with your entry point, e.g.\n# CMD ["uvicorn", "${entry}.deployment.app:app", "--host", "0.0.0.0"]`
+    : `# Batch: replace with the pipeline entry point, e.g.\n# CMD ["python", "-m", "${entry}.data-engineering.run"]`;
 
-  return (await writeNew(path.join(root, "Code", "deployment", "Dockerfile"),
+  return (await writeNew(path.join(root, codeDir, "deployment", "Dockerfile"),
     `# Pinned on purpose. An unpinned base image is how a model starts behaving differently\n` +
     `# in production than it did in training.\n` +
     `FROM python:3.12-slim\n\n` +
@@ -242,7 +247,7 @@ export async function writeDockerfile(root, { target, language }) {
     `RUN pip install --no-cache-dir -r requirements.txt\n` +
     `COPY . .\n\n` +
     `${run}\n`))
-    ? "Code/deployment/Dockerfile" : null;
+    ? `${codeDir}/deployment/Dockerfile` : null;
 }
 
 export { exists, writeNew };

@@ -6,6 +6,6 @@
   "bin": { "dspm": "./bin/dspm.js" },
   "engines": { "node": ">=20" },
   "files": ["bin", "src"],
-  "scripts": { "test": "node --test test/" },
+  "scripts": { "test": "node --test \"test/*.test.mjs\"" },
   "license": "MIT"
 }

@@ -653,7 +653,45 @@ cada una cita su fuente y un test verifica que el ancla resuelve. Van a la carpe
 `check`. **Los comandos componen:** `check` avisa de que `Docs/Data` está vacío, `doc
 data-dictionary` lo llena, y `check` se calla.
 
-**Tests:** `node --test tools/dspm/test/`, 41 casos. Cubren lo que puede fallar de verdad —
+**Tests:** 41 casos en esta fase.
+
+### 🔧 Los seis arreglos de la crítica sénior (2026-07-22)
+
+Hechos por **5 agentes Sonnet 5 en paralelo, esfuerzo xhigh**, con **propiedad estricta de
+ficheros**. #2 y #4 fueron al mismo agente porque ambos escriben `project.js`. Nadie tocó
+`bin/dspm.js` ni `dspm.test.mjs` — el cableado y la integración a mano después.
+
+| # | Arreglo | Resultado |
+|---|---|---|
+| 1 | El agente no sabía que el CLI existía (0 menciones) | CLAUDE.md lo **nombra** (10 líneas, tope 15); la skill **enseña** los ejemplos, gratis hasta que se dispara |
+| 2 | `phase` predicaba registrar el porqué y no lo hacía | Tabla `## History` en project.md: cuándo, de dónde, a dónde, decisión y por qué. Sin razón → `unrecorded`, nunca blanco |
+| 3 | Una regla en desacuerdo mataba `check` | `.dspmrc.json` con `off`/`warn` y **razón obligatoria**; la regla desactivada sigue visible |
+| 4 | «¿Estamos todos con la misma guía?» sin respuesta | `guides_version`: SHA-256 de las seis guías, 12 hex |
+| 5 | TDSP a un data scientist solo, que su guía desaconseja | `--template tdsp\|cookiecutter`. **10 carpetas vs 17**, innegociables intactos |
+| 6 | `check` mide forma, no fondo | `dspm deep` prepara el juicio: texto real + rúbrica de la guía. **Cero red, cero API key** |
+
+⚠️ **La estructura NO depende del framework** — la guía dice que backlog/tablero/incremento
+van a un tracker y *«kept out of the repository»*. Y solo TDSP trae árbol; CRISP-DM y Domino
+son modelos de fases. **El árbol es un tercer eje**, y la guía ya nombra las cuatro opciones.
+Mi `--variant` eliminado no era el diseño correcto; `--template` sí, y sale de la guía.
+
+**Dos fallos de integración que el reparto por ficheros provocó, y que cacé al final:**
+
+1. **`init` no grababa `guides_version`.** El agente #2 lo necesitaba en `init.js`, que era
+   propiedad del #5, que no sabía nada de versiones. Cerrado a mano.
+2. **Tres tests de `dspm.test.mjs` rotos.** El #5 añadió una pregunta a la entrevista y mis
+   tests la guionizan **por posición**, así que todo se desplazó uno. Nadie podía arreglarlo
+   porque prohibí tocar ese fichero — correctamente. Lección: guionizar por posición es
+   frágil ante cualquier pregunta nueva.
+
+Bug propio encontrado de paso: `npm test` y el `CLAUDE.md` usaban `node --test test/`, que
+**falla en Windows** (Node lo trata como módulo). Ahora glob explícito.
+
+**Verificado a mano, no por los informes:** 18 citas en `src/` resuelven a anclas reales (0
+muertas), cookiecutter conserva `Sample_Data`, `tests/`, charter y exit report, y `deep.js` no
+tiene ni un `fetch` ni una API key.
+
+**Tests:** `node --test "tools/dspm/test/*.test.mjs"`, **86 casos** en 6 ficheros. Cubren lo que puede fallar de verdad —
 que el scaffold siga coincidiendo con la guía, que re-ejecutar no apile bloques ni se coma
 las notas, que la entrevista mapee bien. `ask.js` tiene una **costura de driver** porque
 falsear un TTY sobre un pipe no es fiel: readline entra en modo terminal y se traga toda la

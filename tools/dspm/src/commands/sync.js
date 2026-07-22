@@ -13,6 +13,7 @@ import * as router from "../router.js";
 import * as skill from "../skill.js";
 import * as scaffold from "../scaffold.js";
 import { resolveSource, loadGuides, parseRouting } from "../guides.js";
+import { guidesVersion } from "../version.js";
 
 const GUIDE_DIR = ".claude/dspm";
 
@@ -29,6 +30,18 @@ export default async function sync(target, flags) {
 
   const n = await scaffold.installGuides(root, guides, GUIDE_DIR);
   ask.ok(`${n} guides refreshed in ${GUIDE_DIR}/`);
+
+  // project.md's "guides_source: local" says where the guides came from, not which text they
+  // are — two projects can both say "local" on different commits of knowledge/. This is the
+  // one place that content actually changes, so it is the one place the fingerprint is retaken.
+  const previousVersion = state.guides_version;
+  const version = guidesVersion(guides);
+  await project.save(root, { ...state, guides_version: version });
+  ask.ok(
+    !previousVersion ? `Guides version ${version} recorded`
+      : previousVersion === version ? `Guides version ${version} (unchanged)`
+        : `Guides version ${version} (was ${previousVersion})`,
+  );
 
   await skill.install(root, {
     routing: parseRouting(guides["README.md"]),

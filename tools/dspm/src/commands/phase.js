@@ -6,6 +6,14 @@
  *
  * Matching is loose on purpose: "data prep" should find "Data Preparation". Someone marking
  * a phase closed is mid-thought about the work, not about spelling.
+ *
+ * phases.md is direct about the loop: "Loop back deliberately and record which phase you
+ * re-entered and why; unrecorded loops are how projects drift." This command used to print
+ * that line and leave the recording to a human — telling the user to do by hand the thing
+ * the tool should do. Now every move appends a row to project.md's own history: when, from
+ * which phase, to which, and why, plus which of proceed/iterate the guide says every phase
+ * ends in — inferred from direction, since a loop back is exactly the case phases.md warns
+ * about and it is distinguishable from moving on without asking a fourth question.
  */
 
 import path from "node:path";
@@ -56,7 +64,35 @@ export default async function phase(name, target, flags) {
   }
 
   const previous = state.phase;
-  await project.save(root, { ...state, phase: match });
+  const fromIdx = state.phases.indexOf(previous);
+  const toIdx = state.phases.indexOf(match);
+  // A move to a later phase is the guide's "proceed"; anything else — back to an earlier
+  // phase, or sideways past one without passing through it — is the loop phases.md means by
+  // "iterate". "Stop" has no equivalent here: it ends the project, not moves it to a phase.
+  const decision = toIdx > fromIdx ? "proceed" : "iterate";
+
+  // Same rule the interview uses: an explicit flag answers the question outright; only ask
+  // when there is a terminal to ask on and nobody has already answered non-interactively.
+  const interactive = ask.isInteractive() && !flags.yes;
+  let reason = flags.reason?.trim();
+  if (!reason) {
+    reason = interactive
+      ? (await ask.text(`Why ${previous} -> ${match}?`, {
+        hint: decision === "iterate"
+          ? "phases.md: unrecorded loops are how projects drift."
+          : "One line, recorded in project.md's history.",
+      })).trim()
+      : "";
+  }
+  // A blank reason is exactly the silent drift phases.md warns about, so the gap is written
+  // down rather than left looking like an ordinary, explained move.
+  if (!reason) reason = "unrecorded";
+
+  const history = [
+    ...(state.history ?? []),
+    { when: project.today(), from: previous, to: match, decision, reason },
+  ];
+  await project.save(root, { ...state, phase: match, history });
 
   const source = await resolveSource({ guidesPath: flags.guides });
   const guides = await loadGuides(source);
@@ -77,7 +113,11 @@ export default async function phase(name, target, flags) {
 
   ask.title(`${previous} ${sym("arrow")} ${match}`);
   ask.ok("project.md, CLAUDE.md and the skill updated");
-  ask.under("phases.md says every phase ends in a decision — proceed, iterate or stop.");
-  ask.under(`Record why ${previous} closed, in Docs/Project/.`);
+  ask.under(`phases.md: every phase ends in a decision — recorded here as "${decision}".`);
+  if (reason === "unrecorded") {
+    ask.warn("No reason recorded — pass --reason, or run this on a terminal so it can ask.");
+  } else {
+    ask.under(`Why: ${reason}`);
+  }
   return 0;
 }

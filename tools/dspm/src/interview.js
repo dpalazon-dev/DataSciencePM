@@ -14,6 +14,7 @@
 
 import * as ask from "./ask.js";
 import { MODELS, FRAMEWORKS } from "./guides.js";
+import { TEMPLATES } from "./templates.js";
 import { accent, bold, dim, sym } from "./ui.js";
 
 /** project-structure.md: "Python, R and SQL for analysis". */
@@ -80,9 +81,13 @@ export async function run({ flags, defaultName }) {
   }
 
   section(2, "How the work runs",
-    "Sets the phase list and the router block in CLAUDE.md.");
+    "Sets the phase list, the router block, and which project layout gets scaffolded.");
   answers.model = flags.model ?? await ask.choose("Process model", MODELS);
   answers.framework = flags.framework ?? await ask.choose("Coordination framework", FRAMEWORKS);
+  // project-structure.md: framework artefacts are "kept out of the repository", and the
+  // process model has no folder opinion either — so the template is asked here as its own
+  // decision, independent of both, rather than inferred from one of them.
+  answers.template = flags.template ?? await ask.choose("Project layout", TEMPLATES);
 
   section(3, "What you build it with",
     "Decides the dependency file, the .gitignore, and whether a Dockerfile is scaffolded.");
@@ -119,6 +124,7 @@ export async function review(answers, root) {
     ["Project", answers.name],
     ["Process model", labelOf(MODELS, answers.model)],
     ["Framework", labelOf(FRAMEWORKS, answers.framework)],
+    ["Layout", labelOf(TEMPLATES, answers.template)],
     ["Language", labelOf(LANGUAGES, answers.language)],
     ...(usesPython(answers.language) ? [["Modelling", labelOf(STACKS, answers.stack)]] : []),
     ["Delivers", labelOf(TARGETS, answers.target)],

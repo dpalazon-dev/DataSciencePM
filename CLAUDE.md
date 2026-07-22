@@ -20,7 +20,7 @@ Three stages, all run:
 Checks, both of which should pass before committing:
 
 - `python scripts/check_guides.py` — guide length, frontmatter, anchor health, links
-- `node --test tools/dspm/test/` — the installer
+- `node --test "tools/dspm/test/*.test.mjs"` — the installer
 
 ## The corpus
 

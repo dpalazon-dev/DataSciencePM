@@ -442,6 +442,7 @@ test("the guided interview records what it was told", async () => {
     "Accounts retained per quarter vs the heuristic", // value
     "3",                                            // model     -> tdsp
     "2",                                            // framework -> scrum
+    "1",                                            // template  -> tdsp
     "1",                                            // language  -> python
     "2",                                            // stack     -> pytorch
     "3",                                            // target    -> service
@@ -459,6 +460,7 @@ test("the guided interview records what it was told", async () => {
   assert.equal(state.language, "python");
   assert.equal(state.stack, "pytorch");
   assert.equal(state.target, "service");
+  assert.equal(state.template, "tdsp");
   assert.equal(state.phase, "Business Understanding");
 
   const charter = await readFile(path.join(root, "Docs/Project/Charter.md"), "utf8");
@@ -553,7 +555,7 @@ test("declining the review writes nothing at all", async () => {
   const root = await sandbox();
   const restore = scripted([
     "Nope", "", "", "", "",     // name, then four skipped charter questions
-    "", "", "", "", "",         // model, framework, language, stack, target: defaults
+    "", "", "", "", "", "",     // model, framework, template, language, stack, target
     "y",                        // commit notebooks
     "n",                        // review: do not create it
   ]);
@@ -570,7 +572,7 @@ test("declining the review writes nothing at all", async () => {
 test("choosing not to version notebooks is recorded where it takes effect", async () => {
   const root = await sandbox();
   const restore = scripted([
-    "NB", "", "", "", "", "", "", "", "", "",
+    "NB", "", "", "", "", "", "", "", "", "", "",
     "n",   // do not commit notebooks
     "y",   // create it
   ]);

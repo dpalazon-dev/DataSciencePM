@@ -15,8 +15,8 @@ export const projectFile = (root) => path.join(root, ".claude", "dspm", "project
 
 /** Only ids are persisted. Labels are looked up, so they can never drift from the id. */
 const FIELDS = [
-  "name", "model", "framework", "language", "stack", "target",
-  "phase", "created", "guides_source",
+  "name", "model", "framework", "language", "stack", "target", "template",
+  "phase", "created", "guides_source", "guides_version",
 ];
 const NOTES = "## Notes";
 
@@ -24,10 +24,54 @@ export const modelLabel = (id) => MODELS.find((m) => m.value === id)?.label ?? i
 export const frameworkLabel = (id) => FRAMEWORKS.find((f) => f.value === id)?.label ?? id;
 
 /** Today, in the machine's own timezone. toISOString() is UTC and slides a day at night. */
-function today() {
+export function today() {
   const d = new Date();
   const pad = (n) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+const HISTORY = "## History";
+
+/**
+ * Table cells are escaped/unescaped around a literal `|`, the one character that would
+ * otherwise be mistaken for a column boundary. A reason is free text someone typed under
+ * `dspm phase`, so it is the one field that has to survive round-tripping unpredictable input.
+ */
+const escapeCell = (s) => String(s).replace(/\|/g, "\\|").replace(/\r?\n/g, " ").trim();
+const unescapeCell = (s) => s.trim().replace(/\\\|/g, "|");
+
+/**
+ * phases.md: "Loop back deliberately and record which phase you re-entered and why;
+ * unrecorded loops are how projects drift." `dspm phase` used to print that line and leave the
+ * recording to a human. This table is what makes the tool do the recording instead — one row
+ * per move, appended by `dspm phase` and never edited by hand.
+ */
+function renderHistory(history = []) {
+  if (!history.length) {
+    return `${HISTORY}\n\nNo phase moves yet. \`dspm phase <name>\` appends a row here.`;
+  }
+  const rows = history.map((h) =>
+    `| ${h.when} | ${escapeCell(h.from)} | ${escapeCell(h.to)} | ${h.decision} | ${escapeCell(h.reason)} |`);
+  return `${HISTORY}\n\n| When | From | To | Decision | Why |\n| --- | --- | --- | --- | --- |\n`
+    + rows.join("\n");
+}
+
+/**
+ * The inverse of renderHistory. Only a row whose first cell is a date can be a history entry —
+ * that is what lets the header and the `---` separator row pass through unmatched without a
+ * special case for either. Splitting on an unescaped `|` (not preceded by `\`) is what keeps a
+ * reason containing its own `|` from being read as an extra column.
+ */
+function parseHistory(text) {
+  const history = [];
+  for (const line of text.split(/\r?\n/)) {
+    if (!/^\|\s*\d{4}-\d{2}-\d{2}\s*\|/.test(line)) continue;
+    const cells = line.split(/(?<!\\)\|/).slice(1, -1).map(unescapeCell);
+    if (cells.length !== 5) continue;
+    const [when, from, to, decision, reason] = cells;
+    history.push({ when, from, to, decision, reason });
+  }
+  return history;
 }
 
 export function render(state, notes = "") {
@@ -48,10 +92,13 @@ hand, then run \`dspm sync\` to re-render the router block in \`CLAUDE.md\`.
 | Language | ${state.language ?? "—"} | re-run \`dspm init\` |
 | Delivers | ${state.target ?? "—"} | re-run \`dspm init\` |
 | Current phase | ${state.phase} | \`dspm phase <name>\` |
+| Guides version | ${state.guides_version ?? "—"} | \`dspm sync\` |
 
 ## Phases
 
 ${state.phases.map((p) => `${p === state.phase ? "- [x]" : "- [ ]"} ${p}`).join("\n")}
+
+${renderHistory(state.history)}
 
 ${NOTES}
 
@@ -100,5 +147,6 @@ export async function load(root) {
     if (kv) state[kv[1]] = kv[2].trim();
   }
   const phases = [...text.matchAll(/^- \[[ x]\] (.+)$/gm)].map((x) => x[1].trim());
-  return { ...state, phases };
+  const history = parseHistory(text);
+  return { ...state, phases, history };
 }

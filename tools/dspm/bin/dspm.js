@@ -18,6 +18,7 @@ import read from "../src/commands/read.js";
 import check from "../src/commands/check.js";
 import checklist from "../src/commands/checklist.js";
 import doc from "../src/commands/doc.js";
+import deep from "../src/commands/deep.js";
 
 const HELP = `dspm — data science project scaffolding
 
@@ -29,19 +30,24 @@ const HELP = `dspm — data science project scaffolding
   dspm check [path]     audit the project against the guides; exits 1 on an error
   dspm checklist [phase]  what the phase owes, and what closes it
   dspm doc [type] [name]  start a document the guides prescribe
+  dspm deep [path]      prepare a judging brief: what check cannot measure by counting
 
 Options for init
   --name <name>         project name
   --model <id>          crisp-dm | crisp-ml-q | tdsp | domino
   --framework <id>      data-driven-scrum | scrum | kanban | none
+  --template <id>       tdsp | cookiecutter — the folder layout, its own axis
   --language <id>       python | r | python-r | sql-bi
   --stack <id>          sklearn | pytorch | tensorflow | undecided
   --target <id>         report | batch | service | dashboard
-Options for find and read
+Options for phase
+  --reason <text>       why the phase moved; recorded in project.md
+Options for find, read and deep
   --format text|json    output format; --json is shorthand for --format json
   --limit <n>           how many results find returns (default 5)
 Options for check
   --all                 show passing rules too, not only failures
+                        rules are configured per project in .dspmrc.json
 Anywhere
   --guides <path>       use guides from here instead of a clone or GitHub
   --yes                 take defaults and ask nothing, even on a terminal
@@ -57,6 +63,8 @@ const OPTIONS = {
   name: { type: "string" },
   model: { type: "string" },
   framework: { type: "string" },
+  template: { type: "string" },
+  reason: { type: "string" },
   language: { type: "string" },
   stack: { type: "string" },
   target: { type: "string" },
@@ -97,6 +105,7 @@ async function main() {
     case "check": return check(rest[0], flags);
     case "checklist": return checklist(rest.join(" ") || null, ".", flags);
     case "doc":   return doc(rest[0], rest.slice(1).join(" ") || null, ".", flags);
+    case "deep":  return deep(rest[0], flags);
     default:
       process.stderr.write(`dspm: unknown command '${command}'\n\nRun \`dspm --help\`.\n`);
       return 2;

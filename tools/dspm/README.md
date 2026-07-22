@@ -20,6 +20,49 @@ No dependencies and no install step: Node 20+ ships everything it uses.
 | `dspm check [path]` | Audit the project against the guides; exits 1 on an error |
 | `dspm checklist [phase]` | What the phase owes, and what closes it |
 | `dspm doc [type] [name]` | Start a document the guides prescribe |
+| `dspm deep [path]` | Prepare a judging brief for what `check` cannot count |
+
+## The layout is its own axis
+
+`project-structure.md` names four published templates — TDSP, Cookiecutter Data Science,
+DSLP, PyScaffold — and dspm implements the first two. Which one you get is **independent of
+both the process model and the coordination framework**: the guide is explicit that framework
+artefacts (backlog, board, increment) belong in a tracker and are "kept out of the
+repository", and CRISP-DM and Domino are phase models with no folder opinion at all. Only
+TDSP ships a directory structure, and dspm used to apply it to everyone.
+
+That was a contradiction worth naming: `methodology.md` says TDSP "is a poor fit for a lone
+data scientist", and `project-structure.md` says the full document set is "disproportionate"
+on a short engagement — while the tool handed both to exactly those people. `--template
+cookiecutter` produces 10 folders against TDSP's 17, and every template still honours what
+the guide calls non-negotiable: `Sample_Data/` for samples only, `tests/` first-class, and
+the charter and exit report, which are never skipped "even on a two-week proof of concept".
+
+## Turning a rule off
+
+One rule that does not fit is otherwise enough to make a team stop running `check` at all —
+the classic linter adoption failure. `.dspmrc.json` at the project root disables or downgrades
+a rule, and **requires a reason**: a silently disabled rule is indistinguishable from one
+nobody understood.
+
+```json
+{ "rules": { "provenance": { "status": "off", "reason": "we use DVC; provenance lives there" } } }
+```
+
+A disabled rule stays visible in the output as a deliberate choice rather than disappearing,
+and an unknown rule id is reported rather than ignored — a typo that silently disables
+nothing is worse than an error.
+
+## What `check` cannot count
+
+`check` compares shapes: files exist, TODOs are gone. It cannot tell "hours saved per analyst
+per week" from "improve retention" written where a KPI belongs, so a project can pass green
+and be a disaster — and a green check manufactures confidence.
+
+`dspm deep` closes that gap without breaking the zero-dependency rule: **it does not call a
+model.** It pairs the project's own words with the criterion the guides give for judging them,
+and hands the result to whatever agent is already working in the project. dspm asks the
+question; the agent in the room answers it.
 
 ## Asking the guides
 

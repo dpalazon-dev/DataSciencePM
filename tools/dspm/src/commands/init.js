@@ -23,8 +23,10 @@ import * as router from "../router.js";
 import * as scaffold from "../scaffold.js";
 import * as interview from "../interview.js";
 import * as skill from "../skill.js";
+import { guidesVersion } from "../version.js";
 import { shortPath } from "../ui.js";
-import { resolveSource, loadGuides, parseTree, parseRouting, phasesFor, MODELS, FRAMEWORKS } from "../guides.js";
+import { resolveSource, loadGuides, parseRouting, phasesFor, MODELS, FRAMEWORKS } from "../guides.js";
+import { TEMPLATES, treeFor, codeDirFor, templateLabel } from "../templates.js";
 
 const GUIDE_DIR = ".claude/dspm";
 
@@ -52,6 +54,7 @@ export default async function init(target, flags) {
 
   validate("model", flags.model, MODELS);
   validate("framework", flags.framework, FRAMEWORKS);
+  validate("template", flags.template, TEMPLATES);
   validate("language", flags.language, interview.LANGUAGES);
   validate("stack", flags.stack, interview.STACKS);
   validate("target", flags.target, interview.TARGETS);
@@ -82,16 +85,17 @@ export default async function init(target, flags) {
   ask.title("Writing");
   await mkdir(root, { recursive: true });
 
-  const created = await scaffold.createTree(root, parseTree(guides["project-structure.md"]));
+  const created = await scaffold.createTree(root, treeFor(answers.template, guides["project-structure.md"]));
   ask.ok(`${created.length} folders created${created.length ? "" : " (tree already present)"}`);
 
   const guards = await scaffold.enforceDataRules(root);
   if (guards.length) ask.ok(`${guards.length} guard files keep real data out of the repository`);
 
+  const codeDir = codeDirFor(answers.template);
   const wrote = (await Promise.all([
     scaffold.writeProjectGitignore(root, answers),
-    scaffold.writeDependencies(root, answers),
-    scaffold.writeDockerfile(root, answers),
+    scaffold.writeDependencies(root, { ...answers, codeDir }),
+    scaffold.writeDockerfile(root, { ...answers, codeDir }),
   ])).filter(Boolean);
   if (wrote.length) ask.ok(`From your stack: ${wrote.join(", ")}`);
 
@@ -117,9 +121,13 @@ export default async function init(target, flags) {
     language: answers.language,
     stack: answers.stack,
     target: answers.target,
+    template: answers.template,
     phase: phases[0],
     phases,
     guides_source: source.kind,
+    // Recorded here as well as in sync, so a project can answer "which guidance is this?"
+    // from the moment it exists rather than only after someone happens to run sync.
+    guides_version: guidesVersion(guides),
   };
   await project.save(root, state);
   ask.ok(`${GUIDE_DIR}/project.md records the decisions`);
@@ -141,7 +149,7 @@ export default async function init(target, flags) {
   ask.title("Done");
   ask.say(`  ${project.modelLabel(answers.model)}`
     + `${answers.framework !== "none" ? ` + ${project.frameworkLabel(answers.framework)}` : ""}`
-    + `, starting in ${state.phase}.`);
+    + ` on the ${templateLabel(answers.template)} layout, starting in ${state.phase}.`);
   if (!interactive) {
     ask.warn("Charter written as a template: a non-interactive run cannot invent its answers.");
     ask.under("Fill Docs/Project/Charter.md before starting data work.");
