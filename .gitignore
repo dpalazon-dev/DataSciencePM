@@ -2,3 +2,9 @@ __pycache__/
 *.pyc
 
 .corpus/
+
+# Installed Claude Code tooling. The repository hosts the knowledge, not the tools that
+# help produce it — the same rule that took `generar-ontologia` out in c69821c. Agents and
+# skills stay on the machine that installed them.
+.claude/agents/
+.claude/skills/

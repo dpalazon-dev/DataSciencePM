@@ -436,8 +436,14 @@ elementos «touch-friendly» — y sus tools son `Read/Write/Edit/Glob/Grep`, si
 ni puede ejecutar un CLI. Diseña páginas web con aspecto de terminal; nosotros escribimos un
 programa de terminal.
 
-**Sigue instalado en `.claude/agents/`: donde sí encaja es en `viewer/`**, la SPA de React.
-Ahí es literalmente su especialidad.
+**Sigue instalado en local pero FUERA del repo**, decisión del usuario (2026-07-22), por la
+misma regla que sacó `generar-ontologia` en `c69821c`: el repo aloja el conocimiento y el
+instalador que lo distribuye, no los asistentes que ayudan a escribir cualquiera de los dos.
+`.claude/agents/` y `.claude/skills/` van al `.gitignore`; `.claude/launch.json` sí se
+trackea, porque describe cómo ejecutar *este* proyecto, no cómo trabajar en él.
+
+**Donde sí encajaría el agente es en `viewer/`**, la SPA de React — es literalmente su
+especialidad.
 
 **Pero revisar `dspm` con ojo de diseño destapó un defecto real que llevaba en todas las
 pruebas sin que lo señalara: emitía ANSI aunque la salida no fuera una terminal.** Un

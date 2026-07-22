@@ -81,9 +81,13 @@ These are settled decisions with reasons behind them. Read NOTES.md before overr
   guides at 8,000 words is ~75k tokens and eats a project's context before work starts.
   Guides target 1,500–2,500 words, are prescriptive rather than encyclopedic, and each loads
   independently.
-- **The `generar-ontologia` skill does not live here.** It is the user's personal Claude
-  Code skill, deliberately removed from this repo in `c69821c`. The repo hosts the output,
-  not the tool. Do not re-add it.
+- **Installed Claude Code tooling does not live here.** The repository hosts the knowledge
+  and the installer that ships it, not the assistants that help write either. The
+  `generar-ontologia` skill was removed on these grounds in `c69821c`; the
+  `cli-ui-designer` agent, installed later to help with the CLI's output, was kept out for
+  the same reason. `.claude/agents/` and `.claude/skills/` are git-ignored — install what
+  you like, it stays on your machine. `.claude/launch.json` is different and is tracked:
+  it describes how to run *this* project, not how to work on it.
 
 ## Working with the guides
 
