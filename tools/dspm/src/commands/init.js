@@ -22,6 +22,7 @@ import * as project from "../project.js";
 import * as router from "../router.js";
 import * as scaffold from "../scaffold.js";
 import * as interview from "../interview.js";
+import { QUESTIONS } from "../situation.js";
 import * as skill from "../skill.js";
 import { guidesVersion } from "../version.js";
 import { shortPath } from "../ui.js";
@@ -52,12 +53,15 @@ export default async function init(target, flags) {
 
   const root = path.resolve(target ?? ".");
 
+  // Flags for derived values are overrides, not answers, but they are still validated here
+  // so a typo fails before the interview rather than silently falling back to a derivation.
   validate("model", flags.model, MODELS);
   validate("framework", flags.framework, FRAMEWORKS);
   validate("template", flags.template, TEMPLATES);
   validate("language", flags.language, interview.LANGUAGES);
   validate("stack", flags.stack, interview.STACKS);
   validate("target", flags.target, interview.TARGETS);
+  for (const q of QUESTIONS) validate(q.flag, flags[q.flag], q.options);
 
   ask.title("dspm init");
   ask.note(`  Scaffolding ${shortPath(root)}`);
@@ -74,7 +78,8 @@ export default async function init(target, flags) {
   }
   const guides = await loadGuides(source);
 
-  const answers = await interview.run({ flags, defaultName: path.basename(root) });
+  // `root` goes in so the interview can read what is already there instead of asking for it.
+  const answers = await interview.run({ flags, defaultName: path.basename(root), root });
   if (!(await interview.review(answers, shortPath(root)))) {
     ask.say("\n  Nothing written.");
     return 1;

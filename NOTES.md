@@ -691,7 +691,55 @@ Bug propio encontrado de paso: `npm test` y el `CLAUDE.md` usaban `node --test t
 muertas), cookiecutter conserva `Sample_Data`, `tests/`, charter y exit report, y `deep.js` no
 tiene ni un `fetch` ni una API key.
 
-**Tests:** `node --test "tools/dspm/test/*.test.mjs"`, **86 casos** en 6 ficheros. Cubren lo que puede fallar de verdad —
+**Tests:** 86 casos en esa fase.
+
+### 🎛️ La entrevista pasa a ser un configurador (2026-07-22)
+
+Feedback del usuario: *«No está pensada por un ingeniero de data / data scientist»*. Tenía
+razón, y la causa era de origen: **construí la entrevista desde el vocabulario de las guías
+hacia fuera**, no desde la mesa de quien hace el trabajo. Abría preguntando «Process model:
+CRISP-DM / TDSP / Domino / CRISP-ML(Q)» — nombres de un libro de gestión. **Nadie elige TDSP;
+eliges TDSP *porque* sois cuatro y va a producción.** Y no preguntaba ni cuánta gente hay ni
+dónde están los datos, que es lo primero que sabe cualquiera que vaya a hacerlo.
+
+**Preguntaba por la configuración en vez de por la situación.** Un configurador hace lo
+contrario. Decisión del usuario: derivar todo y revisar al final.
+
+Tres piezas separadas a propósito, porque mezclarlas fue lo que produjo el formulario:
+
+| Fichero | Qué hace |
+|---|---|
+| `detect.js` | Lee lo que el directorio ya dice: lenguaje y stack de `pyproject.toml`/`requirements.txt`, si es un proyecto en marcha, si hay CI/Docker/DVC/MLflow. **Cada hecho recuperado es una pregunta que no se hace** |
+| `situation.js` | Solo lo que un humano sabe: quién trabaja, dónde están los datos, si son delicados, qué tiene que existir al final, a qué sustituye, cuánto tiempo hay |
+| `derive.js` | Convierte eso en configuración, **cada elección con la frase que la justifica** y, donde la guía lo zanja, con su cita |
+
+**Dos cosas salen gratis de preguntar bien:**
+
+- **El baseline.** `practices.md` exige una heurística no-ML contra la que comparar. Preguntado
+  en abstracto no lo rellena nadie; preguntado como «¿a qué sustituye?» lo contesta casi todo
+  el mundo sin darse cuenta.
+- **Dónde suele torcerse.** Datos que hay que extraer esperan permisos, no código. Datos que
+  aún no existen convierten el primer entregable en una respuesta de viabilidad — y «no lo
+  construyas» es legítima.
+
+**Las preguntas se adaptan:** a quien trabaja solo no se le pregunta quién más tiene que dar
+el visto bueno. Eso es una pregunta hueca, y hacerla es como una herramienta anuncia que no
+fue escrita para ti.
+
+⚠️ **Dos bugs míos durante el rediseño, ambos instructivos:**
+
+1. **Bucle infinito en la revisión.** Cambié «no» de «cancelar» a «abrir el menú de cambios»
+   y dejé sin salida a quien simplemente no quiere. Ahora son tres opciones explícitas.
+2. **El helper de tests se comía la memoria en vez de fallar.** `withScript` devuelve la misma
+   respuesta cada vez que se pregunta una etiqueta, y `choose` re-pregunta ante entrada
+   inválida: bucle infinito hasta agotar el heap, muriendo con un stack de V8 que no nombraba
+   nada. Ahora, si una etiqueta se pregunta más de 4 veces, **dice qué respuesta está
+   rechazando la herramienta**.
+
+**Test guardián:** ninguna pregunta situacional puede nombrar una metodología, un framework
+ni un layout. Es la regresión exacta que señaló el usuario, y ahora falla el suite.
+
+**Tests:** `node --test "tools/dspm/test/*.test.mjs"`, **98 casos** en 7 ficheros. Cubren lo que puede fallar de verdad —
 que el scaffold siga coincidiendo con la guía, que re-ejecutar no apile bloques ni se coma
 las notas, que la entrevista mapee bien. `ask.js` tiene una **costura de driver** porque
 falsear un TTY sobre un pipe no es fiel: readline entra en modo terminal y se traga toda la

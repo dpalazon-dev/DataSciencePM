@@ -157,14 +157,14 @@ test("invariant: a headless run still refuses to scaffold the cwd unasked", asyn
 
 test("invariant: the interview still asks for the template, and the charter is still written before any folder", async () => {
   const root = await sandbox();
+  // The layout is no longer asked for — it is derived. A lone practitioner producing an
+  // answer rather than a system is exactly the case Cookiecutter exists for here.
   await withScript({
     "Project name": "Solo Project",
-    "Process model": "1",           // CRISP-DM, which has no folder structure of its own
-    "Coordination framework": "4",  // none
-    "Project layout": "2",          // Cookiecutter
+    "Who is working on this?": "1",        // just me
+    "What has to exist at the end?": "1",  // an answer to a question
     "Primary language": "1",
     "Modelling stack": "1",
-    "Where does this end up?": "1",
   }, async () => assert.equal(await init(root, {}), 0));
 
   const state = await project.load(root);
@@ -179,7 +179,7 @@ test("invariant: the interview still asks for the template, and the charter is s
 
 test("invariant: declining the review with the template question in the script still writes nothing", async () => {
   const root = await sandbox();
-  await withScript({ "Project name": "Nope", "Create this in": "n" }, async () =>
+  await withScript({ "Project name": "Nope", "Create this in": "3" }, async () =>
     assert.equal(await init(root, {}), 1, "declining must be a non-zero exit"));
 
   // The charter comes before the folders precisely so that "no" can still mean nothing —

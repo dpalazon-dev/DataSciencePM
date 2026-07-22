@@ -36,10 +36,14 @@ Options for init
   --name <name>         project name
   --model <id>          crisp-dm | crisp-ml-q | tdsp | domino
   --framework <id>      data-driven-scrum | scrum | kanban | none
-  --template <id>       tdsp | cookiecutter — the folder layout, its own axis
-  --language <id>       python | r | python-r | sql-bi
-  --stack <id>          sklearn | pytorch | tensorflow | undecided
-  --target <id>         report | batch | service | dashboard
+  --team <id>           solo | small | multi — who is doing the work
+  --data <id>           have | extract | collect | none
+  --sensitivity <id>    none | personal | regulated
+  --deliverable <id>    finding | notebook | job | service | dashboard
+  --replaces <id>       manual | rules | model | nothing
+  --horizon <id>        fixed | rough | open
+Overrides for what init would otherwise derive
+  --model, --framework, --template, --target, --language, --stack
 Options for phase
   --reason <text>       why the phase moved; recorded in project.md
 Options for find, read and deep
@@ -64,6 +68,12 @@ const OPTIONS = {
   model: { type: "string" },
   framework: { type: "string" },
   template: { type: "string" },
+  team: { type: "string" },
+  data: { type: "string" },
+  sensitivity: { type: "string" },
+  deliverable: { type: "string" },
+  replaces: { type: "string" },
+  horizon: { type: "string" },
   reason: { type: "string" },
   language: { type: "string" },
   stack: { type: "string" },

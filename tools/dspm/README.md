@@ -22,6 +22,56 @@ No dependencies and no install step: Node 20+ ships everything it uses.
 | `dspm doc [type] [name]` | Start a document the guides prescribe |
 | `dspm deep [path]` | Prepare a judging brief for what `check` cannot count |
 
+## init is a configurator, not a form
+
+You describe your situation. It works out the configuration and shows you its reasoning.
+
+The first version did the opposite, and it showed: it opened by asking you to choose between
+CRISP-DM, TDSP, Domino and CRISP-ML(Q) — names from a project-management text rather than
+anything a practitioner wonders about on a Monday. Nobody chooses TDSP. They choose it
+*because* there are four of them and it is going to production. It also never asked how many
+people were involved or where the data was, which are the first two things anyone doing the
+work already knows.
+
+**It reads what it can.** Language and modelling stack from `pyproject.toml`, `requirements.txt`,
+`DESCRIPTION` or the files themselves; whether this is a fresh directory or somebody's
+running project; whether there is already CI, Docker, DVC or MLflow. Each of those is a
+question not asked. Asking your language with a `pyproject.toml` in front of you is not
+looking.
+
+**It asks what only you know** — who is working on this, where the data is, whether anything
+about it is sensitive, what has to exist at the end, what it replaces, how much time there
+is. All in your words, and a test fails if any of them names a methodology or a framework.
+The questions adapt: asking a lone practitioner who else has to agree the work succeeded is
+how a tool announces it was not written for them.
+
+**It derives the rest, with reasons.**
+
+```
+What I would set up
+   1  Process model  TDSP
+                     production-bound and multi-role, which is the case TDSP was written for
+   2  Coordination   Data Driven Scrum
+                     estimates on this work are unreliable, and capability-based iterations
+                     do not pretend otherwise
+   3  Layout         TDSP
+   4  Delivers       An API service
+   5  Baseline       the manual process it replaces
+   6  Scaffolding    only what is missing — 14 files are already here
+```
+
+Every line carries the sentence that justifies it, and where a guide settles the question the
+sentence cites it. That is not decoration: a configurator that cannot say why it chose
+something is indistinguishable from one that guessed, and you would have no way to tell.
+Anything you disagree with is numbered and changeable before a single file is written.
+
+Two things fall out of the questions that nobody fills in when asked directly. **The baseline**
+— `practices.md` requires a non-ML heuristic to compare against, and "what does it replace?"
+answers it without the word "baseline" ever appearing. And **where this usually goes wrong**,
+said plainly: data that has to be extracted waits on permissions, not code; data that does
+not exist yet makes the first deliverable a feasibility answer, and "do not build this" is a
+legitimate one.
+
 ## The layout is its own axis
 
 `project-structure.md` names four published templates — TDSP, Cookiecutter Data Science,
@@ -53,17 +103,6 @@ A disabled rule stays visible in the output as a deliberate choice rather than d
 and an unknown rule id is reported rather than ignored — a typo that silently disables
 nothing is worse than an error.
 
-## What `check` cannot count
-
-`check` compares shapes: files exist, TODOs are gone. It cannot tell "hours saved per analyst
-per week" from "improve retention" written where a KPI belongs, so a project can pass green
-and be a disaster — and a green check manufactures confidence.
-
-`dspm deep` closes that gap without breaking the zero-dependency rule: **it does not call a
-model.** It pairs the project's own words with the criterion the guides give for judging them,
-and hands the result to whatever agent is already working in the project. dspm asks the
-question; the agent in the room answers it.
-
 ## Asking the guides
 
 ```
@@ -89,83 +128,29 @@ Inside a project, both commands read that project's installed guides rather than
 those are the ones its `CLAUDE.md` cites and its team reviewed, and answering from a newer
 copy would quote text the project does not have.
 
-Flags exist so a non-interactive caller can answer the same questions: `--name`, `--model`
-(`crisp-dm` · `crisp-ml-q` · `tdsp` · `domino`), `--framework` (`data-driven-scrum` ·
-`scrum` · `kanban` · `none`), `--language` (`python` · `r` · `python-r` · `sql-bi`),
-`--stack` (`sklearn` · `pytorch` · `tensorflow` · `undecided`), `--target` (`report` ·
-`batch` · `service` · `dashboard`), plus `--guides <path>` and `--yes`.
+Headless, the situation is given by flag and the derivation runs exactly as it would
+interactively: `--team`, `--data`, `--sensitivity`, `--deliverable`, `--replaces`, `--horizon`.
+
+`--model`, `--framework`, `--template`, `--target`, `--language` and `--stack` are
+**overrides**, not answers: passing one means "I know what you would have derived, and I want
+this instead". They are validated before the interview starts, so a typo fails loudly rather
+than falling back to a derivation you did not ask for.
 
 `dspm init` with no path means the current directory, but only when a human is there to
 confirm it at the review step. Headless, it refuses and asks you to name the target or pass
 `--yes` — a caller that passes no path scaffolds whatever directory it happened to be
 standing in, and that has already happened once during development.
 
-## The interview
+## What `check` cannot count
 
-Every question either fills a section of the charter or changes a file that gets written.
-That rule is what the question set is for; anything that fails it is making the user work to
-produce something nobody reads.
+`check` compares shapes: files exist, TODOs are gone. It cannot tell "hours saved per analyst
+per week" from "improve retention" written where a KPI belongs, so a project can pass green
+and be a disaster — and a green check manufactures confidence.
 
-**1 · What the project is** — name, what has been asked for, what is actually needed, who
-has to agree it worked, how you will know. These become `Docs/Project/Charter.md`. Enter
-skips one and leaves it as a visible `TODO`, which is the honest state for a question nobody
-has answered.
-
-**2 · How the work runs** — process model and coordination framework. These set the phase
-list and the router block.
-
-**3 · What you build it with** — language, modelling stack, where it ends up, and whether
-notebooks are committed. `project-structure.md` names the tooling the layout has to
-accommodate and tells you to decide the notebook question early, so these are transcribed
-from the guide rather than invented, and each one writes something:
-
-| Answer | Writes |
-| --- | --- |
-| Python | `requirements.txt` with the chosen stack, plus `pytest` — `tests/` is first-class here |
-| R | `Code/install.R` |
-| any language | a `.gitignore` shaped by it |
-| notebooks not committed | `notebooks/*.ipynb` in `.gitignore` |
-| an API service or batch pipeline | `Code/deployment/Dockerfile`, base image pinned |
-
-Then the answers are shown back and confirmed before anything is created — the cheap moment
-to catch a mistyped name, and the reason "no" can still mean nothing was written.
-
-## What it writes
-
-```
-<project>/
-  CLAUDE.md                              created, or a marked block spliced into yours
-  .claude/dspm/                          the six guides verbatim, plus project.md
-  .claude/skills/data-science-pm/        the routing, loaded only when relevant
-  Docs/Project/                          Charter.md (from the interview), Exit Report.md
-  <the tree>                             parsed from project-structure.md, not defined here
-```
-
-## How it looks, and when it doesn't
-
-Every visual decision is in [`src/ui.js`](src/ui.js); nothing else writes an escape
-sequence. Three rules, none of which a web idiom has an answer for:
-
-**Colour only when something can render it.** `dspm init > setup.log`, a CI job, an agent
-capturing stdout — all get plain bytes. Colour there is corruption, not decoration, and
-since the non-interactive path is a first-class mode for this tool, the clean case is the
-common one. [NO_COLOR](https://no-color.org) is honoured (present and non-empty disables it,
-whatever the value) and `FORCE_COLOR` overrides the TTY check, which is how CI asks for
-colour on a pipe.
-
-**Every glyph has an ASCII twin.** A Windows console on a legacy code page renders `✓` as
-mojibake, so `sym()` picks per terminal. The fallbacks are strictly ASCII rather than the
-cp437 characters such a console can usually manage — if it is not trusted to draw `✓`,
-trusting it to draw `√` instead is the same bet with extra steps.
-
-**Width is unknown and changes while running.** Long paths are shortened by us, since
-nothing wraps them gracefully on our behalf: relative to the working directory when that is
-shorter, `~` for the home directory, and the middle elided last, keeping both ends because
-the start says where and the end says what.
-
-The palette is 16-colour ANSI with semantic roles — accent, success, warning, danger — and
-the accent is cyan rather than the orange a web palette would reach for, because 16-colour
-ANSI has no orange and cyan stays legible on dark and light terminal themes alike.
+`dspm deep` closes that gap without breaking the zero-dependency rule: **it does not call a
+model.** It pairs the project's own words with the criterion the guides give for judging them,
+and hands the result to whatever agent is already working in the project. dspm asks the
+question; the agent in the room answers it.
 
 ## Checking a project
 
@@ -221,19 +206,42 @@ set and more than one experiment.
 The commands compose: `check` reports that `Docs/Data` is empty, `doc data-dictionary`
 fills it, and `check` goes quiet.
 
-## Streams
+## What it writes
 
-**Status goes to stderr. stdout is reserved for data.** Nothing dspm prints today is data,
-so `dspm init` writes to stdout exactly nothing — which is the point: it makes
-`dspm <command> --json | jq` possible without the JSON writer having to defend itself
-against an interleaved progress tick.
+```
+<project>/
+  CLAUDE.md                              created, or a marked block spliced into yours
+  .claude/dspm/                          the six guides verbatim, plus project.md
+  .claude/skills/data-science-pm/        the routing, loaded only when relevant
+  Docs/Project/                          Charter.md (from the interview), Exit Report.md
+  <the tree>                             parsed from project-structure.md, not defined here
+```
 
-Prompts and the selector are on stderr too, since a human reads them, which is also what
-lets a command both interview and emit data. `--help` and `--version` stay on stdout because
-they are the answer to a question rather than status, so `dspm --help | less` works.
+## How it looks, and when it doesn't
 
-The consequence worth knowing: `dspm init > setup.log` writes an empty file. Use
-`2> setup.log`, the same as for git or cargo.
+Every visual decision is in [`src/ui.js`](src/ui.js); nothing else writes an escape
+sequence. Three rules, none of which a web idiom has an answer for:
+
+**Colour only when something can render it.** `dspm init > setup.log`, a CI job, an agent
+capturing stdout — all get plain bytes. Colour there is corruption, not decoration, and
+since the non-interactive path is a first-class mode for this tool, the clean case is the
+common one. [NO_COLOR](https://no-color.org) is honoured (present and non-empty disables it,
+whatever the value) and `FORCE_COLOR` overrides the TTY check, which is how CI asks for
+colour on a pipe.
+
+**Every glyph has an ASCII twin.** A Windows console on a legacy code page renders `✓` as
+mojibake, so `sym()` picks per terminal. The fallbacks are strictly ASCII rather than the
+cp437 characters such a console can usually manage — if it is not trusted to draw `✓`,
+trusting it to draw `√` instead is the same bet with extra steps.
+
+**Width is unknown and changes while running.** Long paths are shortened by us, since
+nothing wraps them gracefully on our behalf: relative to the working directory when that is
+shorter, `~` for the home directory, and the middle elided last, keeping both ends because
+the start says where and the end says what.
+
+The palette is 16-colour ANSI with semantic roles — accent, success, warning, danger — and
+the accent is cyan rather than the orange a web palette would reach for, because 16-colour
+ANSI has no orange and cyan stays legible on dark and light terminal themes alike.
 
 ## Choosing from a list
 
@@ -257,6 +265,20 @@ asking twice, because they leave believing they chose. And **an option is never 
 wrap**: the redraw moves the cursor up by the number of options, so a wrapped line would
 desynchronise the list from the second keypress on. Hints are trimmed to fit, and dropped
 entirely when the terminal is too narrow for a readable one.
+
+## Streams
+
+**Status goes to stderr. stdout is reserved for data.** Nothing dspm prints today is data,
+so `dspm init` writes to stdout exactly nothing — which is the point: it makes
+`dspm <command> --json | jq` possible without the JSON writer having to defend itself
+against an interleaved progress tick.
+
+Prompts and the selector are on stderr too, since a human reads them, which is also what
+lets a command both interview and emit data. `--help` and `--version` stay on stdout because
+they are the answer to a question rather than status, so `dspm --help | less` works.
+
+The consequence worth knowing: `dspm init > setup.log` writes an empty file. Use
+`2> setup.log`, the same as for git or cargo.
 
 ## Four decisions worth knowing
 

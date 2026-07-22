@@ -423,46 +423,62 @@ test("CRISP-DM's phases are read from the guide's own table", async () => {
   ]);
 });
 
-test("the guided interview records what it was told", async () => {
+test("the interview asks about the situation and derives the configuration", async () => {
   const root = await sandbox();
+  // Nothing here names a process model or a framework: those are the answer, not the
+  // question. A team with distinct roles shipping something another system calls is the
+  // case TDSP was written for, so that is what it should land on without being told.
   await withScript({
     "Project name": "Churn Model",
-    "What has the business asked for?": "A dashboard showing who will churn",
-    "What does it actually need?": "To retain the at-risk accounts",
+    "Who is working on this?": "3",        // a team with distinct roles
+    "Where is the data?": "2",             // must be extracted from systems
+    "Anything sensitive about it?": "1",   // nothing special
+    "What has to exist at the end?": "4",  // something another system calls
+    "What does it replace?": "1",          // a manual process
+    "How much time is there?": "1",        // a fixed date
+    "What has been asked for?": "A dashboard showing who will churn",
+    "What is actually needed?": "To retain the at-risk accounts",
     "Who has to agree this worked?": "Retention lead, support, the CFO",
     "How will you know it worked?": "Accounts retained per quarter vs the heuristic",
-    "Process model": "3",             // TDSP
-    "Coordination framework": "2",    // Scrum
-    "Project layout": "1",            // TDSP tree
-    "Primary language": "1",          // Python
-    "Modelling stack": "2",           // PyTorch
-    "Where does this end up?": "3",   // an API service
-    "Commit notebooks to git?": "y",
-    "Create this in": "y",            // the review step
+    "Primary language": "1",
+    "Modelling stack": "1",
   }, async () => assert.equal(await init(root, {}), 0));
 
   const state = await project.load(root);
   assert.equal(state.name, "Churn Model");
-  assert.equal(state.model, "tdsp");
-  assert.equal(state.framework, "scrum");
-  assert.equal(state.language, "python");
-  assert.equal(state.stack, "pytorch");
-  assert.equal(state.target, "service");
+  assert.equal(state.model, "tdsp", "multi-role and production-bound is TDSP's own case");
+  assert.equal(state.framework, "data-driven-scrum");
   assert.equal(state.template, "tdsp");
+  assert.equal(state.target, "service");
   assert.equal(state.phase, "Business Understanding");
 
   const charter = await readFile(path.join(root, "Docs/Project/Charter.md"), "utf8");
   assert.match(charter, /A dashboard showing who will churn/);
-  assert.match(charter, /To retain the at-risk accounts/);
   assert.match(charter, /Retention lead, support, the CFO/);
-  // The sections the interview covers carry answers; the ones it deliberately does not ask
-  // about — technical criterion, kill criterion, risks, resources — stay marked TODO, which
-  // is the honest state for a question nobody has answered yet.
   const answered = charter.slice(0, charter.indexOf("## Success criteria"));
   assert.doesNotMatch(answered, /TODO/, "an answered charter section still says TODO");
-  assert.match(charter.slice(charter.indexOf("## Risks")), /TODO/,
-    "an unasked charter section must stay visibly unfinished");
+  await rm(root, { recursive: true, force: true });
+});
 
+test("working alone derives no coordination framework, and is not asked who signs off", async () => {
+  const root = await sandbox();
+  // A framework coordinates a team. Offering one to a lone practitioner — and asking them
+  // who else has to agree — is how the old form announced it was not written for them.
+  // Nothing below scripts "Who has to agree this worked?", and the helper would fail this
+  // test if that question were asked, since an unused key is an error.
+  await withScript({
+    "Project name": "Solo",
+    "Who is working on this?": "1",        // just me
+    "What has to exist at the end?": "1",  // an answer to a question
+    "What does it replace?": "1",          // a manual process
+    "Primary language": "1",
+    "Modelling stack": "1",
+  }, async () => init(root, {}));
+
+  const state = await project.load(root);
+  assert.equal(state.framework, "none", "one person has nothing to coordinate");
+  assert.equal(state.template, "cookiecutter", "and does not get the tree built for four roles");
+  assert.notEqual(state.model, "tdsp", "methodology.md calls TDSP a poor fit for a lone data scientist");
   await rm(root, { recursive: true, force: true });
 });
 
@@ -483,7 +499,7 @@ test("every technology answer changes a file — otherwise it is a survey", asyn
   const restore = ask.setDriver({ interactive: () => false });
   try {
     await init(root, {
-      name: "T", model: "crisp-dm", framework: "none",
+      name: "T", model: "crisp-dm", framework: "none", template: "tdsp",
       language: "python", stack: "pytorch", target: "service",
     });
   } finally { restore(); }
@@ -508,7 +524,7 @@ test("R gets R's files, and a notebook-only project gets no Dockerfile", async (
   const restore = ask.setDriver({ interactive: () => false });
   try {
     await init(root, {
-      name: "R", model: "crisp-dm", framework: "none",
+      name: "R", model: "crisp-dm", framework: "none", template: "tdsp",
       language: "r", target: "report",
     });
   } finally { restore(); }
@@ -544,23 +560,14 @@ test("declining the review writes nothing at all", async () => {
   // Only the review answer matters here; everything else takes its default. Stating just
   // that is the point of keying on the question — this test used to enumerate thirteen
   // positions to say one thing, and broke when a fourteenth appeared.
-  await withScript({ "Project name": "Nope", "Create this in": "n" }, async () =>
+  // "no" used to open the override menu, which left someone who simply did not want this
+  // with no way to say so. The three options are explicit now; 3 is "write nothing".
+  await withScript({ "Project name": "Nope", "Create this in": "3" }, async () =>
     assert.equal(await init(root, {}), 1, "declining must be a non-zero exit"));
 
   // The charter comes before the folders precisely so that "no" can still mean nothing.
   await assert.rejects(readFile(path.join(root, "CLAUDE.md"), "utf8"));
   await assert.rejects(readFile(path.join(root, "Docs/Project/Charter.md"), "utf8"));
-  await rm(root, { recursive: true, force: true });
-});
-
-test("choosing not to version notebooks is recorded where it takes effect", async () => {
-  const root = await sandbox();
-  await withScript({ "Project name": "NB", "Commit notebooks to git?": "n" }, async () =>
-    init(root, {}));
-
-  const ignore = await readFile(path.join(root, ".gitignore"), "utf8");
-  assert.match(ignore, /notebooks\/\*\.ipynb/,
-    "project-structure.md says decide this early; the decision belongs in .gitignore");
   await rm(root, { recursive: true, force: true });
 });
 

@@ -1,20 +1,31 @@
 /**
- * What `dspm init` asks, and why each question is allowed to exist.
+ * `dspm init` as a configurator: describe the situation, get a configuration back.
  *
- * One rule decides the question set: **a question must either fill a section of the charter
- * or change a file that gets written.** Anything else is making the user work to produce
- * something nobody reads. That rule removed as much as it added.
+ * The previous version was a form, and it was built outward from the guides' vocabulary. It
+ * opened by asking you to choose between CRISP-DM, TDSP, Domino and CRISP-ML(Q) — names from
+ * a project-management text rather than anything a practitioner wonders about. It never
+ * asked how many people were involved, or where the data was, which are the first two things
+ * anyone doing the work actually knows.
  *
- * The technology options are not invented here either. project-structure.md names the
- * tooling the layout has to accommodate — "Python, R and SQL for analysis; scikit-learn,
- * TensorFlow or PyTorch for modelling; ... Docker for the runtime" — and the roadmap section
- * gives the deliverable ladder that "where does this end up" is drawn from. Same discipline
- * as the folder tree: the guide decides, this file transcribes.
+ * Three parts now, deliberately separate, because mixing them is what produced that form:
+ *
+ * - **detect.js** reads what the directory already says. Every fact recovered there is a
+ *   question not asked.
+ * - **situation.js** asks what only a human knows: who, what data, what has to exist, what
+ *   it replaces, how much time. All in the practitioner's words.
+ * - **derive.js** turns that into the configuration, each choice carrying the sentence that
+ *   justifies it.
+ *
+ * What is left here is the order of the conversation and the review screen — which is where
+ * a configurator earns its name, by showing its reasoning and letting you overrule it.
  */
 
 import * as ask from "./ask.js";
 import { MODELS, FRAMEWORKS } from "./guides.js";
 import { TEMPLATES } from "./templates.js";
+import { CHARTER, QUESTIONS } from "./situation.js";
+import { derive, OVERRIDABLE } from "./derive.js";
+import { detect } from "./detect.js";
 import { accent, bold, dim, sym } from "./ui.js";
 
 /** project-structure.md: "Python, R and SQL for analysis". */
@@ -33,11 +44,7 @@ export const STACKS = [
   { value: "undecided", label: "Not decided yet", hint: "keeps the dependency file minimal" },
 ];
 
-/**
- * Drawn from the deliverable ladder in project-structure.md — proof of concept, often just
- * a notebook, through to a productised MVP. What it selects is real: whether a Dockerfile
- * is scaffolded, and how much the guides' monitoring advice applies to this project.
- */
+/** Kept for the flag surface and for anyone reading state written by an older version. */
 export const TARGETS = [
   { value: "report", label: "A notebook or a report", hint: "proof of concept; nothing served" },
   { value: "batch", label: "A batch pipeline", hint: "scheduled scoring into a table or file" },
@@ -45,101 +52,180 @@ export const TARGETS = [
   { value: "dashboard", label: "A dashboard", hint: "the visualisation is the deliverable" },
 ];
 
-const SECTIONS = 3;
+export const usesPython = (language) => language === "python" || language === "python-r";
+
+const OPTIONS = { model: MODELS, framework: FRAMEWORKS, template: TEMPLATES, target: TARGETS };
+const labelOf = (list, value) => list.find((x) => x.value === value)?.label ?? value;
+
+const SECTIONS = 2;
 const section = (n, title, why) => {
   ask.title(`${accent(`${n}/${SECTIONS}`)}  ${title}`);
   if (why) ask.note(`  ${why}`);
 };
 
+const chooseByFlag = (flags, id, options) => {
+  const given = flags[id];
+  if (given == null) return null;
+  if (!options.some((o) => o.value === given)) {
+    throw new Error(`Unknown --${id} ${given}. One of: ${options.map((o) => o.value).join(", ")}`);
+  }
+  return given;
+};
+
 /**
- * The charter questions. Each one is a section of Docs/Project/Charter.md, and each may be
- * skipped with enter — the charter then says TODO there, which is the honest state for a
- * question nobody has answered and is visible in a way a silent blank is not.
+ * Run the interview.
+ *
+ * `flags` answers anything it can, so a headless run asks nothing at all. A flag for a
+ * derived value is an override rather than an answer: passing `--model tdsp` means "I know
+ * what you would have picked, and I want this instead".
  */
-const CHARTER = [
-  { id: "request", ask: "What has the business asked for?",
-    hint: "Their words, not yours. Often a solution rather than a problem." },
-  { id: "need", ask: "What does it actually need?",
-    hint: "If that is genuinely the same thing, say so — it usually is not." },
-  { id: "stakeholders", ask: "Who has to agree this worked?",
-    hint: "Everyone affected, not just whoever asked. An ignored one can stop the project." },
-  { id: "value", ask: "How will you know it worked?",
-    hint: "A number you could check in three months. 'Hours saved per analyst per week', not 'better insight'." },
-];
-
-/** Run the interview. `flags` answers anything it can, so a non-TTY run asks nothing. */
-export async function run({ flags, defaultName }) {
+export async function run({ flags, defaultName, root }) {
   const interactive = ask.isInteractive() && !flags.yes;
-  const answers = { name: flags.name ?? defaultName };
+  const detected = root ? await detect(root).catch(() => null) : null;
 
-  section(1, "What the project is",
-    "Nothing is created until these are done — project-structure.md puts the charter first.");
+  // ---- 1 · what the project is -------------------------------------------------------
+  section(1, "What this is",
+    "Nothing is created until the end — project-structure.md puts the charter before the folders.");
+
+  const answers = { name: flags.name ?? defaultName };
+  const situation = {};
+
   if (interactive) {
     answers.name = await ask.text("Project name", { fallback: answers.name });
-    ask.note(`  ${sym("branch")} enter skips a question and leaves it as a TODO in the charter`);
-    for (const q of CHARTER) answers[q.id] = await ask.text(q.ask, { hint: q.hint });
   }
 
-  section(2, "How the work runs",
-    "Sets the phase list, the router block, and which project layout gets scaffolded.");
-  answers.model = flags.model ?? await ask.choose("Process model", MODELS);
-  answers.framework = flags.framework ?? await ask.choose("Coordination framework", FRAMEWORKS);
-  // project-structure.md: framework artefacts are "kept out of the repository", and the
-  // process model has no folder opinion either — so the template is asked here as its own
-  // decision, independent of both, rather than inferred from one of them.
-  answers.template = flags.template ?? await ask.choose("Project layout", TEMPLATES);
+  for (const q of QUESTIONS) {
+    situation[q.id] = chooseByFlag(flags, q.flag, q.options)
+      ?? (interactive ? await ask.choose(q.ask, q.options) : q.options[0].value);
+  }
 
-  section(3, "What you build it with",
-    "Decides the dependency file, the .gitignore, and whether a Dockerfile is scaffolded.");
-  answers.language = flags.language ?? await ask.choose("Primary language", LANGUAGES);
+  // The charter questions come after the situation because the situation decides which of
+  // them are worth asking: who else has to agree is a hollow question for one person.
+  if (interactive) {
+    ask.note(`  ${sym("branch")} enter skips a question and leaves it as a TODO in the charter`);
+    for (const q of CHARTER) {
+      if (q.when(situation)) answers[q.id] = await ask.text(q.ask, { hint: q.hint });
+    }
+  }
+
+  // ---- 2 · what the directory says ---------------------------------------------------
+  const derived = derive(situation, detected);
+
+  answers.language = chooseByFlag(flags, "language", LANGUAGES)
+    ?? detected?.language?.value
+    ?? (interactive ? await ask.choose("Primary language", LANGUAGES) : "python");
   answers.stack = usesPython(answers.language)
-    ? (flags.stack ?? await ask.choose("Modelling stack", STACKS))
+    ? (chooseByFlag(flags, "stack", STACKS)
+      ?? detected?.stack?.value
+      ?? (interactive ? await ask.choose("Modelling stack", STACKS) : "sklearn"))
     : "undecided";
-  answers.target = flags.target ?? await ask.choose("Where does this end up?", TARGETS);
-  // project-structure.md: "Keep notebooks in their own folder and decide early whether they
-  // are versioned." Asked because the guide says to decide it, and it changes .gitignore.
-  answers.versionNotebooks = interactive
-    ? await ask.confirm("Commit notebooks to git?", { fallback: true })
-    : true;
 
-  return answers;
+  for (const key of OVERRIDABLE) {
+    answers[key] = chooseByFlag(flags, key, OPTIONS[key]) ?? derived[key].value;
+  }
+  answers.versionNotebooks = derived.versionNotebooks.value;
+
+  return { ...answers, situation, derived, detected };
 }
 
-export const usesPython = (language) => language === "python" || language === "python-r";
+const row = (label, value, why) => ({ label, value, why });
 
-const labelOf = (list, value) => list.find((x) => x.value === value)?.label ?? value;
+function detectedRows(detected) {
+  if (!detected) return [];
+  const rows = [];
+  if (detected.language) rows.push(row("Language", detected.language.value, detected.language.why));
+  if (detected.stack) rows.push(row("Modelling", detected.stack.value, detected.stack.why));
+  const r = detected.repository;
+  if (r?.isGit) {
+    rows.push(row("Repository", r.established ? `existing, ${r.fileCount} files` : "git, nothing much in it",
+      r.hasClaudeMd ? "already has a CLAUDE.md" : "no CLAUDE.md yet"));
+  }
+  if (detected.tooling?.length) {
+    rows.push(row("Tooling", detected.tooling.map((t) => t.label).join(", "),
+      detected.tooling.map((t) => t.why).join("; ")));
+  }
+  return rows;
+}
+
+function derivedRows(answers) {
+  const d = answers.derived;
+  return [
+    row("Process model", labelOf(MODELS, answers.model), d.model.why),
+    row("Coordination", labelOf(FRAMEWORKS, answers.framework), d.framework.why),
+    row("Layout", labelOf(TEMPLATES, answers.template), d.template.why),
+    row("Delivers", labelOf(TARGETS, answers.target), d.target.why),
+    row("Baseline", d.baseline.value, d.baseline.why),
+    row("Scaffolding", d.scope.value === "additive" ? "only what is missing" : "the whole layout", d.scope.why),
+  ];
+}
+
+function show(answers, root) {
+  const det = detectedRows(answers.detected);
+  if (det.length) {
+    ask.title("What I found here");
+    const w = Math.max(...det.map((r) => r.label.length));
+    for (const r of det) ask.say(`  ${dim(r.label.padEnd(w))}  ${bold(r.value)}  ${dim(r.why)}`);
+  }
+
+  ask.title("What I would set up");
+  const rows = derivedRows(answers);
+  const w = Math.max(...rows.map((r) => r.label.length));
+  rows.forEach((r, i) => {
+    ask.say(`  ${dim(String(i + 1).padStart(2))}  ${dim(r.label.padEnd(w))}  ${bold(r.value)}`);
+    ask.say(`      ${" ".repeat(w)}  ${dim(r.why)}`);
+  });
+
+  const docs = answers.derived.documents;
+  if (docs.length) {
+    ask.say("");
+    ask.note(`  Documents your situation asks for: ${docs.map((d) => d.type).join(", ")}`);
+    for (const d of docs) ask.under(`${d.type} — ${d.why}`);
+  }
+
+  const w2 = answers.derived.watchOut;
+  if (w2) {
+    ask.say("");
+    ask.warn(`Where this usually goes wrong: ${w2.value}`);
+    ask.under(w2.why);
+  }
+
+  const unanswered = CHARTER.filter((q) => q.when(answers.situation) && !answers[q.id]?.trim()).length;
+  if (unanswered) {
+    ask.say("");
+    ask.warn(`${unanswered} charter question${unanswered > 1 ? "s" : ""} left unanswered — TODO in Docs/Project/Charter.md.`);
+  }
+}
 
 /**
- * Everything that was decided, before anything is written.
+ * Show the reasoning, then let it be overruled.
  *
- * The guide's own instruction is to settle what the project is before scaffolding it, so
- * the last thing the interview does is show the answers back and ask. It is also the cheap
- * moment to notice a mistyped name — afterwards it is in the charter, project.md and
- * CLAUDE.md.
+ * A derivation you cannot argue with is just a decision taken behind your back. Declining
+ * the summary opens the numbered rows rather than aborting, because "no" here almost always
+ * means "one of these is wrong", not "forget the whole thing".
  */
 export async function review(answers, root) {
   if (!ask.isInteractive()) return true;
 
-  const rows = [
-    ["Project", answers.name],
-    ["Process model", labelOf(MODELS, answers.model)],
-    ["Framework", labelOf(FRAMEWORKS, answers.framework)],
-    ["Layout", labelOf(TEMPLATES, answers.template)],
-    ["Language", labelOf(LANGUAGES, answers.language)],
-    ...(usesPython(answers.language) ? [["Modelling", labelOf(STACKS, answers.stack)]] : []),
-    ["Delivers", labelOf(TARGETS, answers.target)],
-    ["Notebooks", answers.versionNotebooks ? "committed" : "git-ignored"],
-  ];
-  const width = Math.max(...rows.map(([k]) => k.length));
+  // Three explicit outcomes rather than a yes/no. Making "no" mean "open the override menu"
+  // left someone who simply did not want this with no way to say so, and an exhausted script
+  // looping forever — the same defect from two directions.
+  for (;;) {
+    show(answers, root);
+    ask.say("");
+    const next = await ask.choose(`Create this in ${root}?`, [
+      { value: "create", label: "Yes, create it" },
+      { value: "change", label: "Change one of these first", hint: "the numbered rows above" },
+      { value: "cancel", label: "No — write nothing", hint: "leaves the directory untouched" },
+    ]);
+    if (next === "create") return true;
+    if (next === "cancel") return false;
 
-  ask.title("Ready to write");
-  for (const [k, v] of rows) ask.say(`  ${dim(k.padEnd(width))}  ${bold(v)}`);
+    const rows = derivedRows(answers);
+    const pick = await ask.choose("Change which one?",
+      OVERRIDABLE.map((k, i) => ({ value: k, label: rows[i].label, hint: `now: ${rows[i].value}` })));
 
-  const unanswered = CHARTER.filter((q) => !answers[q.id]?.trim()).length;
-  if (unanswered) {
-    ask.warn(`${unanswered} charter question${unanswered > 1 ? "s" : ""} left unanswered.`);
-    ask.under("They will be TODO in Docs/Project/Charter.md.");
+    answers[pick] = await ask.choose(rows[OVERRIDABLE.indexOf(pick)].label, OPTIONS[pick]);
+    // An overridden value is the user's, so the derivation's reasoning no longer applies.
+    answers.derived[pick] = { value: answers[pick], why: "you chose this", cite: null };
   }
-  ask.say("");
-  return ask.confirm(`Create this in ${root}?`, { fallback: true });
 }

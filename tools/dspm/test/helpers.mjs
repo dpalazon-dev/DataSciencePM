@@ -52,6 +52,18 @@ export async function withScript(answers, body) {
       asked.push(label);
       const hit = pick(label ?? "", entries);
       if (!hit) return "";     // not scripted: take the default
+
+      // A keyed script answers the same question the same way every time, and `choose`
+      // re-asks when an answer is not valid. Together that is an infinite loop: the test
+      // does not hang, it exhausts the heap and dies with a V8 stack trace naming nothing.
+      // Better to say which answer the tool kept refusing.
+      const times = asked.filter((a) => a === label).length;
+      if (times > 4) {
+        throw new Error(
+          `"${label}" was asked ${times} times and answered ${JSON.stringify(hit[1])} each time.\n`
+          + "  The tool is rejecting that answer and re-asking — it is not one of the options.",
+        );
+      }
       used.add(hit[0]);
       return hit[1];
     },
