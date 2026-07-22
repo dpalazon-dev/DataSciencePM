@@ -17,6 +17,7 @@ import find from "../src/commands/find.js";
 import read from "../src/commands/read.js";
 import check from "../src/commands/check.js";
 import checklist from "../src/commands/checklist.js";
+import doc from "../src/commands/doc.js";
 
 const HELP = `dspm — data science project scaffolding
 
@@ -27,6 +28,7 @@ const HELP = `dspm — data science project scaffolding
   dspm read <ref>       print a guide, or one section: read phases.md#modeling
   dspm check [path]     audit the project against the guides; exits 1 on an error
   dspm checklist [phase]  what the phase owes, and what closes it
+  dspm doc [type] [name]  start a document the guides prescribe
 
 Options for init
   --name <name>         project name
@@ -94,6 +96,7 @@ async function main() {
     case "read":  return read(rest[0] || null, ".", flags);
     case "check": return check(rest[0], flags);
     case "checklist": return checklist(rest.join(" ") || null, ".", flags);
+    case "doc":   return doc(rest[0], rest.slice(1).join(" ") || null, ".", flags);
     default:
       process.stderr.write(`dspm: unknown command '${command}'\n\nRun \`dspm --help\`.\n`);
       return 2;

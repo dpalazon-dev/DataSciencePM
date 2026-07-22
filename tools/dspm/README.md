@@ -19,6 +19,7 @@ No dependencies and no install step: Node 20+ ships everything it uses.
 | `dspm read <ref>` | Print a guide, or one section: `read phases.md#modeling` |
 | `dspm check [path]` | Audit the project against the guides; exits 1 on an error |
 | `dspm checklist [phase]` | What the phase owes, and what closes it |
+| `dspm doc [type] [name]` | Start a document the guides prescribe |
 
 ## Asking the guides
 
@@ -153,6 +154,29 @@ the **Done when:** line `phases.md` already ends every phase with. Nothing in it
 opinion — change the guide and the checklist changes. When a process model names a phase the
 guides do not cover, such as TDSP's Customer Acceptance, it says so rather than answering
 from the nearest section.
+
+## Starting a document
+
+`init` writes the two documents `project-structure.md` says a project never skips. `doc`
+covers the rest of the list it describes — `data-dictionary`, `experiment`, `model-card`,
+`runbook` — which otherwise get started from the blank page the guide explicitly tells you
+not to start from.
+
+The templates are transcribed, not invented: § Data management enumerates field by field
+what to record about a data set, and § Documentation states what an experiment design, a
+model card and a runbook must contain. A template the tool made up would quietly compete
+with the guide it ships, so each one cites its source and a test asserts the citation
+resolves. Each document is written to the folder the parsed tree puts it in, and a test
+fails if that folder is not in the tree.
+
+Every prompt is a `TODO`, because a heading with nothing under it looks finished from a
+distance and a TODO does not — which is also how `check` counts them. Nothing is ever
+overwritten: a half-filled model card is worth more than a fresh empty one. Pass a name to
+start another, `dspm doc data-dictionary customers`, since a project has more than one data
+set and more than one experiment.
+
+The commands compose: `check` reports that `Docs/Data` is empty, `doc data-dictionary`
+fills it, and `check` goes quiet.
 
 ## Streams
 

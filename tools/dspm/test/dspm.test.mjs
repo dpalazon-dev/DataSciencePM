@@ -18,6 +18,8 @@ import * as ask from "../src/ask.js";
 import * as ui from "../src/ui.js";
 import * as search from "../src/search.js";
 import { audit } from "../src/audit.js";
+import { DOCS, DOC_TYPES } from "../src/docs.js";
+import docCmd from "../src/commands/doc.js";
 import { optionLine } from "../src/ask.js";
 import * as router from "../src/router.js";
 import * as skill from "../src/skill.js";
@@ -347,6 +349,60 @@ test("every rule cites the guide that mandates it", async () => {
     // which is worse than a wrong rule. So the citation has to actually resolve.
     assert.doesNotThrow(() => search.read(guides, f.cite), `${f.id} cites a dead anchor: ${f.cite}`);
   }
+  await rm(root, { recursive: true, force: true });
+});
+
+test("every document lands in a folder the guide actually defines", async () => {
+  const tree = new Set(parseTree(await guide("project-structure.md")).map((d) => d.path));
+  for (const [type, spec] of Object.entries(DOCS)) {
+    assert.ok(tree.has(spec.dir), `${type} would be written to ${spec.dir}, which is not in the tree`);
+  }
+});
+
+test("every document cites the guidance it was transcribed from", async () => {
+  const guides = await allGuides();
+  for (const [type, spec] of Object.entries(DOCS)) {
+    // Same rule as the audit: a template nobody can trace back to the text prescribing it
+    // is one that quietly competes with the guide the tool ships.
+    assert.doesNotThrow(() => search.read(guides, spec.cite), `${type} cites a dead anchor`);
+    const body = spec.render("X");
+    assert.match(body, /TODO/, `${type} has no prompts — an empty heading looks finished`);
+    assert.match(body, /project-structure\.md/, `${type} should say where it comes from`);
+  }
+});
+
+test("doc writes each type once, and a named one alongside it", async () => {
+  const root = await sandbox();
+  const restore = ask.setDriver({ interactive: () => false });
+  try {
+    await init(root, { name: "D", model: "crisp-dm", framework: "none" });
+    for (const type of DOC_TYPES) assert.equal(await docCmd(type, null, root, {}), 0);
+    assert.equal(await docCmd("data-dictionary", "customers", root, {}), 0);
+    // A half-filled model card is worth more than a fresh empty one.
+    assert.equal(await docCmd("data-dictionary", null, root, {}), 1, "must not overwrite");
+  } finally { restore(); }
+
+  for (const type of DOC_TYPES) {
+    await readFile(path.join(root, DOCS[type].dir, `${type}.md`), "utf8");
+  }
+  await readFile(path.join(root, "Docs/Data/data-dictionary-customers.md"), "utf8");
+  await rm(root, { recursive: true, force: true });
+});
+
+test("writing a document closes the gap check reported", async () => {
+  const root = await sandbox();
+  const restore = ask.setDriver({ interactive: () => false });
+  try {
+    await init(root, { name: "G", model: "crisp-dm", framework: "none" });
+    const before = await audit(root, await project.load(root));
+    assert.ok(before.findings.find((f) => f.id === "provenance" && !f.ok),
+      "a fresh project has no data provenance and should say so");
+
+    await docCmd("data-dictionary", null, root, {});
+    const after = await audit(root, await project.load(root));
+    assert.ok(after.findings.find((f) => f.id === "provenance" && f.ok),
+      "check should notice the document it told you to write");
+  } finally { restore(); }
   await rm(root, { recursive: true, force: true });
 });
 

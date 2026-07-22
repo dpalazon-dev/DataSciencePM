@@ -643,9 +643,17 @@ en vez de responder desde la sección más parecida**.
 ⚠️ Bug cazado al probarlo: los ítems se truncaban a media frase («A KPI such as») porque la
 guía envuelve las líneas y yo solo cogía la primera.
 
-**Pendiente:** `doc <tipo>` (model-card, data-dictionary, experiment, runbook).
+**`doc <tipo>`.** Cuatro documentos —`data-dictionary`, `experiment`, `model-card`, `runbook`—
+transcritos de la guía, no inventados: § Data management enumera campo a campo qué registrar
+de un dataset, y § Documentation dice qué debe contener cada uno de los otros tres. Una
+plantilla inventada competiría en silencio con la guía que la herramienta distribuye, así que
+cada una cita su fuente y un test verifica que el ancla resuelve. Van a la carpeta que dice el
+árbol parseado, con test que falla si esa carpeta no está en el árbol. Cada prompt es un
+`TODO` porque un encabezado vacío parece terminado de lejos y un TODO no —y así los cuenta
+`check`. **Los comandos componen:** `check` avisa de que `Docs/Data` está vacío, `doc
+data-dictionary` lo llena, y `check` se calla.
 
-**Tests:** `node --test tools/dspm/test/`, 37 casos. Cubren lo que puede fallar de verdad —
+**Tests:** `node --test tools/dspm/test/`, 41 casos. Cubren lo que puede fallar de verdad —
 que el scaffold siga coincidiendo con la guía, que re-ejecutar no apile bloques ni se coma
 las notas, que la entrevista mapee bien. `ask.js` tiene una **costura de driver** porque
 falsear un TTY sobre un pipe no es fiel: readline entra en modo terminal y se traga toda la
