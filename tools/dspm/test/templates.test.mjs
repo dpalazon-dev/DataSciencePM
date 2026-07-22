@@ -24,6 +24,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 import * as ask from "../src/ask.js";
+import { withScript } from "./helpers.mjs";
 import * as project from "../src/project.js";
 import init from "../src/commands/init.js";
 import { parseTree } from "../src/guides.js";
@@ -37,14 +38,6 @@ const sandbox = async () => mkdtemp(path.join(tmpdir(), "dspm-templates-test-"))
 const exists = async (p) => { try { await access(p); return true; } catch { return false; } };
 
 /** Same seam dspm.test.mjs uses: feed the interview a fixed script of answers. */
-function scripted(answers) {
-  const queue = [...answers];
-  return ask.setDriver({
-    interactive: () => true,
-    ask: async () => queue.shift() ?? "",
-    close: () => {},
-  });
-}
 
 // --- The axis itself ---------------------------------------------------------------------
 
@@ -164,27 +157,15 @@ test("invariant: a headless run still refuses to scaffold the cwd unasked", asyn
 
 test("invariant: the interview still asks for the template, and the charter is still written before any folder", async () => {
   const root = await sandbox();
-  // One more prompt than dspm.test.mjs's own scripts, because the template question is new:
-  // name, 4 charter questions, model, framework, TEMPLATE, language, stack, target,
-  // notebooks, review.
-  const restore = scripted([
-    "Solo Project",                                   // name
-    "A model that flags at-risk accounts",             // request
-    "Something a lone analyst can ship in two weeks",   // need
-    "The requester",                                    // stakeholders
-    "Precision on a held-out month",                    // value
-    "1",                                                 // model     -> crisp-dm
-    "4",                                                 // framework -> none
-    "2",                                                 // template  -> cookiecutter
-    "1",                                                 // language  -> python
-    "1",                                                 // stack     -> sklearn
-    "1",                                                 // target    -> report
-    "y",                                                 // commit notebooks
-    "y",                                                 // review: create it
-  ]);
-  try {
-    assert.equal(await init(root, {}), 0);
-  } finally { restore(); }
+  await withScript({
+    "Project name": "Solo Project",
+    "Process model": "1",           // CRISP-DM, which has no folder structure of its own
+    "Coordination framework": "4",  // none
+    "Project layout": "2",          // Cookiecutter
+    "Primary language": "1",
+    "Modelling stack": "1",
+    "Where does this end up?": "1",
+  }, async () => assert.equal(await init(root, {}), 0));
 
   const state = await project.load(root);
   assert.equal(state.template, "cookiecutter", "the template answer must be recorded");
@@ -198,16 +179,8 @@ test("invariant: the interview still asks for the template, and the charter is s
 
 test("invariant: declining the review with the template question in the script still writes nothing", async () => {
   const root = await sandbox();
-  const restore = scripted([
-    "Nope", "", "", "", "",     // name, then four skipped charter questions
-    "", "", "",                 // model, framework, template: defaults (tdsp)
-    "", "", "",                 // language, stack, target: defaults
-    "y",                        // commit notebooks
-    "n",                        // review: do not create it
-  ]);
-  try {
-    assert.equal(await init(root, {}), 1, "declining must be a non-zero exit");
-  } finally { restore(); }
+  await withScript({ "Project name": "Nope", "Create this in": "n" }, async () =>
+    assert.equal(await init(root, {}), 1, "declining must be a non-zero exit"));
 
   // The charter comes before the folders precisely so that "no" can still mean nothing —
   // still true with a thirteenth question in the script.

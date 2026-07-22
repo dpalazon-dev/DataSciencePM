@@ -18,6 +18,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 import * as ask from "../src/ask.js";
+import { withScript } from "./helpers.mjs";
 import * as project from "../src/project.js";
 import init from "../src/commands/init.js";
 import phase from "../src/commands/phase.js";
@@ -27,15 +28,6 @@ import { guidesVersion } from "../src/version.js";
 
 const sandbox = async () => mkdtemp(path.join(tmpdir(), "dspm-phase-version-"));
 
-/** Feed the interview (or `dspm phase`'s reason prompt) a fixed script of answers. */
-function scripted(answers) {
-  const queue = [...answers];
-  return ask.setDriver({
-    interactive: () => true,
-    ask: async () => queue.shift() ?? "",
-    close: () => {},
-  });
-}
 
 async function freshProject(name) {
   const root = await sandbox();
@@ -94,12 +86,11 @@ test("no --reason and no terminal is marked unrecorded, never silently blank", a
 test("interactively, dspm phase asks for the reason with ask.text", async () => {
   const root = await freshProject("H3");
 
-  const restore = scripted(["Prepared enough data to test the first hypothesis"]);
-  try {
-    assert.equal(await phase("Data Preparation", root, {}), 0);
-  } finally {
-    restore();
-  }
+  // The reason prompt names both phases — "Why Business Understanding -> Data Preparation?"
+  // — so it is keyed on the stable part rather than reproducing a sentence the tool builds.
+  await withScript({
+    "Why": "Prepared enough data to test the first hypothesis",
+  }, async () => assert.equal(await phase("Data Preparation", root, {}), 0));
 
   const state = await project.load(root);
   assert.equal(state.history[0].reason, "Prepared enough data to test the first hypothesis");

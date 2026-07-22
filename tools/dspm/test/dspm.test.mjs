@@ -15,6 +15,7 @@ import { PassThrough } from "node:stream";
 import path from "node:path";
 
 import * as ask from "../src/ask.js";
+import { withScript } from "./helpers.mjs";
 import * as ui from "../src/ui.js";
 import * as search from "../src/search.js";
 import { audit } from "../src/audit.js";
@@ -33,16 +34,6 @@ const KNOWLEDGE = path.join(REPO, "knowledge");
 const guide = (n) => readFile(path.join(KNOWLEDGE, n), "utf8");
 
 const sandbox = async () => mkdtemp(path.join(tmpdir(), "dspm-test-"));
-
-/** Feed the interview a fixed script of answers. */
-function scripted(answers) {
-  const queue = [...answers];
-  return ask.setDriver({
-    interactive: () => true,
-    ask: async () => queue.shift() ?? "",
-    close: () => {},
-  });
-}
 
 test("status goes to stderr and stdout stays clean for data", async () => {
   // The rule that makes `dspm <cmd> --json | jq` possible at all: a progress tick
@@ -434,24 +425,21 @@ test("CRISP-DM's phases are read from the guide's own table", async () => {
 
 test("the guided interview records what it was told", async () => {
   const root = await sandbox();
-  const restore = scripted([
-    "Churn Model",                                  // name
-    "A dashboard showing who will churn",           // request
-    "To retain the at-risk accounts",               // need
-    "Retention lead, support, the CFO",             // stakeholders
-    "Accounts retained per quarter vs the heuristic", // value
-    "3",                                            // model     -> tdsp
-    "2",                                            // framework -> scrum
-    "1",                                            // template  -> tdsp
-    "1",                                            // language  -> python
-    "2",                                            // stack     -> pytorch
-    "3",                                            // target    -> service
-    "y",                                            // commit notebooks
-    "y",                                            // review: create it
-  ]);
-  try {
-    assert.equal(await init(root, {}), 0);
-  } finally { restore(); }
+  await withScript({
+    "Project name": "Churn Model",
+    "What has the business asked for?": "A dashboard showing who will churn",
+    "What does it actually need?": "To retain the at-risk accounts",
+    "Who has to agree this worked?": "Retention lead, support, the CFO",
+    "How will you know it worked?": "Accounts retained per quarter vs the heuristic",
+    "Process model": "3",             // TDSP
+    "Coordination framework": "2",    // Scrum
+    "Project layout": "1",            // TDSP tree
+    "Primary language": "1",          // Python
+    "Modelling stack": "2",           // PyTorch
+    "Where does this end up?": "3",   // an API service
+    "Commit notebooks to git?": "y",
+    "Create this in": "y",            // the review step
+  }, async () => assert.equal(await init(root, {}), 0));
 
   const state = await project.load(root);
   assert.equal(state.name, "Churn Model");
@@ -553,15 +541,11 @@ test("a headless run refuses to scaffold the current directory unasked", async (
 
 test("declining the review writes nothing at all", async () => {
   const root = await sandbox();
-  const restore = scripted([
-    "Nope", "", "", "", "",     // name, then four skipped charter questions
-    "", "", "", "", "", "",     // model, framework, template, language, stack, target
-    "y",                        // commit notebooks
-    "n",                        // review: do not create it
-  ]);
-  try {
-    assert.equal(await init(root, {}), 1, "declining must be a non-zero exit");
-  } finally { restore(); }
+  // Only the review answer matters here; everything else takes its default. Stating just
+  // that is the point of keying on the question — this test used to enumerate thirteen
+  // positions to say one thing, and broke when a fourteenth appeared.
+  await withScript({ "Project name": "Nope", "Create this in": "n" }, async () =>
+    assert.equal(await init(root, {}), 1, "declining must be a non-zero exit"));
 
   // The charter comes before the folders precisely so that "no" can still mean nothing.
   await assert.rejects(readFile(path.join(root, "CLAUDE.md"), "utf8"));
@@ -571,14 +555,8 @@ test("declining the review writes nothing at all", async () => {
 
 test("choosing not to version notebooks is recorded where it takes effect", async () => {
   const root = await sandbox();
-  const restore = scripted([
-    "NB", "", "", "", "", "", "", "", "", "", "",
-    "n",   // do not commit notebooks
-    "y",   // create it
-  ]);
-  try {
-    await init(root, {});
-  } finally { restore(); }
+  await withScript({ "Project name": "NB", "Commit notebooks to git?": "n" }, async () =>
+    init(root, {}));
 
   const ignore = await readFile(path.join(root, ".gitignore"), "utf8");
   assert.match(ignore, /notebooks\/\*\.ipynb/,

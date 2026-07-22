@@ -39,7 +39,16 @@ let driver = {
   // the status. It also keeps stdout empty during an interview, which is what lets a command
   // that both asks and emits data stay pipeable.
   output: () => process.stderr,
-  ask: (prompt) => (rl ??= readline.createInterface({
+  /**
+   * `label` is the question itself, passed alongside the rendered prompt and ignored here.
+   *
+   * A choice prompt renders as "Choose from 1-4 [1]:" — the question was printed on an
+   * earlier line — so the prompt alone cannot tell "Process model" from "Coordination
+   * framework". Tests that script the interview need to, or they have to answer by position
+   * and every new question silently shifts every later answer. That has broken three tests
+   * once already, in a way whose message named none of the real cause.
+   */
+  ask: (prompt, _label) => (rl ??= readline.createInterface({
     input: process.stdin, output: process.stderr,
   })).question(prompt),
   close: () => { rl?.close(); rl = null; },
@@ -68,7 +77,7 @@ export async function text(question, { fallback = "", hint = "" } = {}) {
   if (!isInteractive()) return fallback;
   if (hint) note(`  ${hint}`);
   const shown = fallback ? ` ${dim(`(${fallback})`)}` : "";
-  const answer = (await io().question(`  ${question}${shown}: `)).trim();
+  const answer = (await io().question(`  ${question}${shown}: `, question)).trim();
   return answer || fallback;
 }
 
@@ -203,7 +212,7 @@ async function selectByNumber(question, choices, start) {
   choices.forEach((c, i) => say(optionLine(c, i, i === start)));
   for (;;) {
     const raw = (await io().question(
-      `  ${dim(`Choose from 1-${choices.length} [${start + 1}]`)}: `,
+      `  ${dim(`Choose from 1-${choices.length} [${start + 1}]`)}: `, question,
     )).trim();
     if (!raw) return choices[start].value;
     const n = Number.parseInt(raw, 10);
@@ -215,7 +224,7 @@ async function selectByNumber(question, choices, start) {
 export async function confirm(question, { fallback = true } = {}) {
   if (!isInteractive()) return fallback;
   const raw = (await io().question(
-    `  ${question} ${dim(fallback ? "(Y/n)" : "(y/N)")}: `,
+    `  ${question} ${dim(fallback ? "(Y/n)" : "(y/N)")}: `, question,
   )).trim().toLowerCase();
   if (!raw) return fallback;
   return raw.startsWith("y");
