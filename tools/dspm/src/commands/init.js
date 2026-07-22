@@ -22,6 +22,7 @@ import * as project from "../project.js";
 import * as router from "../router.js";
 import * as scaffold from "../scaffold.js";
 import * as interview from "../interview.js";
+import * as skill from "../skill.js";
 import { shortPath } from "../ui.js";
 import { resolveSource, loadGuides, parseTree, parseRouting, phasesFor, MODELS, FRAMEWORKS } from "../guides.js";
 
@@ -97,6 +98,14 @@ export default async function init(target, flags) {
   const n = await scaffold.installGuides(root, guides, GUIDE_DIR);
   ask.ok(`${n} guides installed verbatim into ${GUIDE_DIR}/`);
 
+  const routing = parseRouting(guides["README.md"]);
+  await skill.install(root, {
+    routing, guideDir: GUIDE_DIR,
+    model_label: project.modelLabel(answers.model),
+    phase: phases[0],
+  });
+  ask.ok(`Routing lives in the ${skill.SKILL_DIR}/ skill, so it costs nothing until asked`);
+
   const charterFile = await scaffold.writeCharter(root, answers);
   ask.ok(charterFile ? "Docs/Project/Charter.md written" : "Docs/Project/Charter.md already existed — left alone");
   if (await scaffold.writeExitReport(root, answers.name)) ask.ok("Docs/Project/Exit Report.md stubbed");
@@ -116,7 +125,6 @@ export default async function init(target, flags) {
   ask.ok(`${GUIDE_DIR}/project.md records the decisions`);
 
   const block = router.renderBlock({
-    routing: parseRouting(guides["README.md"]),
     model_label: project.modelLabel(answers.model),
     framework_label: project.frameworkLabel(answers.framework),
     phase: state.phase,

@@ -551,14 +551,33 @@ this», y hay un test que falla si aparece una `@` desnuda.
 - **Tope de 200 líneas** por CLAUDE.md. Nuestro bloque son 19 líneas de contexto real; el
   test falla si pasa de 40, porque el bloque vive dentro del fichero de otro.
 
-**🔜 Hallazgo pendiente de decidir: las Skills son el mecanismo perezoso nativo.** Los docs
-de buenas prácticas dicen: *"CLAUDE.md is loaded every session, so only include things that
-apply broadly. For domain knowledge or workflows that are only relevant sometimes, use
-skills instead. Claude loads them on demand without bloating every conversation."* Las seis
-guías **son** exactamente eso. Instalarlas como skill (`.claude/skills/`) haría que hasta la
-tabla de enrutado costara 0 tokens hasta ser relevante. Sin decidir.
+**✅ Skills: montado (2026-07-22).** Los docs de buenas prácticas: *"CLAUDE.md is loaded
+every session, so only include things that apply broadly. For domain knowledge or workflows
+that are only relevant sometimes, use skills instead."* Las seis guías son exactamente eso.
 
-**Tests:** `node --test tools/dspm/test/`, 24 casos. Cubren lo que puede fallar de verdad —
+**El reparto es por *cuándo* hace falta el conocimiento, no por tema:**
+
+| Dónde | Qué | Coste |
+|---|---|---|
+| `CLAUDE.md` | metodología, fase actual, las dos reglas de datos | **~163 tokens, siempre** |
+| skill `data-science-pm` | la tabla de enrutado a las seis guías | ~596 tokens, **solo si se dispara** |
+| `.claude/dspm/*.md` | las guías | ~30k, solo la que se abra |
+
+Permanente: **360 → 163 tokens**.
+
+⚠️ **Decisión deliberada: las dos reglas de datos NO bajan a la skill.** Son las únicas cuyo
+incumplimiento es irreversible —datos reales en un historial de git— y no pueden depender de
+que un mecanismo perezoso se dispare. El resto sí.
+
+**La `description` de la skill es todo el mecanismo de descubrimiento**: es contra lo que se
+empareja el prompt. Por eso enumera las preguntas que responde en las palabras que usaría
+alguien de verdad, y hay un test que falla si adelgaza o si pierde los términos clave.
+
+Las guías se quedan en `.claude/dspm/`, no dentro del directorio de la skill: dspm es dueño
+de esa carpeta y ahí vive `project.md`. La skill es un punto de entrada fino a ficheros que
+no le pertenecen. `sync` y `phase` la refrescan — también declara la fase y se quedaría rancia.
+
+**Tests:** `node --test tools/dspm/test/`, 25 casos. Cubren lo que puede fallar de verdad —
 que el scaffold siga coincidiendo con la guía, que re-ejecutar no apile bloques ni se coma
 las notas, que la entrevista mapee bien. `ask.js` tiene una **costura de driver** porque
 falsear un TTY sobre un pipe no es fiel: readline entra en modo terminal y se traga toda la

@@ -13,6 +13,7 @@ import * as ask from "../ask.js";
 import { accent, bold, sym } from "../ui.js";
 import * as project from "../project.js";
 import * as router from "../router.js";
+import * as skill from "../skill.js";
 import { resolveSource, loadGuides, parseRouting } from "../guides.js";
 
 const GUIDE_DIR = ".claude/dspm";
@@ -60,16 +61,22 @@ export default async function phase(name, target, flags) {
   const source = await resolveSource({ guidesPath: flags.guides });
   const guides = await loadGuides(source);
   const block = router.renderBlock({
-    routing: parseRouting(guides["README.md"]),
     model_label: project.modelLabel(state.model),
     framework_label: project.frameworkLabel(state.framework),
     phase: match,
     guideDir: GUIDE_DIR,
   });
   await router.write(path.join(root, "CLAUDE.md"), block, { projectName: state.name });
+  // The skill states the phase too, so it goes stale unless it moves with it.
+  await skill.install(root, {
+    routing: parseRouting(guides["README.md"]),
+    guideDir: GUIDE_DIR,
+    model_label: project.modelLabel(state.model),
+    phase: match,
+  });
 
   ask.title(`${previous} ${sym("arrow")} ${match}`);
-  ask.ok("project.md and the CLAUDE.md router block updated");
+  ask.ok("project.md, CLAUDE.md and the skill updated");
   ask.under("phases.md says every phase ends in a decision — proceed, iterate or stop.");
   ask.under(`Record why ${previous} closed, in Docs/Project/.`);
   return 0;

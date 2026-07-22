@@ -61,10 +61,11 @@ to catch a mistyped name, and the reason "no" can still mean nothing was written
 
 ```
 <project>/
-  CLAUDE.md              created, or a marked block spliced into yours
-  .claude/dspm/          the six guides verbatim, plus project.md
-  Docs/Project/          Charter.md (from the interview), Exit Report.md
-  <the tree>             parsed from project-structure.md, not defined here
+  CLAUDE.md                              created, or a marked block spliced into yours
+  .claude/dspm/                          the six guides verbatim, plus project.md
+  .claude/skills/data-science-pm/        the routing, loaded only when relevant
+  Docs/Project/                          Charter.md (from the interview), Exit Report.md
+  <the tree>                             parsed from project-structure.md, not defined here
 ```
 
 ## How it looks, and when it doesn't
@@ -118,11 +119,19 @@ entirely when the terminal is too narrow for a readable one.
 
 ## Four decisions worth knowing
 
-**The block in `CLAUDE.md` is a router, not a dump.** Pasting six guides would cost roughly
-30k tokens and spend a project's context before any work began — which is why the guides
-were held to 2,500 words each in the first place. The block says *when to read which file*,
-in about **360 tokens**. It sits between `<!-- dspm:start -->` and `<!-- dspm:end -->`, so
-re-running replaces it and never touches what the project wrote around it.
+**Nothing is dumped into `CLAUDE.md`, and the split is by *when* the knowledge is needed.**
+`CLAUDE.md` loads in every session, so it keeps only what is true of every turn — which
+method the project runs, which phase it is in, and the two data rules whose violation cannot
+be undone. About **160 tokens**. The routing table, which is only relevant when a data
+science question is actually being asked, is the `data-science-pm` **skill**: the docs are
+explicit that skills are for "domain knowledge or workflows that are only relevant
+sometimes", loaded on demand. It costs nothing until it fires.
+
+The block sits between `<!-- dspm:start -->` and `<!-- dspm:end -->`, so re-running replaces
+it and never touches what the project wrote around it.
+
+For scale: the guides themselves are ~30k tokens. Pasting them in would have spent a
+project's context before any work began, which is why they were held to 2,500 words each.
 
 **The guide paths are deliberately not `@` imports** — the one thing here most likely to be
 "fixed" by someone who has read half the guidance. `@path` is the documented way to

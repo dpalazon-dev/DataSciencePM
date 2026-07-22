@@ -10,6 +10,7 @@ import path from "node:path";
 import * as ask from "../ask.js";
 import * as project from "../project.js";
 import * as router from "../router.js";
+import * as skill from "../skill.js";
 import * as scaffold from "../scaffold.js";
 import { resolveSource, loadGuides, parseRouting } from "../guides.js";
 
@@ -29,8 +30,15 @@ export default async function sync(target, flags) {
   const n = await scaffold.installGuides(root, guides, GUIDE_DIR);
   ask.ok(`${n} guides refreshed in ${GUIDE_DIR}/`);
 
-  const block = router.renderBlock({
+  await skill.install(root, {
     routing: parseRouting(guides["README.md"]),
+    guideDir: GUIDE_DIR,
+    model_label: project.modelLabel(state.model),
+    phase: state.phase,
+  });
+  ask.ok(`${skill.SKILL_DIR}/ skill refreshed`);
+
+  const block = router.renderBlock({
     model_label: project.modelLabel(state.model),
     framework_label: project.frameworkLabel(state.framework),
     phase: state.phase,

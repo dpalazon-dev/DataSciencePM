@@ -18,6 +18,7 @@ import * as ask from "../src/ask.js";
 import * as ui from "../src/ui.js";
 import { optionLine } from "../src/ask.js";
 import * as router from "../src/router.js";
+import * as skill from "../src/skill.js";
 import * as project from "../src/project.js";
 import init from "../src/commands/init.js";
 import phase from "../src/commands/phase.js";
@@ -358,26 +359,52 @@ test("choosing not to version notebooks is recorded where it takes effect", asyn
   await rm(root, { recursive: true, force: true });
 });
 
-test("the router block never triggers a CLAUDE.md import", async () => {
+test("nothing dspm writes triggers a CLAUDE.md import", async () => {
   // @path loads a file into context at launch, so importing the six guides would cost the
   // ~30k tokens the whole design exists to avoid. The import parser skips backticks, so
-  // every path stays backticked and no bare @ may appear outside a comment.
+  // paths stay backticked and no bare @ may appear outside a comment — in either file.
+  const routing = parseRouting(await guide("README.md"));
   const block = router.renderBlock({
-    routing: parseRouting(await guide("README.md")),
     model_label: "CRISP-DM", framework_label: "Kanban",
     phase: "Modeling", guideDir: ".claude/dspm",
   });
-  const withoutComments = block.replace(/<!--[\s\S]*?-->/g, "");
-  assert.doesNotMatch(withoutComments, /(^|[^`\w])@/,
-    "a bare @ in the block would be parsed as an import");
-  for (const id of GUIDE_IDS) {
-    assert.ok(block.includes(`\`.claude/dspm/${id}.md\``), `${id}.md must be a backticked path`);
+  const skillMd = skill.renderSkill({
+    routing, guideDir: ".claude/dspm", model_label: "CRISP-DM", phase: "Modeling",
+  });
+
+  for (const [what, text] of [["router block", block], ["SKILL.md", skillMd]]) {
+    const prose = text.replace(/<!--[\s\S]*?-->/g, "").replace(/^---\n[\s\S]*?\n---\n/, "");
+    assert.doesNotMatch(prose, /(^|[^`\w])@/, `a bare @ in the ${what} would be an import`);
   }
 
-  // Loaded every session, so size is a feature. The docs put the ceiling at 200 lines for
-  // the whole file; the block is one part of someone else's file and must leave room.
-  const lines = block.split("\n").length;
-  assert.ok(lines < 40, `router block has grown to ${lines} lines`);
+  // The routing lives in the skill now, so that is where the guide paths must be.
+  for (const id of GUIDE_IDS) {
+    assert.ok(skillMd.includes(`\`.claude/dspm/${id}.md\``), `${id}.md must be a backticked path`);
+    assert.ok(!block.includes(`${id}.md`),
+      `${id}.md is in the always-loaded block; routing belongs in the skill`);
+  }
+
+  // The block loads every session, so size is a feature. The docs put the ceiling at 200
+  // lines per file; this block is one part of someone else's and must leave room.
+  const loaded = block.replace(/<!--[\s\S]*?-->/g, "").split("\n").filter((l) => l.trim());
+  assert.ok(loaded.length <= 15, `block loads ${loaded.length} lines; it should stay small`);
+});
+
+test("the skill is discoverable and states what it will not do", async () => {
+  const skillMd = skill.renderSkill({
+    routing: parseRouting(await guide("README.md")),
+    guideDir: ".claude/dspm", model_label: "CRISP-DM", phase: "Modeling",
+  });
+  const front = /^---\n([\s\S]*?)\n---\n/.exec(skillMd);
+  assert.ok(front, "a skill needs frontmatter or it is not a skill");
+  assert.match(front[1], /^name: data-science-pm$/m);
+  // The description is the entire discoverability mechanism: it is what a prompt is matched
+  // against. A vague one means the skill never fires and the guides are never found.
+  const description = /description: (.+)/.exec(front[1])[1];
+  assert.ok(description.length > 120, "too thin to match a prompt against");
+  for (const word of ["life cycle", "phase", "roles", "risk", "GenAI"]) {
+    assert.ok(description.includes(word), `description should mention ${word}`);
+  }
 });
 
 test("a project name containing @ does not become an import", async () => {
@@ -438,7 +465,11 @@ test("dspm phase moves the phase and keeps the team's own notes", async () => {
   const state = await project.load(root);
   assert.equal(state.phase, "Data Preparation");
   assert.match(await readFile(project.projectFile(root), "utf8"), /Kept: see ticket DS-114\./);
-  assert.match(await readFile(path.join(root, "CLAUDE.md"), "utf8"), /Current phase: \*\*Data Preparation\*\*/);
+  // Both the block and the skill state the phase, so both have to move with it.
+  assert.match(await readFile(path.join(root, "CLAUDE.md"), "utf8"),
+    /currently in \*\*Data Preparation\*\*/);
+  assert.match(await readFile(path.join(root, skill.SKILL_DIR, "SKILL.md"), "utf8"),
+    /\*\*Data Preparation\*\*/, "the skill would otherwise report a stale phase");
   await rm(root, { recursive: true, force: true });
 });
 
