@@ -386,7 +386,47 @@ lo que el proyecto escribió alrededor. Con un solo marcador se niega a adivinar
   la etiqueta se resuelve; una fuente de verdad, no dos.
 - `toISOString()` es UTC y adelantaba la fecha un día por la noche.
 
-**Tests:** `node --test tools/dspm/test/`, 9 casos. Cubren lo que puede fallar de verdad —
+### ⌨️ Selección de opciones — reescrita tras probarla el usuario (2026-07-22)
+
+**El usuario probó el `init` interactivo y las flechas rompían el CLI.** Era el punto ciego
+avisado: mis tests cubrían el diálogo por una costura, no por un TTY real.
+
+La causa es de diseño, no de uso. La lista pintaba un `▸` de selección pero por debajo era
+un `question()` de texto. **Parecía navegable y no lo era**, así que las flechas se iban a
+readline (historial, cursor) y las secuencias de escape entraban como respuesta.
+
+**Y había algo peor que el destrozo visual:** ante entrada inválida, `choose()` se callaba y
+**aplicaba el default**. Una flecha no solo ensuciaba la pantalla: se convertía en una
+elección silenciosa que el usuario no había hecho.
+
+**Referencia pedida por el usuario: Cookiecutter v2.** Comprobado en su
+[`prompt.py`](https://github.com/cookiecutter/cookiecutter/blob/main/cookiecutter/prompt.py):
+`read_user_choice` usa `rich.prompt.Prompt.ask` con opciones numeradas (`1 - opción`), la
+primera como default, y **vuelve a preguntar hasta que la respuesta es válida**. No usa
+flechas. Su contrato es el robusto: funciona en terminal tonta, por SSH y con la entrada
+redirigida.
+
+**Solución: las dos interfaces sobre la misma lista.** Flechas cuando la terminal da modo
+raw, y el número escrito funcionando a la vez (el contrato de Cookiecutter). Sin modo raw
+degrada al prompt numerado solo. En ambos casos, **entrada inválida se repregunta, nunca se
+convierte en el default**.
+
+**Dos defectos más, encontrados releyendo, que ningún test habría dado:**
+
+- Al confirmar quedaba la cabecera colgando y la pregunta salía dos veces. Ahora el widget
+  entero colapsa a una línea: `Process model: CRISP-DM`.
+- **El clásico del selector a mano:** una opción más larga que la terminal se parte en dos
+  líneas físicas, y `moveCursor(-N)` cuenta mal — la lista se descuadra desde la segunda
+  pulsación. Las pistas del repo son largas, así que pasaba con la ventana estrecha. Ahora
+  la pista se recorta al ancho, y si no cabe una legible (< 12 caracteres) se quita entera
+  en vez de dejar `"the …"`.
+
+**Ahora sí es testeable.** `keyAction()` es pura (tecla → acción) y `ask.js` tiene costura de
+streams, así que el camino de flechas se prueba de verdad con `PassThrough`: se le escriben
+`\x1b[B`, `\x1b[B`, `\x1b[A`, `\r` y se comprueba que resuelve la opción correcta. Lo que
+antes solo podía verse en pantalla ahora está cubierto.
+
+**Tests:** `node --test tools/dspm/test/`, 14 casos. Cubren lo que puede fallar de verdad —
 que el scaffold siga coincidiendo con la guía, que re-ejecutar no apile bloques ni se coma
 las notas, que la entrevista mapee bien. `ask.js` tiene una **costura de driver** porque
 falsear un TTY sobre un pipe no es fiel: readline entra en modo terminal y se traga toda la

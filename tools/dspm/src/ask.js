@@ -11,6 +11,7 @@
  */
 
 import * as readline from "node:readline/promises";
+import * as rawReadline from "node:readline";
 
 export const isInteractive = () => driver.interactive();
 
@@ -31,6 +32,14 @@ let rl = null;
  */
 let driver = {
   interactive: () => Boolean(process.stdin.isTTY && process.stdout.isTTY),
+  // Arrow-key selection needs raw mode. Not every interactive stdin has it — a dumb
+  // terminal, some CI shells, anything piped — so it is asked for separately and the
+  // numbered prompt is what answers when it is missing.
+  raw: () => Boolean(process.stdin.isTTY && typeof process.stdin.setRawMode === "function"),
+  // The streams the key-driven selector draws on, behind the seam for the same reason as
+  // the rest: the redraw arithmetic is where this went wrong once already.
+  input: () => process.stdin,
+  output: () => process.stdout,
   ask: (prompt) => (rl ??= readline.createInterface({
     input: process.stdin, output: process.stdout,
   })).question(prompt),
@@ -61,23 +70,144 @@ export async function text(question, { fallback = "", hint = "" } = {}) {
   return answer || fallback;
 }
 
-/** Single choice. `choices` is [{value, label, hint}]; the first is the default. */
+/**
+ * What a keypress means while a choice list is open. Pure, so it can be tested without a
+ * terminal — the arrow handling is the part that was broken, and it should not be the part
+ * that is impossible to check.
+ */
+export function keyAction(key, str, index, total) {
+  if (key?.ctrl && key.name === "c") return { type: "abort" };
+  if (key?.name === "return" || key?.name === "enter") return { type: "accept" };
+  // A bare escape does nothing on purpose. Ctrl+C is the abort everyone already knows, and
+  // terminals emit lone escapes as the head of sequences this parser does not recognise —
+  // quitting on one would mean an unknown key could kill the interview.
+  if (key?.name === "up" || key?.name === "k") return { type: "move", index: (index - 1 + total) % total };
+  if (key?.name === "down" || key?.name === "j") return { type: "move", index: (index + 1) % total };
+  if (key?.name === "home") return { type: "move", index: 0 };
+  if (key?.name === "end") return { type: "move", index: total - 1 };
+  if (/^[1-9]$/.test(str ?? "")) {
+    const n = Number(str) - 1;
+    // A number out of range is ignored rather than obeyed: silently doing something the
+    // user did not pick is how an arrow key used to become a choice nobody made.
+    return n < total ? { type: "move", index: n } : { type: "noop" };
+  }
+  return { type: "noop" };
+}
+
+/**
+ * One option, guaranteed to fit on one physical line.
+ *
+ * The redraw moves the cursor up by exactly the number of options, so an option that wraps
+ * would desynchronise the whole list from the second keypress onward — the classic failure
+ * of a hand-rolled selector. The hint is the only variable-length part, so it is what gets
+ * trimmed. Colour codes are excluded from the measurement; they occupy no columns.
+ */
+export function optionLine(c, i, active, width = process.stdout.columns || 80) {
+  const MIN_HINT = 12;   // below this a hint is noise, not help
+  const head = `  ${active ? "❯" : " "} ${i + 1} - ${c.label}`;
+  const room = width - 1 - head.length - 2;   // 2 for the gap before the hint
+  let hint = c.hint ?? "";
+  if (hint.length > room) hint = room >= MIN_HINT ? `${hint.slice(0, room - 1)}…` : "";
+
+  const marker = active ? `${CYAN}❯${RESET}` : " ";
+  const num = active ? `${CYAN}${i + 1}${RESET}` : `${i + 1}`;
+  const label = active ? `${BOLD}${c.label}${RESET}` : c.label;
+  return `  ${marker} ${num} - ${label}${hint ? `  ${DIM}${hint}${RESET}` : ""}`;
+}
+
+/**
+ * Single choice. `choices` is [{value, label, hint}]; the first is the default.
+ *
+ * Two interfaces over one list, because people reach for both. Arrow keys work when the
+ * terminal gives us raw mode — the list renders a `❯` on the active row and redraws in
+ * place. Typing a number works the same way at the same time, which is the contract
+ * Cookiecutter's numbered prompts established for exactly this kind of scaffolding tool.
+ *
+ * Without raw mode it degrades to that numbered prompt alone, and there it **re-asks on
+ * bad input instead of taking the default**. Quietly defaulting is worse than asking twice:
+ * the user believes they chose.
+ */
 export async function choose(question, choices, { fallback = null } = {}) {
   const preset = fallback ?? choices[0].value;
   if (!isInteractive()) return preset;
-  say(`  ${question}`);
-  choices.forEach((c, i) => {
-    const mark = c.value === preset ? `${CYAN}▸${RESET}` : " ";
-    say(`   ${mark} ${i + 1}. ${c.label}${c.hint ? `  ${DIM}${c.hint}${RESET}` : ""}`);
+
+  const start = Math.max(0, choices.findIndex((c) => c.value === preset));
+  return driver.raw()
+    ? selectWithKeys(question, choices, start)
+    : selectByNumber(question, choices, start);
+}
+
+function selectWithKeys(question, choices, start) {
+  // The line-mode interface holds stdin; raw keypresses and a readline interface on the
+  // same stream fight over it. Hand stdin back first, and let the next text() rebuild it.
+  driver.close();
+
+  const out = driver.output();
+  const input = driver.input();
+  const write = (s) => out.write(s + "\n");
+  let index = start;
+
+  const header = `  ${question} ${DIM}(↑↓ or 1-${choices.length}, enter to confirm)${RESET}`;
+  const draw = () => choices.forEach((c, i) =>
+    write(optionLine(c, i, i === index, out.columns || 80)));
+  const erase = (lines) => {
+    rawReadline.moveCursor(out, 0, -lines);
+    rawReadline.clearScreenDown(out);
+  };
+  write(header);
+  draw();
+
+  return new Promise((resolve) => {
+    rawReadline.emitKeypressEvents(input);
+    const wasRaw = input.isRaw;
+    input.setRawMode(true);
+    input.resume();
+
+    const done = (value) => {
+      input.off("keypress", onKey);
+      input.setRawMode(Boolean(wasRaw));
+      input.pause();
+      // Collapse the whole widget — header included — to the one line worth keeping in
+      // the scrollback, so the finished transcript reads as a list of answers.
+      erase(choices.length + 1);
+      write(`  ${question}: ${CYAN}${choices[index].label}${RESET}`);
+      resolve(value);
+    };
+
+    const onKey = (str, key) => {
+      const action = keyAction(key, str, index, choices.length);
+      if (action.type === "move") {
+        index = action.index;
+        erase(choices.length);
+        draw();
+      } else if (action.type === "accept") {
+        done(choices[index].value);
+      } else if (action.type === "abort") {
+        // Restore the terminal before leaving. A raw-mode process that dies without doing
+        // this leaves the shell with no echo, which looks like the machine has hung.
+        input.off("keypress", onKey);
+        input.setRawMode(Boolean(wasRaw));
+        input.pause();
+        write("\n  Cancelled.");
+        process.exit(130);
+      }
+    };
+    input.on("keypress", onKey);
   });
-  const raw = (await io().question(`  ${DIM}1-${choices.length}, enter for default${RESET}: `)).trim();
-  if (!raw) return preset;
-  const n = Number.parseInt(raw, 10);
-  if (Number.isNaN(n) || n < 1 || n > choices.length) {
-    warn("Not one of the options — keeping the default.");
-    return preset;
+}
+
+async function selectByNumber(question, choices, start) {
+  say(`  ${question}`);
+  choices.forEach((c, i) => say(optionLine(c, i, i === start)));
+  for (;;) {
+    const raw = (await io().question(
+      `  ${DIM}Choose from 1-${choices.length} [${start + 1}]${RESET}: `,
+    )).trim();
+    if (!raw) return choices[start].value;
+    const n = Number.parseInt(raw, 10);
+    if (Number.isInteger(n) && n >= 1 && n <= choices.length) return choices[n - 1].value;
+    warn(`Not one of 1-${choices.length}. Try again, or press enter for ${choices[start].label}.`);
   }
-  return choices[n - 1].value;
 }
 
 export async function confirm(question, { fallback = true } = {}) {

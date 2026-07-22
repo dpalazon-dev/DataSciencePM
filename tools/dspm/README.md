@@ -31,6 +31,29 @@ non-interactive caller can answer the same questions. `--model` is one of `crisp
   <the tree>             parsed from project-structure.md, not defined here
 ```
 
+## Choosing from a list
+
+Two interfaces over the same list, because people reach for both:
+
+```
+  Process model (↑↓ or 1-4, enter to confirm)
+  ❯ 1 - CRISP-DM      the default; start here unless you have a reason not to
+    2 - CRISP-ML(Q)   adds a QA layer; for real robustness or regulatory risk
+```
+
+Arrow keys move the selection when the terminal offers raw mode. Typing the number works at
+the same time, which is the contract [Cookiecutter](https://github.com/cookiecutter/cookiecutter)
+established for this kind of scaffolding tool — its `read_user_choice` renders `1 - option`,
+defaults to the first, and re-asks until the answer is valid. Without raw mode dspm degrades
+to exactly that numbered prompt.
+
+Two rules regardless of which interface is in use. **An invalid answer is re-asked, never
+turned into the default** — quietly selecting something the user did not pick is worse than
+asking twice, because they leave believing they chose. And **an option is never allowed to
+wrap**: the redraw moves the cursor up by the number of options, so a wrapped line would
+desynchronise the list from the second keypress on. Hints are trimmed to fit, and dropped
+entirely when the terminal is too narrow for a readable one.
+
 ## Four decisions worth knowing
 
 **The block in `CLAUDE.md` is a router, not a dump.** Pasting six guides would cost roughly

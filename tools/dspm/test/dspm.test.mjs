@@ -9,11 +9,13 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, writeFile, mkdir, rm } from "node:fs/promises";
+import { mkdtemp, readFile, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
+import { PassThrough } from "node:stream";
 import path from "node:path";
 
 import * as ask from "../src/ask.js";
+import { optionLine } from "../src/ask.js";
 import * as router from "../src/router.js";
 import * as project from "../src/project.js";
 import init from "../src/commands/init.js";
@@ -35,6 +37,92 @@ function scripted(answers) {
     close: () => {},
   });
 }
+
+test("arrow keys move the selection instead of leaking into the answer", () => {
+  const total = 4;
+  assert.deepEqual(ask.keyAction({ name: "down" }, undefined, 0, total), { type: "move", index: 1 });
+  assert.deepEqual(ask.keyAction({ name: "up" }, undefined, 0, total), { type: "move", index: 3 },
+    "up from the first option wraps to the last");
+  assert.deepEqual(ask.keyAction({ name: "down" }, undefined, 3, total), { type: "move", index: 0 });
+  assert.deepEqual(ask.keyAction({ name: "home" }, undefined, 2, total), { type: "move", index: 0 });
+  assert.deepEqual(ask.keyAction({ name: "end" }, undefined, 0, total), { type: "move", index: 3 });
+  assert.equal(ask.keyAction({ name: "return" }, undefined, 2, total).type, "accept");
+  assert.equal(ask.keyAction({ name: "c", ctrl: true }, undefined, 0, total).type, "abort");
+});
+
+test("typing a number selects it; out of range is ignored, never obeyed", () => {
+  assert.deepEqual(ask.keyAction({ name: "3" }, "3", 0, 4), { type: "move", index: 2 });
+  assert.equal(ask.keyAction({ name: "9" }, "9", 0, 4).type, "noop", "9 of 4 must not select");
+  assert.equal(ask.keyAction({ name: "x" }, "x", 1, 4).type, "noop");
+  // A bare escape must not abort: terminals send it as the head of sequences we do not parse.
+  assert.equal(ask.keyAction({ name: "escape" }, "\x1b", 1, 4).type, "noop");
+});
+
+test("a bad number is re-asked, not silently turned into the default", async () => {
+  const answers = ["banana", "99", "", "2"];
+  const asked = [];
+  const restore = ask.setDriver({
+    interactive: () => true,
+    raw: () => false,                       // force the numbered path
+    ask: async (p) => { asked.push(p); return answers.shift() ?? ""; },
+    close: () => {},
+  });
+  try {
+    const choices = [{ value: "a", label: "A" }, { value: "b", label: "B" }];
+    // "banana" and "99" are rejected; the third answer is empty, which takes the default.
+    assert.equal(await ask.choose("Pick", choices), "a");
+    assert.equal(asked.length, 3, "invalid input must be re-asked, not accepted");
+  } finally { restore(); }
+});
+
+test("an option never wraps, whatever the terminal width", () => {
+  const strip = (s) => s.replace(/\x1b\[[0-9;]*m/g, "");
+  const choice = {
+    value: "crisp-dm", label: "CRISP-DM",
+    hint: "the default; start here unless you have a specific reason not to",
+  };
+  for (const width of [40, 60, 80, 120]) {
+    const line = strip(optionLine(choice, 0, true, width));
+    assert.ok(line.length < width, `width ${width}: line is ${line.length} columns and would wrap`);
+    assert.match(line, /CRISP-DM/, "the label must survive; only the hint may be trimmed");
+  }
+  // Too narrow for a readable hint: drop it rather than emit a useless stub like "the …".
+  const narrow = strip(optionLine(choice, 0, true, 24));
+  assert.equal(narrow.includes("…"), false, `kept an unreadable hint fragment: ${narrow}`);
+  assert.match(narrow, /CRISP-DM/);
+});
+
+test("driving the list with arrow keys resolves the option it lands on", async () => {
+  const input = new PassThrough();
+  input.setRawMode = () => {};
+  input.isTTY = true;
+  const written = [];
+  const output = Object.assign(new PassThrough(), { columns: 100 });
+  output.write = (s) => { written.push(s); return true; };
+
+  const restore = ask.setDriver({
+    interactive: () => true,
+    raw: () => true,
+    input: () => input,
+    output: () => output,
+    close: () => {},
+  });
+  try {
+    const choices = [
+      { value: "a", label: "A" }, { value: "b", label: "B" },
+      { value: "c", label: "C" }, { value: "d", label: "D" },
+    ];
+    const pending = ask.choose("Pick", choices);
+    // down, down, up  ->  index 1;  then enter
+    await new Promise((r) => setImmediate(r));
+    input.write("\x1b[B"); input.write("\x1b[B"); input.write("\x1b[A");
+    input.write("\r");
+    assert.equal(await pending, "b");
+  } finally { restore(); }
+
+  const final = written.at(-1);
+  assert.match(final, /Pick: .*B/, "the collapsed line must name the chosen option");
+});
 
 test("the folder tree comes from project-structure.md, not from the tool", async () => {
   const dirs = parseTree(await guide("project-structure.md")).map((d) => d.path);
