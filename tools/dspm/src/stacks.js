@@ -63,9 +63,26 @@ export const STACKS = [
   },
   {
     value: "serving",
-    label: "Serving and experiment tracking",
-    hint: "putting a model behind an interface and knowing which run produced it",
+    label: "Shipping a model you built",
+    hint: "your own model behind an interface, and knowing which run produced it",
     python: ["pandas", "numpy", "scikit-learn", "mlflow", "fastapi", "uvicorn", "pydantic"],
+  },
+  {
+    /**
+     * MLOps is a different job from serving, not a bigger version of it. Someone shipping
+     * their own model needs a registry and a web framework; someone running models as a
+     * practice needs orchestration, drift detection and schema validation for models they
+     * did not build. ai-assisted-delivery.md describes exactly that work — validating that
+     * incoming data matches the schema established at training time, watching for
+     * distribution shift, automating the training pipeline so retraining can be triggered,
+     * and versioning every model and dataset so a prediction traces back to what produced it.
+     */
+    value: "mlops",
+    label: "Running models in production",
+    hint: "pipelines, monitoring, drift and retraining — models you may not have built",
+    python: ["pandas", "mlflow", "evidently", "pandera", "prefect", "fastapi", "uvicorn"],
+    note: "ai-assisted-delivery.md#operating-a-model-in-production. Prefect stands in for whichever "
+      + "orchestrator you run; project-structure.md names Airflow, AWS Glue and Azure Data Factory.",
   },
   {
     value: "minimal",

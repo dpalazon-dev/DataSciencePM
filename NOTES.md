@@ -784,7 +784,39 @@ derivado del corpus**, y el comentario lo dice en vez de disfrazarlo.
   **intacto byte a byte** y se reporta para pegar a mano. Y si hay pyproject, no se crea
   `requirements.txt`: una sola fuente de verdad.
 
-**Tests:** `node --test "tools/dspm/test/*.test.mjs"`, **106 casos** en 8 ficheros. Cubren lo que puede fallar de verdad —
+**Tests:** 106 casos en esa fase.
+
+### 🧾 Dos hallazgos al probar el configurador en terminal (2026-07-22)
+
+**1. Faltaba el rol de MLOps.** Añadido como noveno stack — uno más de los 5-8 que pidió el
+usuario, y se justifica: **MLOps no es «serving pero más grande», es otro trabajo**. Quien
+despliega su propio modelo necesita registro y un framework web; quien opera modelos como
+práctica necesita orquestación, detección de deriva y validación de esquema **de modelos que
+no construyó**. Anclado en `ai-assisted-delivery.md#operating-a-model-in-production`, que
+describe exactamente ese trabajo. `serving` se renombró a «Shipping a model you built» para
+que la diferencia se lea en la propia opción.
+
+**2. «No me ha preguntado por el framework o metodología».** El usuario aprobaba las
+derivaciones pero echó en falta que se le preguntara. **No era desacuerdo de diseño: era un
+fallo de la pantalla**, y tenía dos causas concretas:
+
+- **Las seis filas iban numeradas y solo cuatro se podían cambiar.** `Baseline` y
+  `Scaffolding` son consecuencias de otras respuestas, no elecciones. Numerarlas era una
+  oferta que el menú de override no honraba. Ahora llevan `·` en vez de número.
+- **Nada decía que fueran decisiones tomadas por él.** La pantalla se titulaba «What I would
+  set up» y se leía como un anuncio. Ahora: **«Decisions I made for you»**, con dos líneas
+  explícitas — que no se preguntó por método ni layout, y que las filas numeradas son suyas
+  de cambiar.
+
+**La lección, que vale más que el arreglo:** derivar en vez de preguntar es correcto, pero
+**una decisión tomada en tu nombre tiene que llegar etiquetada como tal**, o es
+indistinguible de una decisión tomada a tus espaldas. La afordancia estaba; la señal, no.
+
+Además `withScript` admite ahora un array por etiqueta, para responder distinto en llamadas
+sucesivas — lo necesitaba el bucle de la pantalla de revisión, que pregunta «¿crear?» una vez
+para entrar al menú y otra al salir.
+
+**Tests:** `node --test "tools/dspm/test/*.test.mjs"`, **108 casos** en 8 ficheros. Cubren lo que puede fallar de verdad —
 que el scaffold siga coincidiendo con la guía, que re-ejecutar no apile bloques ni se coma
 las notas, que la entrevista mapee bien. `ask.js` tiene una **costura de driver** porque
 falsear un TTY sobre un pipe no es fiel: readline entra en modo terminal y se traga toda la

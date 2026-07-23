@@ -57,14 +57,28 @@ export async function withScript(answers, body) {
       // re-asks when an answer is not valid. Together that is an infinite loop: the test
       // does not hang, it exhausts the heap and dies with a V8 stack trace naming nothing.
       // Better to say which answer the tool kept refusing.
+      used.add(hit[0]);
+
+      // An array answers successive asks of the same question differently, which is what a
+      // loop needs: the review screen asks "create this?" once to send you into the override
+      // menu and again after you have changed something. A scalar keeps its old behaviour of
+      // answering the same way every time.
       const times = asked.filter((a) => a === label).length;
+      if (Array.isArray(hit[1])) {
+        if (times > hit[1].length) {
+          throw new Error(
+            `"${label}" was asked ${times} times but only ${hit[1].length} answers were scripted.`,
+          );
+        }
+        return hit[1][times - 1];
+      }
+
       if (times > 4) {
         throw new Error(
           `"${label}" was asked ${times} times and answered ${JSON.stringify(hit[1])} each time.\n`
           + "  The tool is rejecting that answer and re-asking — it is not one of the options.",
         );
       }
-      used.add(hit[0]);
       return hit[1];
     },
     close: () => {},

@@ -45,7 +45,8 @@ Options for init
 Overrides for what init would otherwise derive
   --model, --framework, --template, --target, --language
   --stack <id>          analysis | classical-ml | deep-learning | nlp-llm | forecasting
-                        | data-engineering | serving | minimal — by role, not by library
+                        | data-engineering | serving | mlops | minimal
+                        by role, not by library
 Options for phase
   --reason <text>       why the phase moved; recorded in project.md
 Options for find, read and deep

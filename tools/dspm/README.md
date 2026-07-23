@@ -40,15 +40,24 @@ question not asked. Asking your language with a `pyproject.toml` in front of you
 looking.
 
 **It asks what only you know** — who is working on this, where the data is, whether anything
-about it is sensitive, what has to exist at the end, what it replaces, how much time there
-is. All in your words, and a test fails if any of them names a methodology or a framework.
+about it is sensitive, what has to exist at the end, what it replaces, how it gets delivered. All in your words, and a test fails if any of them names a methodology or a framework.
 The questions adapt: asking a lone practitioner who else has to agree the work succeeded is
 how a tool announces it was not written for them.
+
+**It asks what kind of work this is, not which library you want.** Nobody sits down needing
+scikit-learn; they sit down doing analysis, or fitting a forecast, or running models other
+people built. Nine sets, one per role — and if the project already declares its dependencies,
+the missing ones are *added* to what is there rather than the file being refused or replaced.
+Pins, ordering and comments survive, and `scikit_learn>=1.3` is recognised as scikit-learn
+rather than duplicated.
 
 **It derives the rest, with reasons.**
 
 ```
-What I would set up
+Decisions I made for you
+  Nothing was asked about method or layout; these follow from your answers.
+  Numbered rows are yours to change before anything is written.
+
    1  Process model  TDSP
                      production-bound and multi-role, which is the case TDSP was written for
    2  Coordination   Data Driven Scrum
@@ -56,12 +65,13 @@ What I would set up
                      do not pretend otherwise
    3  Layout         TDSP
    4  Delivers       An API service
-   5  Baseline       the manual process it replaces
-   6  Scaffolding    only what is missing — 14 files are already here
+   ·  Baseline       the manual process it replaces
+   ·  Scaffolding    only what is missing — 14 files are already here
 ```
 
-Every line carries the sentence that justifies it, and where a guide settles the question the
-sentence cites it. That is not decoration: a configurator that cannot say why it chose
+Only the numbered rows are choices — the rest are consequences, and numbering them would be
+an offer the override menu could not honour. Every line carries the sentence that justifies
+it, and where a guide settles the question the sentence cites it. That is not decoration: a configurator that cannot say why it chose
 something is indistinguishable from one that guessed, and you would have no way to tell.
 Anything you disagree with is numbered and changeable before a single file is written.
 
@@ -129,7 +139,7 @@ those are the ones its `CLAUDE.md` cites and its team reviewed, and answering fr
 copy would quote text the project does not have.
 
 Headless, the situation is given by flag and the derivation runs exactly as it would
-interactively: `--team`, `--data`, `--sensitivity`, `--deliverable`, `--replaces`, `--horizon`.
+interactively: `--team`, `--data`, `--sensitivity`, `--deliverable`, `--replaces`, `--delivery`.
 
 `--model`, `--framework`, `--template`, `--target`, `--language` and `--stack` are
 **overrides**, not answers: passing one means "I know what you would have derived, and I want

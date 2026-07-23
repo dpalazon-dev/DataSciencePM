@@ -122,7 +122,13 @@ export async function run({ flags, defaultName, root }) {
   return { ...answers, situation, derived, detected };
 }
 
-const row = (label, value, why) => ({ label, value, why });
+/**
+ * `key` marks a row the user may overrule. Rows without one are consequences rather than
+ * choices — the baseline follows from what the work replaces, the scaffolding scope from
+ * what is already in the directory — and numbering them implied an offer that the override
+ * menu did not honour.
+ */
+const row = (label, value, why, key = null) => ({ label, value, why, key });
 
 function detectedRows(detected) {
   if (!detected) return [];
@@ -141,13 +147,13 @@ function detectedRows(detected) {
   return rows;
 }
 
-function derivedRows(answers) {
+export function derivedRows(answers) {
   const d = answers.derived;
   return [
-    row("Process model", labelOf(MODELS, answers.model), d.model.why),
-    row("Coordination", labelOf(FRAMEWORKS, answers.framework), d.framework.why),
-    row("Layout", labelOf(TEMPLATES, answers.template), d.template.why),
-    row("Delivers", labelOf(TARGETS, answers.target), d.target.why),
+    row("Process model", labelOf(MODELS, answers.model), d.model.why, "model"),
+    row("Coordination", labelOf(FRAMEWORKS, answers.framework), d.framework.why, "framework"),
+    row("Layout", labelOf(TEMPLATES, answers.template), d.template.why, "template"),
+    row("Delivers", labelOf(TARGETS, answers.target), d.target.why, "target"),
     row("Baseline", d.baseline.value, d.baseline.why),
     row("Scaffolding", d.scope.value === "additive" ? "only what is missing" : "the whole layout", d.scope.why),
   ];
@@ -161,13 +167,23 @@ function show(answers, root) {
     for (const r of det) ask.say(`  ${dim(r.label.padEnd(w))}  ${bold(r.value)}  ${dim(r.why)}`);
   }
 
-  ask.title("What I would set up");
+  ask.title("Decisions I made for you");
+  // Said outright, because the first version of this screen read as an announcement and a
+  // reader came away thinking the tool never asked about methodology at all. It did decide
+  // it — that is the point of a configurator — but a decision taken on your behalf has to
+  // arrive labelled as one, or it is indistinguishable from a decision taken behind your back.
+  ask.note("  Nothing was asked about method or layout; these follow from your answers.");
+  ask.note("  Numbered rows are yours to change before anything is written.");
+  ask.say("");
+
   const rows = derivedRows(answers);
   const w = Math.max(...rows.map((r) => r.label.length));
-  rows.forEach((r, i) => {
-    ask.say(`  ${dim(String(i + 1).padStart(2))}  ${dim(r.label.padEnd(w))}  ${bold(r.value)}`);
+  let n = 0;
+  for (const r of rows) {
+    const marker = r.key ? accent(String(++n).padStart(2)) : dim(" ·");
+    ask.say(`  ${marker}  ${dim(r.label.padEnd(w))}  ${bold(r.value)}`);
     ask.say(`      ${" ".repeat(w)}  ${dim(r.why)}`);
-  });
+  }
 
   const docs = answers.derived.documents;
   if (docs.length) {
@@ -214,11 +230,13 @@ export async function review(answers, root) {
     if (next === "create") return true;
     if (next === "cancel") return false;
 
-    const rows = derivedRows(answers);
+    // Driven off the rows themselves rather than off OVERRIDABLE's ordering, which only
+    // worked while the changeable rows happened to be the first four.
+    const changeable = derivedRows(answers).filter((r) => r.key);
     const pick = await ask.choose("Change which one?",
-      OVERRIDABLE.map((k, i) => ({ value: k, label: rows[i].label, hint: `now: ${rows[i].value}` })));
+      changeable.map((r) => ({ value: r.key, label: r.label, hint: `now: ${r.value}` })));
 
-    answers[pick] = await ask.choose(rows[OVERRIDABLE.indexOf(pick)].label, OPTIONS[pick]);
+    answers[pick] = await ask.choose(changeable.find((r) => r.key === pick).label, OPTIONS[pick]);
     // An overridden value is the user's, so the derivation's reasoning no longer applies.
     answers.derived[pick] = { value: answers[pick], why: "you chose this", cite: null };
   }

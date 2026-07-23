@@ -16,6 +16,10 @@ import path from "node:path";
 import { detect } from "../src/detect.js";
 import { derive, OVERRIDABLE } from "../src/derive.js";
 import { QUESTIONS, CHARTER } from "../src/situation.js";
+import { derivedRows } from "../src/interview.js";
+import { withScript } from "./helpers.mjs";
+import init from "../src/commands/init.js";
+import * as project from "../src/project.js";
 import { read } from "../src/search.js";
 import { GUIDE_IDS } from "../src/guides.js";
 
@@ -184,4 +188,47 @@ test("questions a situation makes hollow are not asked", () => {
   assert.ok(asked(team).includes("stakeholders"));
   // What you will measure is worth asking whoever you are.
   for (const s of [solo, team]) assert.ok(asked(s).includes("value"));
+});
+
+test("only a row you can actually change is numbered", () => {
+  // The first version numbered all six rows while the override menu offered four. Numbering
+  // a row is an offer, and Baseline and Scaffolding are consequences of other answers rather
+  // than choices — there is nothing to pick.
+  const rows = derivedRows({
+    model: "crisp-dm", framework: "none", template: "cookiecutter", target: "report",
+    derived: derive(situation()),
+  });
+  const keyed = rows.filter((r) => r.key).map((r) => r.key);
+  assert.deepEqual(keyed, OVERRIDABLE, "the numbered rows must be exactly the changeable ones");
+  for (const r of rows.filter((r) => !r.key)) {
+    assert.ok(["Baseline", "Scaffolding"].includes(r.label), `${r.label} is unnumbered — is it a choice?`);
+  }
+});
+
+test("the review screen says these were decided for you", async () => {
+  // A reader came away from the old screen thinking the tool never asked about methodology.
+  // It did decide it — that is what a configurator does — but a decision taken on someone's
+  // behalf has to arrive labelled as one.
+  const root = await sandbox();
+  const said = [];
+  const realErr = process.stderr.write.bind(process.stderr);
+  process.stderr.write = (s) => { said.push(s); return true; };
+  try {
+    await withScript({
+      "Project name": "Screen",
+      // Two answers: send it into the override menu once, then create.
+      "Create this in": ["2", "1"],
+      "Change which one?": "2",   // Coordination
+      "Coordination": "3",        // Kanban
+    }, async () => init(root, {}));
+  } finally { process.stderr.write = realErr; }
+
+  const screen = said.join("").replace(/\[[0-9;]*m/g, "");
+  assert.match(screen, /Decisions I made for you/);
+  assert.match(screen, /Nothing was asked about method or layout/);
+  assert.match(screen, /yours to change/);
+
+  const state = await project.load(root);
+  assert.equal(state.framework, "kanban", "the override has to reach the saved state");
+  await rm(root, { recursive: true, force: true });
 });

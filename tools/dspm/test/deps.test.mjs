@@ -110,7 +110,17 @@ test("every stack is a role, and every one of them can run the tests", () => {
     assert.doesNotMatch(stack.label, /scikit|pytorch|tensorflow|pandas/i,
       `"${stack.label}" names a library, not a role`);
   }
-  assert.ok(STACKS.length >= 5 && STACKS.length <= 8, "enough to be a real choice, few enough to read");
+  // Nine: the eight roles plus MLOps, which is a different job from shipping your own model
+  // rather than a bigger version of it — orchestration and drift for models you did not build.
+  assert.ok(STACKS.length >= 5 && STACKS.length <= 9, "enough to be a real choice, few enough to read");
+  const ids = STACKS.map((s) => s.value);
+  assert.ok(ids.includes("mlops"));
+  const mlops = packagesFor("mlops", "python");
+  for (const p of ["mlflow", "evidently", "prefect"]) {
+    assert.ok(mlops.includes(p), `running models in production needs ${p}`);
+  }
+  assert.ok(!packagesFor("serving", "python").includes("prefect"),
+    "shipping one model does not need an orchestrator");
 });
 
 test("R gets R packages, and a set with no R equivalent says so by falling back", () => {
