@@ -14,9 +14,23 @@
 import path from "node:path";
 import * as ask from "../ask.js";
 import * as project from "../project.js";
-import { accent, bold, dim, emitData, resolveFormat, sym } from "../ui.js";
+import { PALETTE, bold, canvasWidth, dim, emitData, ink, resolveFormat, sym, wrap } from "../ui.js";
+import { panel } from "../art.js";
 import { resolveSource, loadGuides } from "../guides.js";
 import { phaseBrief } from "../search.js";
+
+/**
+ * One artefact, wrapped under its own bullet.
+ *
+ * These are whole sentences out of phases.md — "a situation assessment: resources,
+ * requirements, risks and contingencies, a cost-benefit view, and the ethical exposure" — so
+ * a bullet is routinely two or three lines, and the continuation has to sit under the text
+ * rather than under the dot or the list stops looking like a list.
+ */
+const bullet = (text) => {
+  const [head = "", ...rest] = wrap(text, canvasWidth() - 6);
+  return [`  ${ink(PALETTE.spring)(sym("bullet"))} ${head}`, ...rest.map((l) => `    ${l}`)];
+};
 
 export default async function checklist(name, target, flags) {
   const root = path.resolve(target ?? ".");
@@ -43,13 +57,19 @@ export default async function checklist(name, target, flags) {
     return 1;
   }
 
+  // The closing criterion is boxed and everything else is not, because that is the ranking:
+  // the artefacts are what the phase does, the criterion is what ends it, and a phase nobody
+  // can call finished is the drift phases.md is about.
   emitData(brief, format, (b) => [
-    `${bold(b.phase)}  ${dim(b.cite)}`,
+    `  ${bold(b.phase)}  ${dim(b.cite)}`,
     "",
     ...(b.produces.length
-      ? ["It produces:", ...b.produces.map((p) => `  ${dim(sym("bullet"))} ${p}`), ""]
+      ? [`  ${dim("It produces:")}`, ...b.produces.flatMap(bullet), ""]
       : []),
-    `${accent("Done when:")} ${b.doneWhen ?? "the guide states no closing criterion."}`,
+    ...panel(
+      wrap(b.doneWhen ?? "the guide states no closing criterion.", canvasWidth() - 8),
+      { title: "Done when" },
+    ),
   ]);
 
   if (state) ask.note(`  Current phase of ${state.name}. Move on with \`dspm phase <name>\`.`);

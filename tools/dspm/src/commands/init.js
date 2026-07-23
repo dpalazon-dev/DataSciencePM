@@ -24,8 +24,9 @@ import * as scaffold from "../scaffold.js";
 import * as interview from "../interview.js";
 import { QUESTIONS } from "../situation.js";
 import * as skill from "../skill.js";
-import { guidesVersion } from "../version.js";
-import { shortPath } from "../ui.js";
+import { guidesVersion, VERSION } from "../version.js";
+import { PALETTE, bold, dim, ink, shortPath, sym } from "../ui.js";
+import { badge, panel } from "../art.js";
 import { resolveSource, loadGuides, parseRouting, phasesFor, MODELS, FRAMEWORKS } from "../guides.js";
 import { TEMPLATES, treeFor, codeDirFor, templateLabel } from "../templates.js";
 import { STACKS } from "../stacks.js";
@@ -64,8 +65,8 @@ export default async function init(target, flags) {
   validate("target", flags.target, interview.TARGETS);
   for (const q of QUESTIONS) validate(q.flag, flags[q.flag], q.options);
 
-  ask.title("dspm init");
-  ask.note(`  Scaffolding ${shortPath(root)}`);
+  ask.banner({ version: VERSION, tagline: "data science project scaffolding" });
+  ask.title("dspm init", `Scaffolding ${shortPath(root)}`);
 
   const source = await resolveSource({ guidesPath: flags.guides });
   if (source.kind === "local") {
@@ -163,14 +164,28 @@ export default async function init(target, flags) {
     unchanged: "CLAUDE.md router block already current",
   }[what]);
 
+  // The configuration, boxed, because this is the one screen someone scrolls back to a week
+  // later. A sentence — "CRISP-DM + Data-Driven Scrum on the Cookiecutter layout, starting in
+  // Business Understanding" — says the same five facts, and every one of them has to be
+  // parsed out of a clause. A panel is five facts in five places.
   ask.title("Done");
-  ask.say(`  ${project.modelLabel(answers.model)}`
-    + `${answers.framework !== "none" ? ` + ${project.frameworkLabel(answers.framework)}` : ""}`
-    + ` on the ${templateLabel(answers.template)} layout, starting in ${state.phase}.`);
+  const summary = [
+    ["Process", project.modelLabel(answers.model)],
+    ...(answers.framework !== "none" ? [["Coordination", project.frameworkLabel(answers.framework)]] : []),
+    ["Layout", templateLabel(answers.template)],
+    ["Stack", answers.stack],
+    ["Phase", `${ink(PALETTE.spring)(sym("stepHere"))} ${state.phase}`],
+  ];
+  const w = Math.max(...summary.map(([label]) => label.length));
+  ask.show(panel(
+    summary.map(([label, value]) => `${dim(label.padEnd(w))}   ${bold(value)}`),
+    { title: `${badge("ready", PALETTE.mint)} ${answers.name}`, color: PALETTE.mint },
+  ));
+
   if (!interactive) {
     ask.warn("Charter written as a template: a non-interactive run cannot invent its answers.");
     ask.under("Fill Docs/Project/Charter.md before starting data work.");
   }
-  ask.say(`  Next: \`dspm phase "${phases[1] ?? phases[0]}"\` when this one closes.`);
+  ask.say(`\n  Next: ${ink(PALETTE.spring)(`dspm phase "${phases[1] ?? phases[0]}"`)} ${dim("when this one closes.")}`);
   return 0;
 }

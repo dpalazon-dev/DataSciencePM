@@ -18,7 +18,8 @@
 
 import path from "node:path";
 import * as ask from "../ask.js";
-import { accent, bold, sym } from "../ui.js";
+import { PALETTE, dim, ink, sym } from "../ui.js";
+import { badge, rail } from "../art.js";
 import * as project from "../project.js";
 import * as router from "../router.js";
 import * as skill from "../skill.js";
@@ -36,14 +37,13 @@ export default async function phase(name, target, flags) {
   }
 
   if (!name) {
-    ask.title(`${state.name} — ${state.phase}`);
-    // Same marker the choice list uses. One vocabulary across the tool: a reader who
-    // learned what ❯ means while picking a process model should not have to learn it twice.
-    state.phases.forEach((p, i) => {
-      const here = p === state.phase;
-      ask.say(`  ${here ? accent(sym("pointer")) : " "} ${i + 1} - ${here ? bold(p) : p}`);
-    });
-    ask.note(`\n  Move with: dspm phase "${state.phases[state.phases.indexOf(state.phase) + 1] ?? state.phases[0]}"`);
+    const at = state.phases.indexOf(state.phase);
+    ask.title(state.name, `${at + 1} of ${state.phases.length} — ${state.phase}`);
+    // Drawn as a rail rather than listed. The question behind `dspm phase` is "how far along
+    // is this", and a numbered list makes you count to answer it; three marker shapes on a
+    // connected line answer it before it is asked.
+    ask.show(rail(state.phases, { current: at }));
+    ask.note(`\n  Move with: dspm phase "${state.phases[at + 1] ?? state.phases[0]}"`);
     return 0;
   }
 
@@ -111,9 +111,15 @@ export default async function phase(name, target, flags) {
     phase: match,
   });
 
-  ask.title(`${previous} ${sym("arrow")} ${match}`);
+  // The arrow is coloured and the phases are not. A `dim()` here would end in the same SGR 22
+  // that ends bold, so dimming the phase we came from would switch the heading's weight off
+  // halfway through the line — the hazard ui.js's closing codes exist to avoid.
+  ask.title(`${previous} ${ink(PALETTE.spring)(sym("arrow"))} ${match}`);
+  // A loop back is the case phases.md warns about, so it is coloured as the exception it is
+  // rather than reported in the same ink as moving on.
+  ask.say(`  ${badge(decision, decision === "proceed" ? PALETTE.mint : PALETTE.amber)}`
+    + `  ${dim("phases.md: every phase ends in a decision.")}`);
   ask.ok("project.md, CLAUDE.md and the skill updated");
-  ask.under(`phases.md: every phase ends in a decision — recorded here as "${decision}".`);
   if (reason === "unrecorded") {
     ask.warn("No reason recorded — pass --reason, or run this on a terminal so it can ask.");
   } else {

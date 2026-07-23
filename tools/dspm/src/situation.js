@@ -15,6 +15,18 @@
  *   intent, constraint and context.
  * - **They adapt.** Asking a lone practitioner who else has to agree the work succeeded is
  *   the kind of question that teaches someone the tool was not written for them.
+ *
+ * Each carries a `brief`, which is what the question is framed with on screen. Two fields,
+ * and the split is the point:
+ *
+ * - `objective` — **what this answer decides.** Every one of these is checkable against
+ *   derive.js, and it has to stay that way: a question that claims to decide something it
+ *   does not is worse than one that explains nothing, because it can be believed.
+ * - `about` — **what the question means**, for the reader who is not sure their case fits it.
+ *   Where the guides settle the matter this quotes them, for the same reason derive.js does.
+ *
+ * `example` is one concrete answer. Not the most likely answer — a plausible one, specific
+ * enough to be worth reading, since an example that reads as a placeholder teaches nothing.
  */
 
 /** Who is doing the work. The single most load-bearing answer: it decides coordination. */
@@ -129,30 +141,125 @@ export const CHARTER = [
     id: "request", ask: "What has been asked for?",
     hint: "In the words it was asked in. Often a solution rather than a problem.",
     when: (s) => s.team !== "solo",
+    brief: {
+      skip: "Enter leaves it as a TODO in the charter.",
+      objective: "Opens the charter — the one document project-structure.md says never to skip.",
+      about: "In the words it was asked in, not tidied up. What arrives is usually a solution "
+        + "rather than the problem behind it, and the gap between the two is the most useful "
+        + "thing on the page.",
+      example: "\"build us a churn model\"",
+    },
   },
   {
     id: "need", ask: "What is actually needed?",
     hint: "If that is genuinely the same thing, say so — it usually is not.",
     when: () => true,
+    brief: {
+      skip: "Enter leaves it as a TODO in the charter.",
+      objective: "The problem behind the request, and what the exit report will be read against.",
+      about: "If it is genuinely the same thing as what was asked for, say so — it usually is "
+        + "not, and noticing that here is cheaper than noticing it after a model exists.",
+      example: "to know which accounts to call this month",
+    },
   },
   {
     id: "stakeholders", ask: "Who has to agree this worked?",
     hint: "Everyone affected, not just whoever asked. An ignored one can stop the project.",
     when: (s) => s.team !== "solo",
+    brief: {
+      skip: "Enter leaves it as a TODO in the charter.",
+      objective: "Records who signs the work off, in the charter.",
+      about: "Everyone affected, not only whoever asked. A stakeholder nobody consulted can "
+        + "stop a project that is otherwise finished.",
+      example: "the retention lead, and legal for the data use",
+    },
   },
   {
     id: "value", ask: "How will you know it worked?",
     hint: "A number you could check in three months. 'Hours saved per analyst per week', not 'better insight'.",
     when: () => true,
+    brief: {
+      skip: "Enter leaves it as a TODO in the charter.",
+      objective: "The success criterion. `dspm check` reports the project incomplete without "
+        + "one, and `dspm deep` puts it in front of a judge.",
+      about: "A number you could check in three months. practices.md: \"time savings per user "
+        + "and session\" is a KPI; \"improve retention\" is not.",
+      example: "4 hours saved per analyst per week",
+    },
   },
 ];
 
-/** The situational questions in order, with the flag that answers each headlessly. */
+/**
+ * The situational questions in order, with the flag that answers each headlessly.
+ *
+ * Order is not arbitrary and the briefs depend on it: team comes first because it is the most
+ * load-bearing answer of the six, and delivery comes last because its brief refers to a
+ * framework the reader has by then been told twice they may not get.
+ */
 export const QUESTIONS = [
-  { id: "team", ask: "Who is working on this?", options: TEAM, flag: "team" },
-  { id: "data", ask: "Where is the data?", options: DATA, flag: "data" },
-  { id: "sensitivity", ask: "Anything sensitive about it?", options: SENSITIVITY, flag: "sensitivity" },
-  { id: "deliverable", ask: "What has to exist at the end?", options: DELIVERABLE, flag: "deliverable" },
-  { id: "replaces", ask: "What does it replace?", options: REPLACES, flag: "replaces" },
-  { id: "delivery", ask: "How does this get delivered?", options: DELIVERY, flag: "delivery" },
+  {
+    id: "team", ask: "Who is working on this?", options: TEAM, flag: "team",
+    brief: {
+      objective: "Decides the coordination framework, and rules the TDSP process model out "
+        + "for one person.",
+      about: "A framework coordinates people, so alone you get none. methodology.md is blunt "
+        + "about the other half: TDSP \"is a poor fit for a lone data scientist or a project "
+        + "with no production goal\".",
+      example: "two analysts and an engineer, none of them full-time",
+    },
+  },
+  {
+    id: "data", ask: "Where is the data?", options: DATA, flag: "data",
+    brief: {
+      objective: "Decides whether a data dictionary is owed, and what the first phase is "
+        + "really spent on.",
+      about: "Availability decides which use cases are implementable at all. Data you have to "
+        + "go and get needs its provenance recorded as you get it — and pulling from "
+        + "production usually waits on permissions rather than on code.",
+      example: "a warehouse table I can query but not export",
+    },
+  },
+  {
+    id: "sensitivity", ask: "Anything sensitive about it?", options: SENSITIVITY, flag: "sensitivity",
+    brief: {
+      objective: "Decides the process model — a regulated domain gets CRISP-ML(Q) — and which "
+        + "documents the project owes.",
+      about: "Governance, not folders. Personal data obliges a data dictionary; a regulated "
+        + "domain also obliges a model card, because behaviour across groups has to be "
+        + "written down rather than discovered.",
+      example: "customer records with names and postcodes",
+    },
+  },
+  {
+    id: "deliverable", ask: "What has to exist at the end?", options: DELIVERABLE, flag: "deliverable",
+    brief: {
+      objective: "Decides what gets scaffolded for deployment, and — with the team size — "
+        + "whether the layout is TDSP's.",
+      about: "Anything still running after you stop looking at it is production-bound: a "
+        + "pipeline, an interface, a dataset whose schema others depend on, a model another "
+        + "team operates. Those get a runbook and a pinned runtime; an answer does not.",
+      example: "a nightly table the finance dashboard reads",
+    },
+  },
+  {
+    id: "replaces", ask: "What does it replace?", options: REPLACES, flag: "replaces",
+    brief: {
+      objective: "Hands you the baseline, which practices.md requires and which almost nobody "
+        + "fills in when asked for it directly.",
+      about: "A non-ML baseline both communicates impact and tests whether the problem is even "
+        + "formulated correctly. \"Nothing\" is rarely true: if no process exists, somebody is "
+        + "still deciding, and that judgement is the thing to beat.",
+      example: "an analyst filtering a spreadsheet every Monday",
+    },
+  },
+  {
+    id: "delivery", ask: "How does this get delivered?", options: DELIVERY, flag: "delivery",
+    brief: {
+      objective: "Decides the coordination framework, by the test the guides actually name.",
+      about: "methodology.md: agility is not automatically the right answer. The test is "
+        + "whether you deliver continuously or very frequently — if not, take specific agile "
+        + "practices rather than a whole framework.",
+      example: "one report, signed off by compliance before it counts",
+    },
+  },
 ];

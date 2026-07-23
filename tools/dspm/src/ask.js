@@ -12,7 +12,8 @@
 
 import * as readline from "node:readline/promises";
 import * as rawReadline from "node:readline";
-import { accent, bold, dim, line, sym, warning } from "./ui.js";
+import { PALETTE, bold, canvasWidth, dim, ink, line, sym, width, wrap } from "./ui.js";
+import { banner as drawBanner, card, heading } from "./art.js";
 
 export const isInteractive = () => driver.interactive();
 
@@ -65,19 +66,67 @@ const io = () => ({ question: driver.ask });
 export const closeInput = () => driver.close();
 
 export const say = (s = "") => line(s);
-export const title = (s) => say(`\n${bold(s)}`);
-export const note = (s) => say(dim(s));
-export const ok = (s) => say(`  ${accent(sym("tick"))} ${s}`);
-export const warn = (s) => say(`  ${warning(sym("bang"))} ${s}`);
-/** A line that hangs off the one above it, the way a shell shows a continuation. */
-export const under = (s) => say(`  ${dim(sym("branch"))} ${dim(s)}`);
+/** Anything from art.js, which returns lines rather than writing them. */
+export const show = (lines) => { for (const l of lines) line(l); };
 
-/** Free text. `fallback` is what a non-interactive run gets. */
-export async function text(question, { fallback = "", hint = "" } = {}) {
+/**
+ * A section heading, and — where a command asks for it — the wordmark above the first one.
+ *
+ * `title` keeps its one-string signature because two dozen call sites use it; what changed is
+ * that a heading is now drawn rather than merely bolded. The `note` is the sentence that used
+ * to follow as a separate `note()` call at most call sites, folded in so the two cannot drift
+ * apart on the screen.
+ */
+export const title = (s, note = "") => show(heading(s, { note }));
+export const banner = (opts) => show(drawBanner(opts));
+export const note = (s) => say(dim(s));
+
+/**
+ * A marked line, wrapped with a hanging indent.
+ *
+ * Every status line in this tool is a marker and a sentence, and the sentences grew: "Routing
+ * lives in the .claude/skills/data-science-pm/ skill, so it costs nothing until asked" is
+ * ninety columns. Wrapped at the terminal's edge it restarted under the tick, where the second
+ * line read as a second item; wrapped here it lands under the first line's text, where it
+ * reads as the same one continuing.
+ */
+const marked = (marker, text, tone = (s) => s) => {
+  const gap = 3 + width(marker);
+  const [head = "", ...rest] = wrap(text, canvasWidth() - gap);
+  say(`  ${marker} ${tone(head)}`);
+  for (const l of rest) say(`${" ".repeat(gap)}${tone(l)}`);
+};
+
+export const ok = (s) => marked(ink(PALETTE.mint)(sym("tick")), s);
+export const warn = (s) => marked(ink(PALETTE.amber)(sym("bang")), s);
+export const fail = (s) => marked(ink(PALETTE.rose)(sym("cross")), s);
+/** A line that hangs off the one above it, the way a shell shows a continuation. */
+export const under = (s) => marked(dim(sym("branch")), s, dim);
+
+/**
+ * Free text. `fallback` is what a non-interactive run gets.
+ *
+ * `brief` frames the question in a box; without one it degrades to the hint line it used to
+ * print, which is what the prompts that are not captures — "change which one?" — still want.
+ */
+export async function text(question, { fallback = "", hint = "", brief = null } = {}) {
   if (!isInteractive()) return fallback;
-  if (hint) note(`  ${hint}`);
+  if (brief) {
+    // The action is generated rather than authored, because it describes the keys and the
+    // keys depend on what happens to nothing: a default to accept, or a TODO left behind.
+    show(card(question, {
+      ...brief,
+      action: `Type one line. ${fallback ? `Enter keeps "${fallback}".` : brief.skip ?? "Enter skips it."}`,
+    }));
+  } else {
+    for (const l of wrap(hint, canvasWidth() - 4)) note(`  ${l}`);
+  }
   const shown = fallback ? ` ${dim(`(${fallback})`)}` : "";
-  const answer = (await io().question(`  ${question}${shown}: `, question)).trim();
+  // The same pointer the choice list puts on its active row. One vocabulary across the tool:
+  // wherever it appears, it means "this is the line you are answering".
+  const answer = (await io().question(
+    `  ${ink(PALETTE.spring)(sym("pointer"))} ${question}${shown}: `, question,
+  )).trim();
   return answer || fallback;
 }
 
@@ -120,8 +169,10 @@ export function optionLine(c, i, active, width = process.stderr.columns || 80) {
   let hint = c.hint ?? "";
   if (hint.length > room) hint = room >= MIN_HINT ? `${hint.slice(0, room - 1)}…` : "";
 
-  const marker = active ? accent(sym("pointer")) : " ";
-  const num = active ? accent(i + 1) : `${i + 1}`;
+  // The active row is marked three ways — pointer, colour, weight — because a terminal may
+  // drop any one of them: no colour on a pipe, no pointer glyph on a legacy console.
+  const marker = active ? ink(PALETTE.spring)(sym("pointer")) : " ";
+  const num = active ? ink(PALETTE.spring)(i + 1) : dim(i + 1);
   const label = active ? bold(c.label) : c.label;
   return `  ${marker} ${num} - ${label}${hint ? `  ${dim(hint)}` : ""}`;
 }
@@ -138,17 +189,29 @@ export function optionLine(c, i, active, width = process.stderr.columns || 80) {
  * bad input instead of taking the default**. Quietly defaulting is worse than asking twice:
  * the user believes they chose.
  */
-export async function choose(question, choices, { fallback = null } = {}) {
+export async function choose(question, choices, { fallback = null, brief = null } = {}) {
   const preset = fallback ?? choices[0].value;
   if (!isInteractive()) return preset;
 
   const start = Math.max(0, choices.findIndex((c) => c.value === preset));
   return driver.raw()
-    ? selectWithKeys(question, choices, start)
-    : selectByNumber(question, choices, start);
+    ? selectWithKeys(question, choices, start, brief)
+    : selectByNumber(question, choices, start, brief);
 }
 
-function selectWithKeys(question, choices, start) {
+/**
+ * What is written above the options: the framed question, or the one-line header.
+ *
+ * Both are returned as an array because the erase arithmetic below counts lines, and a header
+ * that is sometimes one line and sometimes seven is exactly the kind of thing the redraw got
+ * wrong the last time it was written by hand.
+ */
+function askedWith(question, brief, action) {
+  return brief ? card(question, { ...brief, action })
+    : [`  ${bold(question)} ${dim(action)}`];
+}
+
+function selectWithKeys(question, choices, start, brief) {
   // The line-mode interface holds stdin; raw keypresses and a readline interface on the
   // same stream fight over it. Hand stdin back first, and let the next text() rebuild it.
   driver.close();
@@ -158,14 +221,15 @@ function selectWithKeys(question, choices, start) {
   const write = (s) => out.write(s + "\n");
   let index = start;
 
-  const header = `  ${question} ${dim(`(${sym("updown")} or 1-${choices.length}, enter to confirm)`)}`;
+  const head = askedWith(question, brief,
+    `Choose one of the ${choices.length} below. ${sym("updown")} or 1-${choices.length}, enter to confirm.`);
   const draw = () => choices.forEach((c, i) =>
     write(optionLine(c, i, i === index, out.columns || 80)));
   const erase = (lines) => {
     rawReadline.moveCursor(out, 0, -lines);
     rawReadline.clearScreenDown(out);
   };
-  write(header);
+  head.forEach(write);
   draw();
 
   return new Promise((resolve) => {
@@ -180,8 +244,13 @@ function selectWithKeys(question, choices, start) {
       input.pause();
       // Collapse the whole widget — header included — to the one line worth keeping in
       // the scrollback, so the finished transcript reads as a list of answers.
-      erase(choices.length + 1);
-      write(`  ${question}: ${accent(choices[index].label)}`);
+      // The whole widget goes — frame included. A box is worth six lines while the question
+      // is open and worth none once it is answered, and a transcript of a dozen answered
+      // questions each still wearing its frame is unreadable in a way none of them is alone.
+      erase(choices.length + head.length);
+      // The answered form of the question, in the shape ok() uses for everything else, so a
+      // finished interview reads as one column of ticks rather than as two kinds of line.
+      write(`  ${ink(PALETTE.mint)(sym("tick"))} ${dim(`${question}:`)} ${bold(choices[index].label)}`);
       resolve(value);
     };
 
@@ -207,8 +276,11 @@ function selectWithKeys(question, choices, start) {
   });
 }
 
-async function selectByNumber(question, choices, start) {
-  say(`  ${question}`);
+async function selectByNumber(question, choices, start, brief) {
+  // No raw mode means nothing can be erased or redrawn, so the frame stays in the scrollback
+  // rather than collapsing. That is the right trade the other way round too: a terminal this
+  // limited is also the one least likely to have shown the guides to its reader.
+  show(askedWith(question, brief, `Type a number 1-${choices.length}, or enter for the default.`));
   choices.forEach((c, i) => say(optionLine(c, i, i === start)));
   for (;;) {
     const raw = (await io().question(
@@ -224,7 +296,8 @@ async function selectByNumber(question, choices, start) {
 export async function confirm(question, { fallback = true } = {}) {
   if (!isInteractive()) return fallback;
   const raw = (await io().question(
-    `  ${question} ${dim(fallback ? "(Y/n)" : "(y/N)")}: `, question,
+    `  ${ink(PALETTE.spring)(sym("pointer"))} ${question} ${dim(fallback ? "(Y/n)" : "(y/N)")}: `,
+    question,
   )).trim().toLowerCase();
   if (!raw) return fallback;
   return raw.startsWith("y");

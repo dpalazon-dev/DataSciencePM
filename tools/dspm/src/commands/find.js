@@ -12,7 +12,8 @@
  */
 
 import * as ask from "../ask.js";
-import { accent, bold, dim, emitData, resolveFormat } from "../ui.js";
+import { PALETTE, accent, bold, canvasWidth, dim, emitData, ink, resolveFormat, wrap } from "../ui.js";
+import { quote } from "../art.js";
 import { resolveSource, loadGuides } from "../guides.js";
 import { find as search } from "../search.js";
 
@@ -36,11 +37,15 @@ export default async function find(query, target, flags) {
     return 0;
   }
 
+  // A result is a heading, the citation to quote it by, and the passage — in that order, and
+  // visibly one block. The passage sits behind a gutter and is wrapped by us: left to the
+  // terminal it would wrap back to column zero, and three results would run together into one
+  // grey paragraph with the citations floating loose above it.
   emitData(results, format, (rows) =>
-    rows.flatMap((r) => [
-      `${accent(r.cite)}`,
-      `  ${bold(r.heading)}`,
-      `  ${dim(r.snippet)}`,
+    rows.flatMap((r, i) => [
+      `${ink(PALETTE.spring)(`${i + 1}`.padStart(2))} ${bold(r.heading)}`,
+      `   ${accent(r.cite)}`,
+      ...quote(wrap(r.snippet, canvasWidth() - 8).map(dim), { indent: "   " }),
       "",
     ]).slice(0, -1));
   return 0;

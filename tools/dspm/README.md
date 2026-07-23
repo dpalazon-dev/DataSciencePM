@@ -229,8 +229,10 @@ fills it, and `check` goes quiet.
 
 ## How it looks, and when it doesn't
 
-Every visual decision is in [`src/ui.js`](src/ui.js); nothing else writes an escape
-sequence. Three rules, none of which a web idiom has an answer for:
+Two files hold every visual decision, split by capability versus composition:
+[`src/ui.js`](src/ui.js) answers what the terminal can do — colour, glyphs, width, streams —
+and [`src/art.js`](src/art.js) answers what we draw with it. No command writes an escape
+sequence itself. Four rules, none of which a web idiom has an answer for:
 
 **Colour only when something can render it.** `dspm init > setup.log`, a CI job, an agent
 capturing stdout — all get plain bytes. Colour there is corruption, not decoration, and
@@ -247,21 +249,109 @@ trusting it to draw `√` instead is the same bet with extra steps.
 **Width is unknown and changes while running.** Long paths are shortened by us, since
 nothing wraps them gracefully on our behalf: relative to the working directory when that is
 shorter, `~` for the home directory, and the middle elided last, keeping both ends because
-the start says where and the end says what.
+the start says where and the end says what. Prose is wrapped by us too, with a hanging
+indent — left to the terminal, the second line of a status message restarts at column zero,
+under the tick, where it reads as a second message.
 
-The palette is 16-colour ANSI with semantic roles — accent, success, warning, danger — and
-the accent is cyan rather than the orange a web palette would reach for, because 16-colour
-ANSI has no orange and cyan stays legible on dark and light terminal themes alike.
+**Colour is not one capability but four.** A 24-bit gradient, the 256-colour cube, the
+sixteen ANSI names and no colour at all are four different terminals, and the same design has
+to survive all of them. So nothing names an ANSI code except at the bottom of `ui.js`: a
+colour is a hex value, and `ink()`/`paper()` degrade it — truecolor verbatim, the 6×6×6 cube
+(or the 24-step grey ramp for near-greys) at 256, nearest-of-sixteen below that, nothing at
+all when colour is off. `colorDepth()` reports which, and `FORCE_COLOR` overrides it in both
+directions: `FORCE_COLOR=1` on a truecolor terminal pins the output to what a CI log viewer
+or a screenshot will actually reproduce.
+
+The palette is one cool-to-warm hue sweep — cyan `spring` to violet `iris`, with `mint`,
+`amber` and `rose` for success, warning and danger. Mid-range lightness throughout, because
+a terminal theme may be light or dark and nobody tells us which.
+
+### The wordmark is a real bitmap
+
+There is no SVG in a terminal: it has no image model, and the escape sequences that do inline
+images (sixel, kitty, iTerm) are supported by a minority of emulators and by none of the ones
+this tool most often runs in. What *is* universal is a cell holding `▀` with independent
+foreground and background colours — two pixels per cell, arbitrary colour each, which is a
+bitmap display and is how `chafa` puts photographs in terminals.
+
+So `DSPM` is a hand-set 20×5 bitmap in `art.js`, rendered four ways depending on what the
+terminal turns out to have: a cyan→violet gradient across the letterforms at truecolor, the
+same gradient quantised at 256, the accent alone at sixteen, and the bare letterforms with no
+colour at all. Where the console cannot draw a half-block, the *renderer* changes rather than
+the glyph — five rows of `#` instead of three rows of half-blocks, because substituting `#`
+for `▀` cell by cell would silently halve the letters' height. And none of it is drawn when
+stderr is not a terminal, or when the terminal is too narrow to hold it: decoration in a log
+file is noise.
+
+### The components
+
+`art.js` exports lines, never writes them, so a panel containing a rail is two calls and a
+concatenation — and so a component can be measured in a test without capturing a stream.
+
+| | |
+|---|---|
+| `banner` | the wordmark, the tagline and the version |
+| `heading` | a coloured bar, a title, and a rule to the margin; what separates `init`'s phases |
+| `panel` | a box; the configuration `init` ends with, and `checklist`'s closing criterion |
+| `badge` | a filled chip — `2 errors`, `ready` — bracketed as `[2 errors]` without colour |
+| `rail` | the phases as `●─◉─○`, so "how far along is this" is answered by the shape |
+| `bar` | a proportion, always printed beside the count it draws |
+| `quote` | a passage behind a gutter, which is what `find` returns |
+| `card` | the frame around one question — see below |
+
+## How a question is framed
+
+Every question the interview captures something with is framed, and the frame is split in
+two because the two halves are for two different readers:
+
+```
+  ╭─ Who is working on this? ──────────────────────────────────────────────╮
+  │ Choose one of the 3 below.        │ A framework coordinates people, so │
+  │ ↑↓ or 1-3, enter to confirm.      │ alone you get none. methodology.md │
+  │                                   │ is blunt about the other half:     │
+  │ Decides the coordination          │ TDSP "is a poor fit for a lone     │
+  │ framework, and rules the TDSP     │ data scientist or a project with   │
+  │ process model out for one person. │ no production goal".               │
+  │                                   │                                    │
+  │                                   │ e.g. two analysts and an engineer, │
+  │                                   │ none of them full-time             │
+  ╰────────────────────────────────────────────────────────────────────────╯
+  ❯ 1 - Just me  one person, start to finish
+    2 - Two or three of us  everyone does a bit of everything
+    3 - A team with distinct roles  engineers, analysts, someone who owns it
+```
+
+**Left is about this moment**: the keys to press, and what the answer will decide. **Right is
+about the subject**, for the reader who is not sure their case fits the question — a
+medium-short description and one concrete example. Somebody who already knows the question
+reads the left column and stops; somebody who does not has the rest. Merged into a single
+paragraph, both of them read everything.
+
+Three rules keep the frames honest, and they are enforced in the test suite:
+
+- **`objective` says what the answer decides, and it has to be true.** Every one is checkable
+  against `derive.js`. A question that claims to decide something it does not is worse than
+  one that explains nothing, because it can be believed.
+- **The action line is generated, never written.** It describes the keys, and the keys depend
+  on the terminal: the same question is answered with arrows on one and a typed number on
+  another, and a hand-written "press ↑↓" would be wrong on the second.
+- **The example is an answer, not a restatement.** Specific enough to be worth the two lines;
+  an example that reads as a placeholder teaches nothing.
+
+Below 72 columns the two blocks will not fit side by side, so the divider turns from a
+vertical rule into a horizontal one and the right block moves underneath. It changes shape
+rather than disappearing, because the divider is the part that says these are two kinds of
+thing.
+
+Confirming an answer erases the whole widget — frame included — and leaves one line: `✓ Who
+is working on this: Just me`. A box is worth nine lines while the question is open and none
+once it is answered, and a dozen answered questions each still wearing its frame is
+unreadable in a way that none of them is alone. (Without raw mode nothing can be erased, so
+there the frames stay in the scrollback.)
 
 ## Choosing from a list
 
-Two interfaces over the same list, because people reach for both:
-
-```
-  Process model (↑↓ or 1-4, enter to confirm)
-  ❯ 1 - CRISP-DM      the default; start here unless you have a reason not to
-    2 - CRISP-ML(Q)   adds a QA layer; for real robustness or regulatory risk
-```
+Two interfaces over the same list, because people reach for both.
 
 Arrow keys move the selection when the terminal offers raw mode. Typing the number works at
 the same time, which is the contract [Cookiecutter](https://github.com/cookiecutter/cookiecutter)
@@ -272,9 +362,10 @@ to exactly that numbered prompt.
 Two rules regardless of which interface is in use. **An invalid answer is re-asked, never
 turned into the default** — quietly selecting something the user did not pick is worse than
 asking twice, because they leave believing they chose. And **an option is never allowed to
-wrap**: the redraw moves the cursor up by the number of options, so a wrapped line would
-desynchronise the list from the second keypress on. Hints are trimmed to fit, and dropped
-entirely when the terminal is too narrow for a readable one.
+wrap**: the redraw moves the cursor up by a counted number of lines — the options, plus the
+frame when the widget is collapsed — so a wrapped line would desynchronise the list from the
+second keypress on. Hints are trimmed to fit, and dropped entirely when the terminal is too
+narrow for a readable one.
 
 ## Streams
 

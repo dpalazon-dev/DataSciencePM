@@ -19,7 +19,7 @@
 import path from "node:path";
 import { readdir, readFile } from "node:fs/promises";
 import * as project from "../project.js";
-import { accent, bold, dim, emitData, resolveFormat, sym } from "../ui.js";
+import { PALETTE, accent, bold, canvasWidth, dim, emitData, ink, resolveFormat, sym, wrap } from "../ui.js";
 import { resolveSource, loadGuides } from "../guides.js";
 import { buildBrief } from "../deep.js";
 
@@ -61,28 +61,47 @@ export default async function deep(target, flags) {
   return 0;
 }
 
+/**
+ * A labelled value: on one line where it fits, and as a labelled block where it does not.
+ *
+ * Everything in a brief is somebody's prose — a success criterion, a hypothesis, the guide's
+ * own rubric — so every line here is a candidate for wrapping. Hanging the continuation under
+ * a label as long as "Success criteria — Kill criterion" leaves a ragged column that reads as
+ * neither one thing nor two; dropping to a block the moment it does not fit keeps the labels
+ * scannable down the left and the prose in one shape.
+ */
+const field = (label, text, { indent = "    ", tone = (s) => s } = {}) => {
+  const head = `${indent}${dim(`${label}:`)}`;
+  if (indent.length + label.length + 2 + text.length <= canvasWidth()) return [`${head} ${tone(text)}`];
+  const gap = " ".repeat(indent.length + 2);
+  return [head, ...wrap(text, canvasWidth() - gap.length).map((l) => `${gap}${tone(l)}`)];
+};
+
 function render(brief) {
+  const n = brief.items.length;
+  const w = canvasWidth();
+  const preamble = "dspm asks a question here; it does not answer one. Read each item against "
+    + "its own criterion below and report what you find — that is the deliverable, not this text.";
   const lines = [
-    bold(`Judging brief — ${brief.items.length} item${brief.items.length === 1 ? "" : "s"} for an agent to evaluate.`),
-    dim("dspm asks a question here; it does not answer one. Read each item against its own"),
-    dim("criterion below and report what you find — that is the deliverable, not this text."),
+    `  ${bold("Judging brief")} ${dim(`— ${n} item${n === 1 ? "" : "s"} for an agent to evaluate.`)}`,
+    ...wrap(preamble, w - 2).map((l) => `  ${dim(l)}`),
     "",
   ];
 
   for (const item of brief.items) {
     const exists = item.source.exists !== false;
-    lines.push(`${accent(sym("bullet"))} ${bold(item.subject)}  ${dim(`(${item.source.file}${exists ? "" : " — not written yet"})`)}`);
+    lines.push(`  ${ink(PALETTE.spring)(sym("bullet"))} ${bold(item.subject)}`
+      + `  ${dim(`(${item.source.file}${exists ? "" : " — not written yet"})`)}`);
     for (const f of Object.values(item.fields)) {
-      const shown = f.text ?? "(nothing recorded)";
-      lines.push(`    ${dim(`${f.label}:`)} ${f.present ? shown : dim(shown)}`);
+      lines.push(...field(f.label, f.text ?? "(nothing recorded)", { tone: f.present ? undefined : dim }));
     }
     lines.push(`    ${dim(sym("branch"))} ${accent(item.criterion.cite)}`);
-    lines.push(`      ${dim(item.criterion.text)}`);
-    lines.push(`    ${dim("Judge:")} ${item.judge}`);
-    lines.push(`    ${dim("Fails like:")} ${item.failing_example}`);
+    lines.push(...wrap(item.criterion.text, w - 6).map((l) => `      ${dim(l)}`));
+    lines.push(...field("Judge", item.judge));
+    lines.push(...field("Fails like", item.failing_example));
     lines.push("");
   }
 
-  lines.push(dim(brief.disclaimer));
+  lines.push(...wrap(brief.disclaimer, w - 2).map((l) => `  ${dim(l)}`));
   return lines;
 }

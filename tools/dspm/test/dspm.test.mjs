@@ -201,6 +201,45 @@ test("driving the list with arrow keys resolves the option it lands on", async (
   assert.match(final, /Pick: .*B/, "the collapsed line must name the chosen option");
 });
 
+test("an answered question collapses exactly the lines it drew, frame included", async () => {
+  // The arithmetic that has been wrong before, and now has a variable to be wrong about: a
+  // framed question writes seven lines above the options instead of one. Move up by too few
+  // and the frame is left stranded above the answer; by too many and the erase eats the line
+  // before it — the section heading, or the previous answer.
+  const input = new PassThrough();
+  input.setRawMode = () => {};
+  input.isTTY = true;
+  const written = [];
+  const output = Object.assign(new PassThrough(), { columns: 100 });
+  output.write = (s) => { written.push(s); return true; };
+
+  const restore = ask.setDriver({
+    interactive: () => true, raw: () => true,
+    input: () => input, output: () => output, close: () => {},
+  });
+  try {
+    const pending = ask.choose("Pick", [{ value: "a", label: "A" }, { value: "b", label: "B" }], {
+      brief: {
+        objective: "Decides nothing at all; this is a test.",
+        about: "A description long enough to wrap onto a second line inside the right column.",
+        example: "an example",
+      },
+    });
+    await new Promise((r) => setImmediate(r));
+    input.write("\r");
+    await pending;
+  } finally { restore(); }
+
+  // Everything the widget wrote is a line; readline's cursor moves are the bare escapes.
+  const up = written.map((s) => /^\x1b\[(\d+)A$/.exec(s)).filter(Boolean).at(-1);
+  assert.ok(up, "confirming an answer has to erase the widget");
+  const before = written.slice(0, written.findIndex((s) => s === up.input));
+  const drawn = before.filter((s) => s.endsWith("\n")).length;
+  assert.equal(Number(up[1]), drawn,
+    `drew ${drawn} lines and moved up ${up[1]} — the frame and the options must both go`);
+  assert.ok(drawn > 3, "the frame should have been drawn at all");
+});
+
 const allGuides = async () => Object.fromEntries(await Promise.all(
   [...GUIDE_IDS, "README"].map(async (id) => [`${id}.md`, await guide(`${id}.md`)]),
 ));

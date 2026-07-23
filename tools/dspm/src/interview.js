@@ -27,7 +27,37 @@ import { STACKS } from "./stacks.js";
 import { CHARTER, QUESTIONS } from "./situation.js";
 import { derive, OVERRIDABLE } from "./derive.js";
 import { detect } from "./detect.js";
-import { accent, bold, dim, sym } from "./ui.js";
+import { PALETTE, bold, canvasWidth, dim, ink, sym, truncate, wrap } from "./ui.js";
+
+/**
+ * The framing for the questions that are asked here rather than in situation.js.
+ *
+ * Same contract as the briefs there: `objective` states what the answer decides and has to
+ * stay checkable against the code that consumes it, `about` explains the question itself, and
+ * the example is one concrete answer rather than a placeholder.
+ */
+const BRIEFS = {
+  name: {
+    objective: "Names the project in CLAUDE.md, in the charter and in project.md.",
+    about: "Defaults to the folder name, which is usually right. Change it when the folder is "
+      + "an abbreviation nobody outside the team would recognise.",
+    example: "Churn Model 2026",
+  },
+  language: {
+    objective: "Decides which dependency file gets written — requirements.txt, DESCRIPTION, "
+      + "or neither.",
+    about: "Asked only when the directory does not already answer it: a project with a "
+      + "pyproject.toml in it has said this already, and detection wins over a question.",
+    example: "Python, with the extraction in SQL",
+  },
+  stack: {
+    objective: "Decides which packages that dependency file starts with, and nothing else.",
+    about: "By role rather than by library. Nobody sits down needing scikit-learn; they sit "
+      + "down doing analysis, or forecasting, or building a pipeline — and the libraries "
+      + "follow from that.",
+    example: "predicting which accounts churn, from one table",
+  },
+};
 
 /** project-structure.md: "Python, R and SQL for analysis". */
 export const LANGUAGES = [
@@ -51,10 +81,8 @@ const OPTIONS = { model: MODELS, framework: FRAMEWORKS, template: TEMPLATES, tar
 const labelOf = (list, value) => list.find((x) => x.value === value)?.label ?? value;
 
 const SECTIONS = 2;
-const section = (n, title, why) => {
-  ask.title(`${accent(`${n}/${SECTIONS}`)}  ${title}`);
-  if (why) ask.note(`  ${why}`);
-};
+const section = (n, title, why) =>
+  ask.title(`${ink(PALETTE.spring)(`${n}/${SECTIONS}`)}  ${title}`, why);
 
 const chooseByFlag = (flags, id, options) => {
   const given = flags[id];
@@ -84,35 +112,44 @@ export async function run({ flags, defaultName, root }) {
   const situation = {};
 
   if (interactive) {
-    answers.name = await ask.text("Project name", { fallback: answers.name });
+    answers.name = await ask.text("Project name", { fallback: answers.name, brief: BRIEFS.name });
   }
 
   for (const q of QUESTIONS) {
     situation[q.id] = chooseByFlag(flags, q.flag, q.options)
-      ?? (interactive ? await ask.choose(q.ask, q.options) : q.options[0].value);
+      ?? (interactive ? await ask.choose(q.ask, q.options, { brief: q.brief }) : q.options[0].value);
   }
 
   // The charter questions come after the situation because the situation decides which of
   // them are worth asking: who else has to agree is a hollow question for one person.
   if (interactive) {
-    ask.note(`  ${sym("branch")} enter skips a question and leaves it as a TODO in the charter`);
     for (const q of CHARTER) {
-      if (q.when(situation)) answers[q.id] = await ask.text(q.ask, { hint: q.hint });
+      if (q.when(situation)) answers[q.id] = await ask.text(q.ask, { hint: q.hint, brief: q.brief });
     }
   }
 
   // ---- 2 · what the directory says ---------------------------------------------------
   const derived = derive(situation, detected);
 
+  // The header is drawn only when there is something under it. Both questions here are
+  // answerable from the directory or from a flag, so on a project that already declares its
+  // language and its libraries this section has nothing to ask — and a "2/2" over an empty
+  // stretch of screen is worse than no numbering at all, which is what "1/2" alone was.
+  const known = (id, options, detectedValue) => chooseByFlag(flags, id, options) ?? detectedValue;
+  if (interactive && (known("language", LANGUAGES, detected?.language?.value) == null
+    || known("stack", STACKS, detected?.stack?.value) == null)) {
+    section(2, "How you work", "Asked only where the directory could not answer it.");
+  }
+
   answers.language = chooseByFlag(flags, "language", LANGUAGES)
     ?? detected?.language?.value
-    ?? (interactive ? await ask.choose("Primary language", LANGUAGES) : "python");
+    ?? (interactive ? await ask.choose("Primary language", LANGUAGES, { brief: BRIEFS.language }) : "python");
     // Asked by role rather than by library: nobody sits down needing scikit-learn, they sit
   // down doing analysis or building a pipeline. Detection still wins when the project has
   // already declared what it uses.
   answers.stack = chooseByFlag(flags, "stack", STACKS)
     ?? detected?.stack?.value
-    ?? (interactive ? await ask.choose("What kind of work is this?", STACKS) : "minimal");
+    ?? (interactive ? await ask.choose("What kind of work is this?", STACKS, { brief: BRIEFS.stack }) : "minimal");
 
   for (const key of OVERRIDABLE) {
     answers[key] = chooseByFlag(flags, key, OPTIONS[key]) ?? derived[key].value;
@@ -164,7 +201,9 @@ function show(answers, root) {
   if (det.length) {
     ask.title("What I found here");
     const w = Math.max(...det.map((r) => r.label.length));
-    for (const r of det) ask.say(`  ${dim(r.label.padEnd(w))}  ${bold(r.value)}  ${dim(r.why)}`);
+    for (const r of det) {
+      ask.say(`  ${dim(r.label.padEnd(w))}  ${bold(r.value)}  ${dim(truncate(r.why, canvasWidth() - w - 6 - r.value.length))}`);
+    }
   }
 
   ask.title("Decisions I made for you");
@@ -178,11 +217,15 @@ function show(answers, root) {
 
   const rows = derivedRows(answers);
   const w = Math.max(...rows.map((r) => r.label.length));
+  // The reasoning is wrapped rather than left to the terminal, which would break it at the
+  // physical edge and restart it at column zero — under the row number, where it reads as a
+  // new row rather than as the second line of this one.
+  const indent = `      ${" ".repeat(w)}  `;
   let n = 0;
   for (const r of rows) {
-    const marker = r.key ? accent(String(++n).padStart(2)) : dim(" ·");
+    const marker = r.key ? ink(PALETTE.spring)(String(++n).padStart(2)) : dim(` ${sym("bullet")}`);
     ask.say(`  ${marker}  ${dim(r.label.padEnd(w))}  ${bold(r.value)}`);
-    ask.say(`      ${" ".repeat(w)}  ${dim(r.why)}`);
+    for (const l of wrap(r.why, canvasWidth() - indent.length)) ask.say(`${indent}${dim(l)}`);
   }
 
   const docs = answers.derived.documents;
@@ -196,7 +239,12 @@ function show(answers, root) {
   if (w2) {
     ask.say("");
     ask.warn(`Where this usually goes wrong: ${w2.value}`);
-    ask.under(w2.why);
+    // Only the first line hangs off the branch marker; a marker repeated down the left of a
+    // wrapped sentence reads as three separate notes rather than as one.
+    const hang = " ".repeat(3 + sym("branch").length);
+    const [head, ...rest] = wrap(w2.why, canvasWidth() - hang.length);
+    if (head) ask.under(head);
+    for (const l of rest) ask.say(`${hang}${dim(l)}`);
   }
 
   const unanswered = CHARTER.filter((q) => q.when(answers.situation) && !answers[q.id]?.trim()).length;

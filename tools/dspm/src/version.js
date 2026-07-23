@@ -12,6 +12,16 @@
 import { createHash } from "node:crypto";
 import { GUIDE_IDS } from "./guides.js";
 
+/**
+ * The tool's own version, as distinct from the guides'.
+ *
+ * Stated here rather than read from package.json: an `import ... with { type: "json" }` still
+ * prints an experimental warning on Node 20, and a scaffolding tool that greets you with a
+ * Node warning has spent its first impression badly. It is asserted against package.json in
+ * the test suite, so the two cannot drift.
+ */
+export const VERSION = "0.1.0";
+
 const LENGTH = 12;   // enough to tell two guide sets apart; short enough to sit in a table
 
 /**

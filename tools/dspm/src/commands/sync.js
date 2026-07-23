@@ -21,8 +21,7 @@ export default async function sync(target, flags) {
   const root = path.resolve(target ?? ".");
   const state = await project.load(root);
 
-  ask.title("dspm sync");
-  ask.note(`  ${state.name} — ${project.modelLabel(state.model)}, phase ${state.phase}`);
+  ask.title("dspm sync", `${state.name} — ${project.modelLabel(state.model)}, phase ${state.phase}`);
 
   const source = await resolveSource({ guidesPath: flags.guides });
   if (source.kind === "remote") ask.warn(`No local clone — pulling guides from GitHub.`);

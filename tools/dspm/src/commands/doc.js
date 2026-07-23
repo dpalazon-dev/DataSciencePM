@@ -12,7 +12,7 @@
 
 import path from "node:path";
 import * as ask from "../ask.js";
-import { accent, bold, dim, emitData, resolveFormat, sym } from "../ui.js";
+import { PALETTE, bold, canvasWidth, dim, emitData, ink, resolveFormat, wrap } from "../ui.js";
 import { writeNew, exists } from "../scaffold.js";
 import { DOCS, DOC_TYPES } from "../docs.js";
 
@@ -24,10 +24,19 @@ export default async function doc(type, name, target, flags) {
 
   if (!type) {
     const list = DOC_TYPES.map((t) => ({ type: t, ...DOCS[t], render: undefined }));
+    const w = Math.max(...DOC_TYPES.map((t) => t.length));
     emitData(list, format, (rows) => [
-      "Documents dspm can start for you:",
+      `  ${bold("Documents dspm can start for you")}`,
       "",
-      ...rows.map((r) => `  ${accent(r.type.padEnd(16))} ${r.summary}`),
+      // Wrapped under the summary rather than under the type, so the left column stays a
+      // column of names — the thing you are choosing between — and nothing else.
+      ...rows.flatMap((r) => {
+        const [head = "", ...rest] = wrap(r.summary, canvasWidth() - w - 5);
+        return [
+          `  ${ink(PALETTE.spring)(r.type.padEnd(w))}  ${head}`,
+          ...rest.map((l) => `  ${" ".repeat(w)}  ${dim(l)}`),
+        ];
+      }),
       "",
       dim(`  dspm doc ${DOC_TYPES[0]} [name]`),
     ]);
