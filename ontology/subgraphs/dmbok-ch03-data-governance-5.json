@@ -1,0 +1,82 @@
+{
+  "doc_id": "dmbok-ch03-data-governance-5",
+  "source": "DAMA-DMBOK 2nd ed., ch. 3 Data Governance, §5",
+  "leaf_concepts": [
+    "Data Governance Metrics",
+    "Data Standards",
+    "Data Policy",
+    "Data Steward",
+    "Risk Management",
+    "Change Resistance",
+    "Policy Enforcement"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance Metrics"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Standards"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Policy"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Resistance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Policy Enforcement"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Governance Metrics",
+      "relation": "measures",
+      "tail": "Policy Enforcement"
+    },
+    {
+      "head": "Data Governance Metrics",
+      "relation": "measures",
+      "tail": "Risk Management"
+    },
+    {
+      "head": "Data Governance Metrics",
+      "relation": "counters",
+      "tail": "Change Resistance"
+    },
+    {
+      "head": "Policy Enforcement",
+      "relation": "verifies",
+      "tail": "Data Standards"
+    },
+    {
+      "head": "Policy Enforcement",
+      "relation": "verifies",
+      "tail": "Data Policy"
+    }
+  ]
+}

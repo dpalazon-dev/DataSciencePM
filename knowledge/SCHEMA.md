@@ -1,6 +1,6 @@
 # Knowledge store schema
 
-`knowledge/` holds **six guides**. They are the artefact `tools/dspm` installs into a new
+`knowledge/` holds **seven guides**. They are the artefact `tools/dspm` installs into a new
 data science project, and the artefact that project's `CLAUDE.md` references. This document
 is the contract they follow.
 
@@ -11,16 +11,18 @@ it. Not a browser of an encyclopedia.
 
 That single fact settles most of what follows:
 
-- **Length is a hard constraint, not a preference.** Six guides at 8,000 words each is
-  ~75k tokens. A project that references all of them has spent its context before any work
-  begins. Each guide targets **1,500–2,500 words** and is capped at 2,500.
+- **Length is a hard constraint, not a preference.** Seven guides at 8,000 words each is
+  ~88k tokens. A project that references all of them has spent its context before any work
+  begins. Each guide targets **1,500–2,500 words** and is capped at 2,500. The cap binds:
+  after the DAMA-DMBOK ingest every guide sits within 15 words of it, and further growth in
+  the graph now costs prose rather than adding it.
 - **The register is prescriptive.** Not "CRISP-DM has six phases" but "do not start data
   work until the business objective is written down and agreed". State what to do, what to
   produce, and when to stop.
 - **Each guide loads independently.** A project may reference one without the others, so a
   guide never assumes a sibling has been read. Cross-references are links, not dependencies.
 
-## The six guides
+## The seven guides
 
 Cut by what someone setting up a project needs to decide, not by the shape of the corpus.
 
@@ -30,15 +32,18 @@ Cut by what someone setting up a project needs to decide, not by the shape of th
 | `phases.md` | What to do and what to produce in each phase |
 | `project-structure.md` | Folder layout, artefacts, documentation, reproducibility |
 | `roles-and-collaboration.md` | Who does what, how the team is structured, which ceremonies |
-| `practices.md` | Metrics, risk, quality, ethics, maturity |
+| `practices.md` | Metrics, risk, quality, maturity |
 | `ai-assisted-delivery.md` | Running AI/GenAI projects and working with AI assistants |
+| `data-governance.md` | Who decides about data, and the policy, quality and privacy bar |
 
 `knowledge/README.md` indexes them and states what each is for, so an agent can pick without
-loading all six.
+loading all seven.
 
-Six is not arbitrary and not fixed by the ontology's six branches — the mapping from branch
-to guide is deliberately many-to-many, recorded in `MAPPING.md`. A seventh guide is
-warranted when a question a project must answer has no home; not because the graph grew.
+The count is not fixed by the ontology's branch count — the mapping from branch to guide is
+deliberately many-to-many, recorded in `MAPPING.md`. `data-governance.md` was added on the
+stated criterion and not because the graph grew a `Data Governance` branch: none of the other
+six answers who decides about the data, what policy binds it, what quality bar it must clear,
+or which privacy law applies. That question had no home.
 
 ## Frontmatter
 
@@ -76,20 +81,25 @@ Then `##` sections per decision or phase, with `###` only where a section genuin
 subdivides. Heading text stays stable, since anchors are the addressing mechanism:
 `methodology.md#crisp-dm` must keep working once a project references it.
 
-Close with **Sources**, a compact list of the corpus articles behind the guide.
+Close with **Sources**, a compact list of the corpus articles behind the guide. Web sources
+are markdown links. Book sources have no URL and are cited by edition, chapter and section —
+`DAMA-DMBOK 2nd ed., ch. 3 Data Governance, §2.9-2.10` — which is precise enough to find the
+passage and honest about the fact that the reader needs the book.
 
 ## What the ontology is for now
 
 It stopped being the file index. It is the scaffolding that keeps the guides honest:
 
 - **Coverage.** `MAPPING.md` records which ontology concepts each guide must cover, so
-  nothing in the graph is silently dropped and nothing is invented outside it.
+  nothing in the graph is silently dropped and nothing is invented outside it. The only
+  concepts a guide may leave unmentioned are the container nodes the induction created to
+  group things and that no source article names.
 - **Ordering and emphasis.** Edge weight is how many source documents support a concept.
   CRISP-DM (28 articles) leads its section; KDDS (2) gets a clause. **Section length follows
   evidence** — padding a thin topic to match a thick one manufactures confidence the corpus
   does not have.
-- **Cross-references.** The 93 typed relations, and especially the 19 that cross a branch,
-  are the links between guides.
+- **Cross-references.** The typed relations, and especially those that cross a branch, are
+  the links between guides.
 - **Provenance.** `ontology/subgraphs/` records which articles mention each concept.
 
 ## Install contract
@@ -98,7 +108,7 @@ It stopped being the file index. It is the scaffolding that keeps the guides hon
 
 ```
 <project>/
-  .claude/dspm/            the six guides, verbatim
+  .claude/dspm/            the seven guides, verbatim
   <scaffolding>            folders and starter files for the chosen variant
   CLAUDE.md                created, or appended to between markers
 ```
@@ -112,7 +122,7 @@ Rules the guides must satisfy for this to work:
 - **Marked insertion.** The `CLAUDE.md` block is delimited so re-running the installer
   replaces it instead of duplicating it, and never touches text the project owns.
 
-A **variant** selects the scaffolding profile, not the guides. All six are always installed,
+A **variant** selects the scaffolding profile, not the guides. All seven are always installed,
 which is affordable precisely because they are short — the earlier per-node design would
 have forced slicing.
 

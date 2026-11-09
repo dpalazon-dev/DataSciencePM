@@ -29,8 +29,9 @@ GUIDES = {
     "phases": "What to do and produce in each phase",
     "project-structure": "Folder layout, artefacts, documentation, reproducibility",
     "roles-and-collaboration": "Who does what, team structure, ceremonies",
-    "practices": "Metrics, risk, quality, ethics, maturity",
+    "practices": "Metrics, risk, quality, maturity",
     "ai-assisted-delivery": "AI and GenAI projects, working with AI assistants",
+    "data-governance": "Who decides about data, and the policy, quality and privacy bar",
 }
 
 # Level-2 concept -> guide. Subtrees follow their level-2 ancestor.
@@ -56,9 +57,10 @@ ASSIGN = {
     "Project Deliverables": "project-structure",
     "Documentation Templates": "project-structure",
     "Data Science Documentation": "project-structure",
+    "Documentation": "project-structure",
     "Reproducibility": "project-structure",
-    "Data Management": "project-structure",
     "Project Planning": "project-structure",
+    "Data Architecture": "project-structure",
     "Scrum Artifacts": "project-structure",
     "Agile Artifacts": "project-structure",
     "Data Driven Scrum Artifacts": "project-structure",
@@ -104,6 +106,51 @@ ASSIGN = {
     "Model Evaluation": "ai-assisted-delivery",
     "Model Types": "ai-assisted-delivery",
     "Model Operations": "ai-assisted-delivery",
+    "Model Development": "ai-assisted-delivery",
+    "Machine Learning": "ai-assisted-delivery",
+    "Data Science": "ai-assisted-delivery",
+    "Big Data": "ai-assisted-delivery",
+    "Big Data Characteristics": "ai-assisted-delivery",
+    "Analytics Types": "ai-assisted-delivery",
+    "Analytics Techniques": "ai-assisted-delivery",
+    # methodology (added with the DMBOK ingest)
+    "Agile": "methodology",
+    "Delivery Lifecycle": "methodology",
+    # practices (added with the DMBOK ingest)
+    "Maturity": "practices",
+    "Project Governance": "practices",
+    "Quality Techniques": "practices",
+    "Success Metrics": "practices",
+    # roles-and-collaboration — roles and the change management that installs them.
+    # Governance ROLES live here, with every other role; governance ACTIVITIES live in
+    # data-governance. Splitting on role-vs-activity keeps the existing convention
+    # (Data Science Roles, AI Roles, Scrum Roles are all already here).
+    "Data Governance Roles": "roles-and-collaboration",
+    "Data Management Roles": "roles-and-collaboration",
+    "Operating Models": "roles-and-collaboration",
+    "Organizational Change": "roles-and-collaboration",
+    "Change Models": "roles-and-collaboration",
+    "Change Practices": "roles-and-collaboration",
+    "Critical Success Factors": "roles-and-collaboration",
+    "Adoption": "roles-and-collaboration",
+    # data-governance — the seventh guide. Justified on SCHEMA.md's criterion (a question
+    # the project must answer with no home), not merely because the graph grew a branch:
+    # nothing in the other six says who decides about data, what policy binds it, what
+    # quality bar it must clear, or what privacy law applies.
+    "Governance Activities": "data-governance",
+    "Governance Artifacts": "data-governance",
+    "Governance Bodies": "data-governance",
+    "Governance Concepts": "data-governance",
+    "Frameworks": "data-governance",
+    "Data Stewardship": "data-governance",
+    "Data Policy": "data-governance",
+    "Data Standards": "data-governance",
+    "Data Quality": "data-governance",
+    "Data Quality Dimensions": "data-governance",
+    "Data Privacy": "data-governance",
+    "Data Ethics": "data-governance",
+    "Data Management": "data-governance",
+    "Data Practices": "data-governance",
 }
 
 # Concepts that survive only as relation endpoints: their is-a evidence was split across

@@ -1,0 +1,110 @@
+{
+  "doc_id": "dmbok-ch03-data-governance-3-3_5",
+  "source": "DAMA-DMBOK 2nd ed., ch. 3 Data Governance, §3-3.5",
+  "leaf_concepts": [
+    "Business Glossary",
+    "Data Governance Scorecard",
+    "Data Policy",
+    "Data Standards",
+    "Data Steward",
+    "Data Quality",
+    "Metadata Management",
+    "Issue Management",
+    "Data Governance Council",
+    "Data Governance Metrics",
+    "Communications Plan"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Business Glossary"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Data Governance Scorecard"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Policy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Standards"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Issue Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Bodies",
+      "Data Governance Council"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance Metrics"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Communications Plan"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Business Glossary",
+      "relation": "supports",
+      "tail": "Data Standards"
+    },
+    {
+      "head": "Data Governance Scorecard",
+      "relation": "reports to",
+      "tail": "Data Governance Council"
+    },
+    {
+      "head": "Data Governance Scorecard",
+      "relation": "tracks",
+      "tail": "Data Governance Metrics"
+    },
+    {
+      "head": "Business Glossary",
+      "relation": "part of",
+      "tail": "Metadata Management"
+    },
+    {
+      "head": "Communications Plan",
+      "relation": "communicates",
+      "tail": "Data Policy"
+    }
+  ]
+}

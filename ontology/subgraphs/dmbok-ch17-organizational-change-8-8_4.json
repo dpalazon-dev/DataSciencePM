@@ -1,0 +1,145 @@
+{
+  "doc_id": "dmbok-ch17-organizational-change-8-8_4",
+  "source": "DAMA-DMBOK 2nd ed., ch. 17 Data Management and Organizational Change Management, §8-8.4",
+  "leaf_concepts": [
+    "Sense of Urgency",
+    "Dissatisfaction with Status Quo",
+    "Change Vision",
+    "Guiding Coalition",
+    "Relative Advantage",
+    "Observability",
+    "Data Governance",
+    "Data Privacy",
+    "Data Quality",
+    "Regulatory Compliance",
+    "Data Profiling",
+    "Data Cleansing",
+    "Change Agent",
+    "Organizational Change Management",
+    "Data Steward"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Sense of Urgency"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Dissatisfaction with Status Quo"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Change Vision"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Guiding Coalition"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Adoption",
+      "Relative Advantage"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Adoption",
+      "Observability"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Privacy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Regulatory Compliance"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Profiling"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Cleansing"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Agent"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Change Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Dissatisfaction with Status Quo",
+      "relation": "sustains",
+      "tail": "Sense of Urgency"
+    },
+    {
+      "head": "Change Vision",
+      "relation": "must exceed",
+      "tail": "Data Governance"
+    },
+    {
+      "head": "Guiding Coalition",
+      "relation": "extended by",
+      "tail": "Relative Advantage"
+    },
+    {
+      "head": "Observability",
+      "relation": "extends",
+      "tail": "Guiding Coalition"
+    },
+    {
+      "head": "Regulatory Compliance",
+      "relation": "seeds",
+      "tail": "Data Governance"
+    },
+    {
+      "head": "Data Privacy",
+      "relation": "requires",
+      "tail": "Data Quality"
+    }
+  ]
+}

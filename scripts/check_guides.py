@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the six guides: links, anchors, length, concept coverage.
+"""Check the seven guides: links, anchors, length, concept coverage.
 
 The guides were written in parallel, so every cross-guide anchor was a guess at a
 sibling's heading text. A wrong anchor does not fail loudly — GitHub silently lands the
@@ -28,6 +28,7 @@ KNOWLEDGE = ROOT / "knowledge"
 GUIDES = [
     "methodology", "phases", "project-structure",
     "roles-and-collaboration", "practices", "ai-assisted-delivery",
+    "data-governance",
 ]
 
 LINK = re.compile(r"\[([^\]]*)\]\(([^)]+)\)")

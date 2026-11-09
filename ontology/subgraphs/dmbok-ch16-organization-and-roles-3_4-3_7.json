@@ -1,0 +1,174 @@
+{
+  "doc_id": "dmbok-ch16-organization-and-roles-3_4-3_7",
+  "source": "DAMA-DMBOK 2nd ed., ch. 16 Data Management Organization and Role Expectations, §3.4-3.7",
+  "leaf_concepts": [
+    "Hybrid Operating Model",
+    "Federated Operating Model",
+    "Centralized Operating Model",
+    "Decentralized Operating Model",
+    "Network Operating Model",
+    "Operating Model",
+    "Center of Excellence",
+    "Data Management Organization",
+    "Data Architect",
+    "Data Quality",
+    "Enterprise Architecture",
+    "Organizational Culture",
+    "Executive Sponsorship",
+    "Evolution Not Revolution",
+    "Pilot",
+    "Organizational Change Management",
+    "Global Organization"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Operating Models",
+      "Hybrid Operating Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Operating Models",
+      "Federated Operating Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Operating Models",
+      "Centralized Operating Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Operating Models",
+      "Decentralized Operating Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Operating Models",
+      "Network Operating Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Operating Models",
+      "Operating Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Team Structures",
+      "Center of Excellence"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Team Structures",
+      "Data Management Organization"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Management Roles",
+      "Data Architect"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Enterprise Architecture"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Critical Success Factors",
+      "Executive Sponsorship"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Critical Success Factors",
+      "Evolution Not Revolution"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Pilot"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Change Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Team Structures",
+      "Global Organization"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Hybrid Operating Model",
+      "relation": "is a",
+      "tail": "Operating Model"
+    },
+    {
+      "head": "Federated Operating Model",
+      "relation": "is a",
+      "tail": "Operating Model"
+    },
+    {
+      "head": "Hybrid Operating Model",
+      "relation": "combines",
+      "tail": "Centralized Operating Model"
+    },
+    {
+      "head": "Hybrid Operating Model",
+      "relation": "combines",
+      "tail": "Decentralized Operating Model"
+    },
+    {
+      "head": "Federated Operating Model",
+      "relation": "extends",
+      "tail": "Hybrid Operating Model"
+    },
+    {
+      "head": "Hybrid Operating Model",
+      "relation": "uses",
+      "tail": "Center of Excellence"
+    },
+    {
+      "head": "Federated Operating Model",
+      "relation": "suits",
+      "tail": "Global Organization"
+    },
+    {
+      "head": "Evolution Not Revolution",
+      "relation": "guides",
+      "tail": "Operating Model"
+    },
+    {
+      "head": "Pilot",
+      "relation": "de-risks",
+      "tail": "Operating Model"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "doc_id": "dmbok-ch13-data-quality-3-3_5",
+  "source": "DAMA-DMBOK 2nd ed., ch. 13 Data Quality, §3-3.5",
+  "leaf_concepts": [
+    "Uniqueness",
+    "Integrity",
+    "Data Quality Dimensions",
+    "Data Profiling",
+    "Data Quality Business Rules",
+    "Metadata Management",
+    "Data Integration",
+    "Data Quality",
+    "Data Quality Monitoring",
+    "Business Glossary",
+    "Data Warehouse"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Uniqueness"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Integrity"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Dimensions"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Profiling"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Business Rules"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Integration"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Monitoring"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Business Glossary"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Warehouse"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Profiling",
+      "relation": "discovers",
+      "tail": "Data Quality Business Rules"
+    },
+    {
+      "head": "Metadata Management",
+      "relation": "stores",
+      "tail": "Data Quality Business Rules"
+    },
+    {
+      "head": "Data Integration",
+      "relation": "applies",
+      "tail": "Data Quality Business Rules"
+    },
+    {
+      "head": "Data Profiling",
+      "relation": "supports",
+      "tail": "Data Quality Monitoring"
+    }
+  ]
+}

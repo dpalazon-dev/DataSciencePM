@@ -1,0 +1,92 @@
+{
+  "doc_id": "dmbok-ch01-data-management-3-3_2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 1 Data Management, §3-3.2",
+  "leaf_concepts": [
+    "DAMA-DMBOK Framework",
+    "Strategic Alignment Model",
+    "Amsterdam Information Model",
+    "Data Management",
+    "Data Strategy",
+    "Data Governance",
+    "Data Quality",
+    "Enterprise Architecture",
+    "Knowledge Area"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Frameworks",
+      "DAMA-DMBOK Framework"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Frameworks",
+      "Strategic Alignment Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Frameworks",
+      "Amsterdam Information Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Enterprise Architecture"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Frameworks",
+      "Knowledge Area"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Strategic Alignment Model",
+      "relation": "frames",
+      "tail": "Data Management"
+    },
+    {
+      "head": "Amsterdam Information Model",
+      "relation": "frames",
+      "tail": "Data Management"
+    },
+    {
+      "head": "Strategic Alignment Model",
+      "relation": "aligns",
+      "tail": "Data Strategy"
+    },
+    {
+      "head": "Amsterdam Information Model",
+      "relation": "includes",
+      "tail": "Data Quality"
+    }
+  ]
+}

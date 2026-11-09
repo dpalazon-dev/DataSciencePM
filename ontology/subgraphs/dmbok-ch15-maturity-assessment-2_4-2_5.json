@@ -1,0 +1,105 @@
+{
+  "doc_id": "dmbok-ch15-maturity-assessment-2_4-2_5",
+  "source": "DAMA-DMBOK 2nd ed., ch. 15 Data Management Maturity Assessment, §2.4-2.5",
+  "leaf_concepts": [
+    "Data Management Maturity Assessment",
+    "Implementation Roadmap",
+    "Re-assessment",
+    "Maturity Baseline",
+    "Continuous Improvement",
+    "Data Strategy",
+    "Data Governance",
+    "Target State",
+    "Regulatory Compliance",
+    "Data Governance Metrics"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Data Management Maturity Assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Implementation Roadmap"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Re-assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Maturity Baseline"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Continuous Improvement"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Target State"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Regulatory Compliance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance Metrics"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Re-assessment",
+      "relation": "repeats",
+      "tail": "Data Management Maturity Assessment"
+    },
+    {
+      "head": "Re-assessment",
+      "relation": "tracks",
+      "tail": "Maturity Baseline"
+    },
+    {
+      "head": "Re-assessment",
+      "relation": "part of",
+      "tail": "Continuous Improvement"
+    },
+    {
+      "head": "Implementation Roadmap",
+      "relation": "targets",
+      "tail": "Target State"
+    },
+    {
+      "head": "Regulatory Compliance",
+      "relation": "triggers",
+      "tail": "Re-assessment"
+    }
+  ]
+}

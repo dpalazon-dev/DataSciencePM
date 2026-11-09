@@ -1,7 +1,7 @@
 /**
  * The block dspm writes into a project's CLAUDE.md.
  *
- * It is a **router, not a dump**. Pasting the six guides would be roughly 30k tokens and
+ * It is a **router, not a dump**. Pasting the seven guides would be roughly 35k tokens and
  * would spend a project's context before any work started — which is the whole reason the
  * guides were held to 2,500 words each. So the block says *when to read which file*, and
  * the agent loads one on demand.
@@ -12,7 +12,7 @@
  * 1. **Guide paths are deliberately not `@` imports.** `@path` is the documented way to
  *    reference a file, and it is the wrong tool here: "imported files are expanded and
  *    loaded into context at launch", and the docs say plainly that splitting into imports
- *    "doesn't reduce context". `@` on six guides would load all 30k tokens every session —
+ *    "doesn't reduce context". `@` on seven guides would load all 35k tokens every session —
  *    the exact cost this design exists to avoid. Paths stay in backticks, which the import
  *    parser skips, so the agent reads one when it needs it.
  * 2. **Everything here is loaded every session**, so each line has to earn that. The test
@@ -61,11 +61,11 @@ export function renderBlock({ model_label, framework_label, phase, guideDir }) {
 
      Three deliberate choices, all easy to "fix" into being wrong:
 
-     1. The routing table for the six guides is NOT here — it is the data-science-pm skill.
+     1. The routing table for the seven guides is NOT here — it is the data-science-pm skill.
         This block loads in every session; the guides are only sometimes relevant, and the
         docs say that is what skills are for. Only what applies to every turn lives here.
      2. Paths are backticked, never @-imports. @ expands a file into context at launch, so
-        importing six guides would cost ~30k tokens per session — the cost they were
+        importing seven guides would cost ~35k tokens per session — the cost they were
         shortened to avoid. The import parser skips code spans, so these are read on demand.
      3. The CLI is named but not taught here, for the same reason as (1): naming it costs one
         line every session; the runnable examples cost nothing until the skill fires. Without

@@ -1,0 +1,132 @@
+{
+  "doc_id": "dmbok-ch15-maturity-assessment-2_2-2_3",
+  "source": "DAMA-DMBOK 2nd ed., ch. 15 Data Management Maturity Assessment, §2.2-2.3",
+  "leaf_concepts": [
+    "Data Management Maturity Assessment",
+    "Maturity Level",
+    "Maturity Baseline",
+    "Gap Analysis",
+    "Target State",
+    "Implementation Roadmap",
+    "Executive Briefing",
+    "Data Strategy",
+    "Data Standards",
+    "Data Governance",
+    "Organizational Culture",
+    "Risk Management",
+    "Metadata Management",
+    "Data Governance Metrics"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Data Management Maturity Assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Maturity Level"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Maturity Baseline"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Gap Analysis"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Target State"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Implementation Roadmap"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Executive Briefing"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Standards"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance Metrics"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Management Maturity Assessment",
+      "relation": "assigns",
+      "tail": "Maturity Level"
+    },
+    {
+      "head": "Maturity Level",
+      "relation": "establishes",
+      "tail": "Maturity Baseline"
+    },
+    {
+      "head": "Gap Analysis",
+      "relation": "produces",
+      "tail": "Implementation Roadmap"
+    },
+    {
+      "head": "Executive Briefing",
+      "relation": "communicates",
+      "tail": "Gap Analysis"
+    },
+    {
+      "head": "Implementation Roadmap",
+      "relation": "advances",
+      "tail": "Data Strategy"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "doc_id": "dmbok-ch15-maturity-assessment-2_1",
+  "source": "DAMA-DMBOK 2nd ed., ch. 15 Data Management Maturity Assessment, §2.1",
+  "leaf_concepts": [
+    "Data Management Maturity Assessment",
+    "Maturity Framework",
+    "Communications Plan",
+    "Stakeholder Engagement",
+    "Organizational Culture",
+    "Change Resistance",
+    "Executive Briefing",
+    "Pilot",
+    "Data Strategy",
+    "Subject Matter Expert",
+    "Executive Sponsor"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Data Management Maturity Assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Maturity Framework"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Communications Plan"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Stakeholder Engagement"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Resistance"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Executive Briefing"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Pilot"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Subject Matter Expert"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Executive Sponsor"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Management Maturity Assessment",
+      "relation": "requires",
+      "tail": "Communications Plan"
+    },
+    {
+      "head": "Communications Plan",
+      "relation": "supports",
+      "tail": "Stakeholder Engagement"
+    },
+    {
+      "head": "Change Resistance",
+      "relation": "threatens",
+      "tail": "Data Management Maturity Assessment"
+    },
+    {
+      "head": "Data Management Maturity Assessment",
+      "relation": "aligns with",
+      "tail": "Data Strategy"
+    }
+  ]
+}

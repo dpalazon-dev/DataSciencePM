@@ -1,0 +1,145 @@
+{
+  "doc_id": "dmbok-ch13-data-quality-2_3-2_4",
+  "source": "DAMA-DMBOK 2nd ed., ch. 13 Data Quality, §2.3-2.4",
+  "leaf_concepts": [
+    "Completeness",
+    "Validity",
+    "Integrity",
+    "Reasonability",
+    "Critical Data",
+    "Data Quality Business Rules",
+    "Data Quality Assessment",
+    "Data Profiling",
+    "Data Quality Dimensions",
+    "Data Steward",
+    "Subject Matter Expert",
+    "Issue Management",
+    "Risk Management",
+    "Root Cause Analysis",
+    "Data Lineage"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Completeness"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Validity"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Integrity"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Reasonability"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Critical Data"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Business Rules"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Profiling"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Dimensions"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Subject Matter Expert"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Issue Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Quality Techniques",
+      "Root Cause Analysis"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Lineage"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Critical Data",
+      "relation": "identified before",
+      "tail": "Data Quality Assessment"
+    },
+    {
+      "head": "Data Quality Assessment",
+      "relation": "uses",
+      "tail": "Data Profiling"
+    },
+    {
+      "head": "Data Quality Assessment",
+      "relation": "applies",
+      "tail": "Data Quality Dimensions"
+    },
+    {
+      "head": "Data Quality Assessment",
+      "relation": "produces",
+      "tail": "Issue Management"
+    },
+    {
+      "head": "Root Cause Analysis",
+      "relation": "follows",
+      "tail": "Data Quality Assessment"
+    },
+    {
+      "head": "Subject Matter Expert",
+      "relation": "validates",
+      "tail": "Data Quality Business Rules"
+    }
+  ]
+}

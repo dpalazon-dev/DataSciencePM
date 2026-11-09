@@ -1,0 +1,191 @@
+{
+  "doc_id": "dmbok-ch13-data-quality-1",
+  "source": "DAMA-DMBOK 2nd ed., ch. 13 Data Quality, §1",
+  "leaf_concepts": [
+    "Data Quality",
+    "Data Quality Management",
+    "Data Standards",
+    "Data Lifecycle",
+    "Data Governance",
+    "Data Quality Analyst",
+    "Data Steward",
+    "Data Owner",
+    "Chief Data Officer",
+    "Data Profiling",
+    "Data Quality Metrics",
+    "Data Quality Reporting",
+    "Data Quality Service Level Agreement",
+    "Issue Management",
+    "Root Cause Analysis",
+    "Statistical Process Control",
+    "Organizational Culture",
+    "Metadata Management",
+    "Data Lineage",
+    "Data Quality Business Rules",
+    "Fitness for Purpose"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Standards"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data Lifecycle"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Management Roles",
+      "Data Quality Analyst"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Owner"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Chief Data Officer"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Profiling"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Metrics"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Reporting"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Service Level Agreement"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Issue Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Quality Techniques",
+      "Root Cause Analysis"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Quality Techniques",
+      "Statistical Process Control"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Lineage"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Business Rules"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Fitness for Purpose"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Quality Management",
+      "relation": "manages",
+      "tail": "Data Quality"
+    },
+    {
+      "head": "Data Quality Management",
+      "relation": "spans",
+      "tail": "Data Lifecycle"
+    },
+    {
+      "head": "Data Quality",
+      "relation": "measured against",
+      "tail": "Data Standards"
+    },
+    {
+      "head": "Data Quality Analyst",
+      "relation": "performs",
+      "tail": "Data Quality Management"
+    },
+    {
+      "head": "Data Governance",
+      "relation": "sponsors",
+      "tail": "Data Quality Management"
+    },
+    {
+      "head": "Data Quality Management",
+      "relation": "requires",
+      "tail": "Organizational Culture"
+    },
+    {
+      "head": "Data Quality",
+      "relation": "means",
+      "tail": "Fitness for Purpose"
+    }
+  ]
+}

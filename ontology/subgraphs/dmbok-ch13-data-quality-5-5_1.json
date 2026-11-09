@@ -1,0 +1,121 @@
+{
+  "doc_id": "dmbok-ch13-data-quality-5-5_1",
+  "source": "DAMA-DMBOK 2nd ed., ch. 13 Data Quality, §5-5.1",
+  "leaf_concepts": [
+    "Consistency",
+    "Data Quality Dimensions",
+    "Data Quality Management",
+    "Data Management Maturity Assessment",
+    "Risk Management",
+    "Data Governance",
+    "Organizational Culture",
+    "Change Resistance",
+    "Data Quality Strategy",
+    "Implementation Roadmap",
+    "Center of Excellence",
+    "Data Steward",
+    "Business Case"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Consistency"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Dimensions"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Data Management Maturity Assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Resistance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Implementation Roadmap"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Team Structures",
+      "Center of Excellence"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Business Case"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Management Maturity Assessment",
+      "relation": "precedes",
+      "tail": "Data Quality Management"
+    },
+    {
+      "head": "Change Resistance",
+      "relation": "threatens",
+      "tail": "Data Quality Management"
+    },
+    {
+      "head": "Center of Excellence",
+      "relation": "supports",
+      "tail": "Data Quality Management"
+    },
+    {
+      "head": "Business Case",
+      "relation": "justifies",
+      "tail": "Data Quality Strategy"
+    }
+  ]
+}

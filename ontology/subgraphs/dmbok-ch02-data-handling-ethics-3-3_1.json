@@ -1,0 +1,142 @@
+{
+  "doc_id": "dmbok-ch02-data-handling-ethics-3-3_1",
+  "source": "DAMA-DMBOK 2nd ed., ch. 2 Data Handling Ethics, §3-3.1",
+  "leaf_concepts": [
+    "Data Handling Ethics",
+    "Respect for Persons",
+    "Beneficence",
+    "Justice",
+    "Data Privacy",
+    "Privacy by Design",
+    "Informed Consent",
+    "Model Bias",
+    "AI Ethics",
+    "Data Governance",
+    "Data Quality",
+    "Big Data",
+    "Algorithmic Transparency",
+    "Personally Identifiable Information (PII)"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Data Handling Ethics"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Respect for Persons"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Beneficence"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Justice"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Privacy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Privacy by Design"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Informed Consent"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Responsible AI",
+      "Model Bias"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Responsible AI",
+      "AI Ethics"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Big Data"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Responsible AI",
+      "Algorithmic Transparency"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Personally Identifiable Information (PII)"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Handling Ethics",
+      "relation": "based on",
+      "tail": "Respect for Persons"
+    },
+    {
+      "head": "Data Handling Ethics",
+      "relation": "based on",
+      "tail": "Beneficence"
+    },
+    {
+      "head": "Data Handling Ethics",
+      "relation": "based on",
+      "tail": "Justice"
+    },
+    {
+      "head": "Justice",
+      "relation": "counters",
+      "tail": "Model Bias"
+    },
+    {
+      "head": "Respect for Persons",
+      "relation": "requires",
+      "tail": "Informed Consent"
+    },
+    {
+      "head": "Privacy by Design",
+      "relation": "implements",
+      "tail": "Data Privacy"
+    },
+    {
+      "head": "Data Governance",
+      "relation": "enforces",
+      "tail": "Data Handling Ethics"
+    }
+  ]
+}

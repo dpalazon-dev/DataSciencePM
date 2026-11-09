@@ -1,0 +1,98 @@
+{
+  "doc_id": "dmbok-ch03-data-governance-4-4_2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 3 Data Governance, §4-4.2",
+  "leaf_concepts": [
+    "Implementation Roadmap",
+    "Data Management Maturity Assessment",
+    "Organizational Change Management",
+    "Organizational Culture",
+    "Change Resistance",
+    "Master Data Management (MDM)",
+    "Business Case",
+    "Data Governance Metrics",
+    "Data Strategy"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Implementation Roadmap"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Data Management Maturity Assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Change Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Resistance"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Master Data Management (MDM)"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Business Case"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance Metrics"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Data Strategy"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Implementation Roadmap",
+      "relation": "informed by",
+      "tail": "Data Management Maturity Assessment"
+    },
+    {
+      "head": "Organizational Change Management",
+      "relation": "required by",
+      "tail": "Implementation Roadmap"
+    },
+    {
+      "head": "Change Resistance",
+      "relation": "obstacle to",
+      "tail": "Implementation Roadmap"
+    },
+    {
+      "head": "Organizational Culture",
+      "relation": "constrains",
+      "tail": "Implementation Roadmap"
+    },
+    {
+      "head": "Business Case",
+      "relation": "justifies",
+      "tail": "Implementation Roadmap"
+    }
+  ]
+}

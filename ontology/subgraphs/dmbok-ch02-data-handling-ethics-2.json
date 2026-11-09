@@ -1,0 +1,105 @@
+{
+  "doc_id": "dmbok-ch02-data-handling-ethics-2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 2 Data Handling Ethics, §2",
+  "leaf_concepts": [
+    "Data Handling Ethics",
+    "Data Governance",
+    "Ethical Data Culture",
+    "Chief Data Officer",
+    "Chief Privacy Officer",
+    "Chief Risk Officer",
+    "Data Security",
+    "Data Privacy",
+    "Risk Assessment",
+    "Data as an Asset"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Data Handling Ethics"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Ethical Data Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Chief Data Officer"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Chief Privacy Officer"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Chief Risk Officer"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Security"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Privacy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Risk Assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data as an Asset"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Ethical Data Culture",
+      "relation": "produced by",
+      "tail": "Data Governance"
+    },
+    {
+      "head": "Data Handling Ethics",
+      "relation": "reduces",
+      "tail": "Risk Assessment"
+    },
+    {
+      "head": "Chief Privacy Officer",
+      "relation": "owns",
+      "tail": "Data Privacy"
+    },
+    {
+      "head": "Chief Risk Officer",
+      "relation": "owns",
+      "tail": "Risk Assessment"
+    },
+    {
+      "head": "Data Security",
+      "relation": "protects",
+      "tail": "Data Privacy"
+    }
+  ]
+}

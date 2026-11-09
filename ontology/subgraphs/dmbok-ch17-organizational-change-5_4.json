@@ -1,0 +1,86 @@
+{
+  "doc_id": "dmbok-ch17-organizational-change-5_4",
+  "source": "DAMA-DMBOK 2nd ed., ch. 17 Data Management and Organizational Change Management, §5.4",
+  "leaf_concepts": [
+    "Change Communication",
+    "Change Vision",
+    "Communications Plan",
+    "Stakeholder Engagement",
+    "Change Agent",
+    "Kotter Eight Stage Process",
+    "Organizational Culture",
+    "Change Resistance"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Change Communication"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Change Vision"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Communications Plan"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Stakeholder Engagement"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Agent"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Models",
+      "Kotter Eight Stage Process"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Resistance"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Change Communication",
+      "relation": "conveys",
+      "tail": "Change Vision"
+    },
+    {
+      "head": "Communications Plan",
+      "relation": "structures",
+      "tail": "Change Communication"
+    },
+    {
+      "head": "Change Communication",
+      "relation": "builds",
+      "tail": "Stakeholder Engagement"
+    },
+    {
+      "head": "Change Communication",
+      "relation": "reduces",
+      "tail": "Change Resistance"
+    }
+  ]
+}

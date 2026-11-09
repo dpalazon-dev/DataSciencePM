@@ -1,0 +1,112 @@
+{
+  "doc_id": "dmbok-ch14-big-data-and-data-science-3-3_1",
+  "source": "DAMA-DMBOK 2nd ed., ch. 14 Big Data and Data Science, §3-3.1",
+  "leaf_concepts": [
+    "Massively Parallel Processing (MPP)",
+    "Hadoop",
+    "MapReduce",
+    "NoSQL",
+    "In-database Algorithms",
+    "Data Warehouse",
+    "Data Visualization Tools",
+    "Big Data Cloud Solutions",
+    "Big Data",
+    "Data Science",
+    "Internet of Things (IoT)",
+    "Clustering"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Science Tools",
+      "Massively Parallel Processing (MPP)"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Science Tools",
+      "Hadoop"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Science Tools",
+      "MapReduce"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Science Tools",
+      "NoSQL"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Science Tools",
+      "In-database Algorithms"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Warehouse"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Science Tools",
+      "Data Visualization Tools"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Science Tools",
+      "Big Data Cloud Solutions"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Big Data"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Data Science"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Internet of Things (IoT)"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Techniques",
+      "Clustering"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Science",
+      "relation": "enabled by",
+      "tail": "Massively Parallel Processing (MPP)"
+    },
+    {
+      "head": "Massively Parallel Processing (MPP)",
+      "relation": "enables",
+      "tail": "In-database Algorithms"
+    },
+    {
+      "head": "NoSQL",
+      "relation": "stores",
+      "tail": "Big Data"
+    },
+    {
+      "head": "Hadoop",
+      "relation": "uses",
+      "tail": "MapReduce"
+    }
+  ]
+}

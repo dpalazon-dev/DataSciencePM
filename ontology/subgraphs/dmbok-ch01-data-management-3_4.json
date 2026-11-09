@@ -1,0 +1,150 @@
+{
+  "doc_id": "dmbok-ch01-data-management-3_4",
+  "source": "DAMA-DMBOK 2nd ed., ch. 1 Data Management, §3.4",
+  "leaf_concepts": [
+    "DMBOK Pyramid",
+    "DAMA-DMBOK Framework",
+    "Knowledge Area",
+    "Data Governance",
+    "Data Quality",
+    "Metadata Management",
+    "Data Architecture",
+    "Data Modeling",
+    "Data Security",
+    "Data Integration",
+    "Master Data Management (MDM)",
+    "Data Warehouse",
+    "Business Intelligence",
+    "Predictive Analytics",
+    "Data Management Maturity Assessment"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Frameworks",
+      "DMBOK Pyramid"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Frameworks",
+      "DAMA-DMBOK Framework"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Frameworks",
+      "Knowledge Area"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Architecture"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Modeling"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Security"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Integration"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Master Data Management (MDM)"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Warehouse"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Business Intelligence"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Predictive Analytics"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Data Management Maturity Assessment"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "DMBOK Pyramid",
+      "relation": "orders",
+      "tail": "Knowledge Area"
+    },
+    {
+      "head": "Data Quality",
+      "relation": "depends on",
+      "tail": "Metadata Management"
+    },
+    {
+      "head": "Data Quality",
+      "relation": "depends on",
+      "tail": "Data Architecture"
+    },
+    {
+      "head": "Data Governance",
+      "relation": "supports",
+      "tail": "Data Quality"
+    },
+    {
+      "head": "Data Governance",
+      "relation": "enables",
+      "tail": "Master Data Management (MDM)"
+    },
+    {
+      "head": "Business Intelligence",
+      "relation": "depends on",
+      "tail": "Data Warehouse"
+    },
+    {
+      "head": "DMBOK Pyramid",
+      "relation": "describes",
+      "tail": "Data Management Maturity Assessment"
+    }
+  ]
+}

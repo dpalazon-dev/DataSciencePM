@@ -1,0 +1,136 @@
+{
+  "doc_id": "dmbok-ch17-organizational-change-4-4_4",
+  "source": "DAMA-DMBOK 2nd ed., ch. 17 Data Management and Organizational Change Management, §4-4.4",
+  "leaf_concepts": [
+    "Kotter Eight Errors",
+    "Complacency",
+    "Guiding Coalition",
+    "Change Vision",
+    "Sense of Urgency",
+    "Change Communication",
+    "Change Agent",
+    "Change Resistance",
+    "Data Governance",
+    "Regulatory Compliance",
+    "Executive Sponsorship",
+    "Leadership Alignment",
+    "Organizational Change Management"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Models",
+      "Kotter Eight Errors"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Complacency"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Guiding Coalition"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Change Vision"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Sense of Urgency"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Change Communication"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Agent"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Resistance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Regulatory Compliance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Critical Success Factors",
+      "Executive Sponsorship"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Critical Success Factors",
+      "Leadership Alignment"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Change Management"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Kotter Eight Errors",
+      "relation": "warns about",
+      "tail": "Complacency"
+    },
+    {
+      "head": "Complacency",
+      "relation": "blocks",
+      "tail": "Sense of Urgency"
+    },
+    {
+      "head": "Guiding Coalition",
+      "relation": "required by",
+      "tail": "Organizational Change Management"
+    },
+    {
+      "head": "Change Vision",
+      "relation": "guides",
+      "tail": "Guiding Coalition"
+    },
+    {
+      "head": "Change Communication",
+      "relation": "spreads",
+      "tail": "Change Vision"
+    },
+    {
+      "head": "Executive Sponsorship",
+      "relation": "forms",
+      "tail": "Guiding Coalition"
+    },
+    {
+      "head": "Data Governance",
+      "relation": "requires",
+      "tail": "Guiding Coalition"
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "doc_id": "dmbok-ch02-data-handling-ethics-3_5",
+  "source": "DAMA-DMBOK 2nd ed., ch. 2 Data Handling Ethics, §3.5",
+  "leaf_concepts": [
+    "Ethical Data Culture",
+    "Code of Ethics",
+    "Values Statement",
+    "Ethics Training",
+    "Ethical Risk Model",
+    "Compliance Framework",
+    "Risk Assessment",
+    "Implementation Roadmap",
+    "Organizational Change Management",
+    "Communications Plan",
+    "Data Policy",
+    "Data Privacy",
+    "Data Handling Ethics",
+    "Data Governance",
+    "Data Science",
+    "Business Intelligence",
+    "Social Responsibility",
+    "Data Anonymization",
+    "Model Bias",
+    "Justice",
+    "Respect for Persons",
+    "Beneficence",
+    "Regulatory Compliance"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Ethical Data Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Code of Ethics"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Values Statement"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Ethics Training"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Ethical Risk Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Compliance Framework"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Risk Assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Implementation Roadmap"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Change Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Communications Plan"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Policy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Privacy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Data Handling Ethics"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Data Science"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Business Intelligence"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Social Responsibility"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Anonymization"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Responsible AI",
+      "Model Bias"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Justice"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Respect for Persons"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Beneficence"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Regulatory Compliance"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Ethical Data Culture",
+      "relation": "codified in",
+      "tail": "Code of Ethics"
+    },
+    {
+      "head": "Code of Ethics",
+      "relation": "expresses",
+      "tail": "Values Statement"
+    },
+    {
+      "head": "Ethics Training",
+      "relation": "communicates",
+      "tail": "Code of Ethics"
+    },
+    {
+      "head": "Ethical Risk Model",
+      "relation": "assesses",
+      "tail": "Data Science"
+    },
+    {
+      "head": "Ethical Risk Model",
+      "relation": "assesses",
+      "tail": "Business Intelligence"
+    },
+    {
+      "head": "Compliance Framework",
+      "relation": "aligns",
+      "tail": "Regulatory Compliance"
+    },
+    {
+      "head": "Risk Assessment",
+      "relation": "prioritizes",
+      "tail": "Implementation Roadmap"
+    },
+    {
+      "head": "Organizational Change Management",
+      "relation": "builds",
+      "tail": "Ethical Data Culture"
+    },
+    {
+      "head": "Social Responsibility",
+      "relation": "motivates",
+      "tail": "Ethical Risk Model"
+    }
+  ]
+}

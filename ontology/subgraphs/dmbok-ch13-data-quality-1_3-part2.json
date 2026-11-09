@@ -1,0 +1,184 @@
+{
+  "doc_id": "dmbok-ch13-data-quality-1_3-part2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 13 Data Quality, §1.3 (2/3)",
+  "leaf_concepts": [
+    "Accuracy",
+    "Completeness",
+    "Consistency",
+    "Timeliness",
+    "Uniqueness",
+    "Data Quality Dimensions",
+    "Metadata Management",
+    "Data Quality",
+    "ISO 8000",
+    "Shewhart Deming Cycle",
+    "Data Quality Improvement",
+    "Root Cause Analysis",
+    "Data Quality Business Rules",
+    "Data Standards",
+    "Master Data Management (MDM)",
+    "Data Quality Monitoring",
+    "Business Glossary",
+    "Data Warehouse",
+    "Data Steward",
+    "Data Quality Assessment"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Accuracy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Completeness"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Consistency"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Timeliness"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Uniqueness"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Dimensions"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "ISO 8000"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Shewhart Deming Cycle"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Improvement"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Quality Techniques",
+      "Root Cause Analysis"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Business Rules"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Standards"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Master Data Management (MDM)"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Monitoring"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Business Glossary"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Warehouse"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Assessment"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Metadata Management",
+      "relation": "enables",
+      "tail": "Data Quality"
+    },
+    {
+      "head": "ISO 8000",
+      "relation": "standardizes",
+      "tail": "Data Quality"
+    },
+    {
+      "head": "Shewhart Deming Cycle",
+      "relation": "structures",
+      "tail": "Data Quality Improvement"
+    },
+    {
+      "head": "Root Cause Analysis",
+      "relation": "part of",
+      "tail": "Shewhart Deming Cycle"
+    },
+    {
+      "head": "Data Quality Monitoring",
+      "relation": "part of",
+      "tail": "Shewhart Deming Cycle"
+    },
+    {
+      "head": "Data Quality Business Rules",
+      "relation": "implements",
+      "tail": "Data Standards"
+    },
+    {
+      "head": "Business Glossary",
+      "relation": "supports",
+      "tail": "Metadata Management"
+    }
+  ]
+}

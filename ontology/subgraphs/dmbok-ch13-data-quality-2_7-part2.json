@@ -1,0 +1,93 @@
+{
+  "doc_id": "dmbok-ch13-data-quality-2_7-part2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 13 Data Quality, §2.7 (2/2)",
+  "leaf_concepts": [
+    "Data Quality Monitoring",
+    "Data Quality Reporting",
+    "Data Quality Metrics",
+    "Data Quality Service Level Agreement",
+    "Issue Management",
+    "Data Governance",
+    "Key Performance Indicator (KPI)",
+    "Data Steward",
+    "Corrective Actions"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Monitoring"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Reporting"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Metrics"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Service Level Agreement"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Issue Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Product Management",
+      "Success Metrics",
+      "Key Performance Indicator (KPI)"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Quality Techniques",
+      "Corrective Actions"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Quality Metrics",
+      "relation": "reported by",
+      "tail": "Data Quality Reporting"
+    },
+    {
+      "head": "Data Quality Service Level Agreement",
+      "relation": "sets",
+      "tail": "Data Quality Metrics"
+    },
+    {
+      "head": "Issue Management",
+      "relation": "escalates to",
+      "tail": "Data Governance"
+    },
+    {
+      "head": "Data Quality Metrics",
+      "relation": "is a",
+      "tail": "Key Performance Indicator (KPI)"
+    }
+  ]
+}

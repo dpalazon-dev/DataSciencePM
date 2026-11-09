@@ -1,0 +1,96 @@
+{
+  "doc_id": "dmbok-ch01-data-management-2-2_1",
+  "source": "DAMA-DMBOK 2nd ed., ch. 1 Data Management, §2-2.1",
+  "leaf_concepts": [
+    "Data Management",
+    "Metadata Management",
+    "Data Architecture",
+    "Data Modeling",
+    "Data Governance",
+    "Data Stewardship",
+    "Data Quality",
+    "Data Standards",
+    "Data as an Asset",
+    "Big Data"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Architecture"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Modeling"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Stewardship"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Standards"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data as an Asset"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Big Data"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Metadata Management",
+      "relation": "gives context to",
+      "tail": "Data Management"
+    },
+    {
+      "head": "Data Architecture",
+      "relation": "structures",
+      "tail": "Data Management"
+    },
+    {
+      "head": "Data Standards",
+      "relation": "harmonizes",
+      "tail": "Data Management"
+    },
+    {
+      "head": "Data Governance",
+      "relation": "directs",
+      "tail": "Data Stewardship"
+    }
+  ]
+}

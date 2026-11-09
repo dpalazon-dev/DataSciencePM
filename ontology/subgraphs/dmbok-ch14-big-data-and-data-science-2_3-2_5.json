@@ -1,0 +1,143 @@
+{
+  "doc_id": "dmbok-ch14-big-data-and-data-science-2_3-2_5",
+  "source": "DAMA-DMBOK 2nd ed., ch. 14 Big Data and Data Science, §2.3-2.5",
+  "leaf_concepts": [
+    "Acquire and Ingest Data",
+    "Develop Data Science Hypotheses",
+    "Integrate and Align Data",
+    "Data Lake",
+    "Metadata Management",
+    "Data Quality",
+    "Data Profiling",
+    "Data Scientist",
+    "Subject Matter Expert",
+    "Clustering",
+    "Master Data Management (MDM)",
+    "Model Training",
+    "Model Validation",
+    "Data Warehouse"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Life Cycle Models",
+      "Process Model Phases",
+      "Acquire and Ingest Data"
+    ],
+    [
+      "Data Science Project Management",
+      "Life Cycle Models",
+      "Process Model Phases",
+      "Develop Data Science Hypotheses"
+    ],
+    [
+      "Data Science Project Management",
+      "Life Cycle Models",
+      "Process Model Phases",
+      "Integrate and Align Data"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Lake"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Profiling"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Science Roles",
+      "Data Scientist"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Science Roles",
+      "Subject Matter Expert"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Techniques",
+      "Clustering"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Master Data Management (MDM)"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Model Evaluation",
+      "Model Training"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Model Evaluation",
+      "Model Validation"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Warehouse"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Acquire and Ingest Data",
+      "relation": "loads into",
+      "tail": "Data Lake"
+    },
+    {
+      "head": "Acquire and Ingest Data",
+      "relation": "captures",
+      "tail": "Metadata Management"
+    },
+    {
+      "head": "Acquire and Ingest Data",
+      "relation": "assesses",
+      "tail": "Data Quality"
+    },
+    {
+      "head": "Data Profiling",
+      "relation": "supports",
+      "tail": "Acquire and Ingest Data"
+    },
+    {
+      "head": "Integrate and Align Data",
+      "relation": "uses",
+      "tail": "Master Data Management (MDM)"
+    },
+    {
+      "head": "Develop Data Science Hypotheses",
+      "relation": "uses",
+      "tail": "Clustering"
+    },
+    {
+      "head": "Integrate and Align Data",
+      "relation": "produces",
+      "tail": "Model Training"
+    }
+  ]
+}

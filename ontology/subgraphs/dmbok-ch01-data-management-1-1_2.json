@@ -1,0 +1,129 @@
+{
+  "doc_id": "dmbok-ch01-data-management-1-1_2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 1 Data Management, §1-1.2",
+  "leaf_concepts": [
+    "Data Management",
+    "Data as an Asset",
+    "Data Lifecycle",
+    "Data Quality",
+    "Data Privacy",
+    "Data Security",
+    "Data Policy",
+    "Data Steward",
+    "Chief Data Officer",
+    "Data Management Professional",
+    "Data Management Roles",
+    "Data Strategy",
+    "Return on Investment (ROI)"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data as an Asset"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data Lifecycle"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Privacy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Security"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Policy"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Chief Data Officer"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Management Professional"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Management Roles"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Product Management",
+      "Success Metrics",
+      "Return on Investment (ROI)"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Management",
+      "relation": "manages",
+      "tail": "Data as an Asset"
+    },
+    {
+      "head": "Data Management",
+      "relation": "spans",
+      "tail": "Data Lifecycle"
+    },
+    {
+      "head": "Data Management",
+      "relation": "ensures",
+      "tail": "Data Quality"
+    },
+    {
+      "head": "Data Management",
+      "relation": "ensures",
+      "tail": "Data Privacy"
+    },
+    {
+      "head": "Data Management Professional",
+      "relation": "performs",
+      "tail": "Data Management"
+    },
+    {
+      "head": "Chief Data Officer",
+      "relation": "leads",
+      "tail": "Data Management"
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "doc_id": "dmbok-ch14-big-data-and-data-science-2-2_2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 14 Big Data and Data Science, §2-2.2",
+  "leaf_concepts": [
+    "Define Big Data Strategy",
+    "Choose Data Sources",
+    "Data Science",
+    "Big Data",
+    "Capability Roadmap",
+    "Strategy Alignment",
+    "Data Quality",
+    "Data Privacy",
+    "Data Lineage",
+    "Model Bias",
+    "AI Ethics",
+    "Data Profiling",
+    "Data Governance"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Life Cycle Models",
+      "Process Model Phases",
+      "Define Big Data Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Life Cycle Models",
+      "Process Model Phases",
+      "Choose Data Sources"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Data Science"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Big Data"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Capability Roadmap"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Strategy Alignment"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Privacy"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Lineage"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Responsible AI",
+      "Model Bias"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Responsible AI",
+      "AI Ethics"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Profiling"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Define Big Data Strategy",
+      "relation": "produces",
+      "tail": "Capability Roadmap"
+    },
+    {
+      "head": "Define Big Data Strategy",
+      "relation": "requires",
+      "tail": "Strategy Alignment"
+    },
+    {
+      "head": "Choose Data Sources",
+      "relation": "assesses",
+      "tail": "Data Quality"
+    },
+    {
+      "head": "Choose Data Sources",
+      "relation": "assesses",
+      "tail": "Data Lineage"
+    },
+    {
+      "head": "Choose Data Sources",
+      "relation": "risks",
+      "tail": "Data Privacy"
+    },
+    {
+      "head": "Choose Data Sources",
+      "relation": "risks",
+      "tail": "Model Bias"
+    },
+    {
+      "head": "Data Profiling",
+      "relation": "supports",
+      "tail": "Choose Data Sources"
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "doc_id": "dmbok-ch14-big-data-and-data-science-5-5_3",
+  "source": "DAMA-DMBOK 2nd ed., ch. 14 Big Data and Data Science, §5-5.3",
+  "leaf_concepts": [
+    "Strategy Alignment",
+    "Readiness Assessment",
+    "Prototype",
+    "Economic Viability",
+    "Capability Roadmap",
+    "Data Lake",
+    "Data Swamp",
+    "Metadata Management",
+    "Data Quality",
+    "Data Security",
+    "Data Privacy",
+    "Data Governance",
+    "Center of Excellence",
+    "Organizational Change Management",
+    "Organizational Culture",
+    "Data Scientist",
+    "Big Data Platform Architect",
+    "Ingestion Architect",
+    "Metadata Specialist",
+    "Analytic Design Lead",
+    "Risk Management"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Strategy Alignment"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Readiness Assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Prototype"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Economic Viability"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Capability Roadmap"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Lake"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Swamp"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Security"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Privacy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Team Structures",
+      "Center of Excellence"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Change Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Science Roles",
+      "Data Scientist"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Science Roles",
+      "Big Data Platform Architect"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Science Roles",
+      "Ingestion Architect"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Science Roles",
+      "Metadata Specialist"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Science Roles",
+      "Analytic Design Lead"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Strategy Alignment",
+      "relation": "precedes",
+      "tail": "Readiness Assessment"
+    },
+    {
+      "head": "Readiness Assessment",
+      "relation": "assesses",
+      "tail": "Economic Viability"
+    },
+    {
+      "head": "Readiness Assessment",
+      "relation": "uses",
+      "tail": "Prototype"
+    },
+    {
+      "head": "Strategy Alignment",
+      "relation": "produces",
+      "tail": "Capability Roadmap"
+    },
+    {
+      "head": "Metadata Management",
+      "relation": "prevents",
+      "tail": "Data Swamp"
+    },
+    {
+      "head": "Center of Excellence",
+      "relation": "supports",
+      "tail": "Organizational Change Management"
+    },
+    {
+      "head": "Center of Excellence",
+      "relation": "trains",
+      "tail": "Data Scientist"
+    },
+    {
+      "head": "Prototype",
+      "relation": "mitigates",
+      "tail": "Risk Management"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "doc_id": "dmbok-ch17-organizational-change-5_1",
+  "source": "DAMA-DMBOK 2nd ed., ch. 17 Data Management and Organizational Change Management, §5.1",
+  "leaf_concepts": [
+    "Sense of Urgency",
+    "Complacency",
+    "Dissatisfaction with Status Quo",
+    "Change Resistance",
+    "Kotter Eight Stage Process",
+    "Change Agent",
+    "Data Quality",
+    "Risk Management",
+    "Business Case"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Sense of Urgency"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Complacency"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Dissatisfaction with Status Quo"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Resistance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Models",
+      "Kotter Eight Stage Process"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Agent"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Business Case"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Sense of Urgency",
+      "relation": "overcomes",
+      "tail": "Complacency"
+    },
+    {
+      "head": "Dissatisfaction with Status Quo",
+      "relation": "creates",
+      "tail": "Sense of Urgency"
+    },
+    {
+      "head": "Business Case",
+      "relation": "supports",
+      "tail": "Sense of Urgency"
+    },
+    {
+      "head": "Risk Management",
+      "relation": "justifies",
+      "tail": "Sense of Urgency"
+    }
+  ]
+}

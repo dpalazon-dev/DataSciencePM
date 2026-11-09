@@ -1,0 +1,134 @@
+{
+  "doc_id": "dmbok-ch17-organizational-change-7_4",
+  "source": "DAMA-DMBOK 2nd ed., ch. 17 Data Management and Organizational Change Management, §7.4",
+  "leaf_concepts": [
+    "Relative Advantage",
+    "Compatibility",
+    "Trialability",
+    "Observability",
+    "Innovation Complexity",
+    "Diffusion of Innovations",
+    "Metadata Management",
+    "Prototype",
+    "Guiding Coalition",
+    "Early Adopters",
+    "Organizational Culture",
+    "Change Communication"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Adoption",
+      "Relative Advantage"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Adoption",
+      "Compatibility"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Adoption",
+      "Trialability"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Adoption",
+      "Observability"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Adoption",
+      "Innovation Complexity"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Models",
+      "Diffusion of Innovations"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Prototype"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Guiding Coalition"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Adoption",
+      "Early Adopters"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Change Communication"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Relative Advantage",
+      "relation": "drives",
+      "tail": "Diffusion of Innovations"
+    },
+    {
+      "head": "Compatibility",
+      "relation": "drives",
+      "tail": "Diffusion of Innovations"
+    },
+    {
+      "head": "Trialability",
+      "relation": "drives",
+      "tail": "Diffusion of Innovations"
+    },
+    {
+      "head": "Observability",
+      "relation": "drives",
+      "tail": "Diffusion of Innovations"
+    },
+    {
+      "head": "Innovation Complexity",
+      "relation": "hinders",
+      "tail": "Diffusion of Innovations"
+    },
+    {
+      "head": "Prototype",
+      "relation": "provides",
+      "tail": "Trialability"
+    },
+    {
+      "head": "Compatibility",
+      "relation": "assessed against",
+      "tail": "Organizational Culture"
+    },
+    {
+      "head": "Observability",
+      "relation": "amplifies",
+      "tail": "Change Communication"
+    }
+  ]
+}

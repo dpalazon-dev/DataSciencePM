@@ -11,35 +11,41 @@ concept behind it is invention.
 
 Choosing and running a data science life cycle
 
-**27 concepts · 61 source articles**
+**33 concepts · 77 source articles**
 
 | Concept | Under | Articles |
 | --- | --- | --- |
 | AI Life Cycle | Process Models | 2 |
-| CRISP-DM | Process Models | 28 |
+| ASUM-DM | Process Models | 4 |
+| CPMAI | Process Models | 3 |
+| CRISP-DM | Process Models | 33 |
 | CRISP-ML(Q) | Process Models | 3 |
+| Data Science Process | Process Models | 3 |
 | Domino Data Science Life Cycle | Process Models | 6 |
 | Knowledge Discovery in Data Science (KDDS) | Process Models | 2 |
 | Knowledge Discovery in Databases (KDD) | Process Models | 8 |
 | OSEMN | Process Models | 6 |
-| Process Models | Process Models | 41 |
-| SEMMA | Process Models | 10 |
+| Process Models | Process Models | 49 |
+| SEMMA | Process Models | 11 |
 | Team Data Science Process (TDSP) | Process Models | 11 |
-| Waterfall | Process Models | 10 |
-| Agile Frameworks | Agile Frameworks | 34 |
+| Waterfall | Process Models | 12 |
+| Agile Frameworks | Agile Frameworks | 35 |
 | Data Driven Scrum | Agile Frameworks | 27 |
 | Kanban | Agile Frameworks | 17 |
-| Scrum | Agile Frameworks | 30 |
+| Scrum | Agile Frameworks | 31 |
 | Data Science Workflow | Life Cycle Concepts | 3 |
 | Life Cycle Concepts | Life Cycle Concepts | 15 |
 | Machine Learning Life Cycle | Life Cycle Concepts | 9 |
-| Agile Data Science | Agile Data Science | 7 |
+| Delivery Lifecycle | Delivery Lifecycle | 8 |
+| SDLC | Delivery Lifecycle | 8 |
+| Agile Data Science | Agile Data Science | 8 |
 | Ad Hoc Process | Process Maturity | 2 |
 | Process Maturity | Process Maturity | 4 |
 | Data Science Life Cycle | Data Science Life Cycle | 14 |
-| Coordination Framework | Coordination Framework | 3 |
 | Agile-Waterfall Hybrid | Hybrid Approaches | 2 |
-| Hybrid Approaches | Hybrid Approaches | 3 |
+| Hybrid Approaches | Hybrid Approaches | 4 |
+| Agile | Agile | 2 |
+| Coordination Framework | Coordination Framework | 3 |
 | Ad Hoc Data Science | Team Process Categories | 2 |
 | Team Process Categories | Team Process Categories | 2 |
 
@@ -47,38 +53,48 @@ Choosing and running a data science life cycle
 
 What to do and produce in each phase
 
-**38 concepts · 39 source articles**
+**48 concepts · 51 source articles**
 
 | Concept | Under | Articles |
 | --- | --- | --- |
-| Business Understanding | Process Model Phases | 14 |
+| Acquire and Ingest Data | Process Model Phases | 2 |
+| Analyze | Process Model Phases | 2 |
+| Business Understanding | Process Model Phases | 17 |
+| Choose Data Sources | Process Model Phases | 2 |
+| Configure and Build | Process Model Phases | 2 |
 | Data Engineering | Process Model Phases | 2 |
 | Data Ingestion | Process Model Phases | 2 |
-| Data Preparation | Process Model Phases | 12 |
+| Data Preparation | Process Model Phases | 16 |
 | Data Splitting | Process Model Phases | 2 |
-| Data Understanding | Process Model Phases | 9 |
+| Data Understanding | Process Model Phases | 13 |
 | Data Wrangling | Process Model Phases | 2 |
-| Deployment | Process Model Phases | 16 |
+| Define Big Data Strategy | Process Model Phases | 2 |
+| Deploy | Process Model Phases | 2 |
+| Deploy and Monitor | Process Model Phases | 2 |
+| Deployment | Process Model Phases | 17 |
+| Design | Process Model Phases | 2 |
+| Develop Data Science Hypotheses | Process Model Phases | 2 |
 | Development Phase | Process Model Phases | 2 |
-| Evaluation | Process Model Phases | 11 |
+| Evaluation | Process Model Phases | 12 |
 | Exploration and Validation | Process Model Phases | 2 |
 | Explore | Process Model Phases | 3 |
+| Explore Data Using Models | Process Model Phases | 3 |
+| Integrate and Align Data | Process Model Phases | 3 |
 | Interpret | Process Model Phases | 3 |
-| Model Deployment | Process Model Phases | 3 |
 | Model Engineering | Process Model Phases | 2 |
+| Model Operationalization | Process Model Phases | 2 |
 | Model Packaging | Process Model Phases | 2 |
 | Model Serving | Process Model Phases | 2 |
-| Model Testing | Process Model Phases | 2 |
-| Model Training | Process Model Phases | 2 |
-| Modeling | Process Model Phases | 15 |
+| Modeling | Process Model Phases | 16 |
 | Obtain | Process Model Phases | 4 |
+| Operate and Optimize | Process Model Phases | 2 |
 | Problem Definition | Process Model Phases | 4 |
-| Process Model Phases | Process Model Phases | 29 |
+| Process Model Phases | Process Model Phases | 41 |
 | Research Phase | Process Model Phases | 2 |
 | Scrub | Process Model Phases | 2 |
 | Daily Scrum | Scrum Events | 2 |
 | Scrum Events | Scrum Events | 6 |
-| Sprint | Scrum Events | 7 |
+| Sprint | Scrum Events | 8 |
 | Sprint Planning | Scrum Events | 3 |
 | Sprint Retrospective | Scrum Events | 4 |
 | Sprint Review | Scrum Events | 4 |
@@ -94,31 +110,51 @@ What to do and produce in each phase
 
 Folder layout, artefacts, documentation, reproducibility
 
-**25 concepts · 35 source articles**
+**45 concepts · 80 source articles**
 
 | Concept | Under | Articles |
 | --- | --- | --- |
+| Benchmarking | Project Planning | 2 |
+| Capability Roadmap | Project Planning | 2 |
 | Data Science Project Roadmap | Project Planning | 3 |
 | Feasibility Assessment | Project Planning | 2 |
+| Gap Analysis | Project Planning | 4 |
 | Machine Learning Canvas | Project Planning | 3 |
-| Project Planning | Project Planning | 9 |
-| Data Drift | Data Management | 2 |
-| Data Management | Data Management | 6 |
-| Data Quality | Data Management | 3 |
+| Pilot | Project Planning | 4 |
+| Project Planning | Project Planning | 29 |
+| Prototype | Project Planning | 3 |
+| Strategy Alignment | Project Planning | 2 |
+| Target State | Project Planning | 3 |
+| Data Architecture | Data Architecture | 25 |
+| Data Lake | Data Architecture | 6 |
+| Data Modeling | Data Architecture | 5 |
+| Data Swamp | Data Architecture | 3 |
+| Data Warehouse | Data Architecture | 16 |
+| ELT | Data Architecture | 2 |
+| ETL | Data Architecture | 2 |
+| Enterprise Architecture | Data Architecture | 6 |
+| Internet of Things | Data Architecture | 2 |
+| Big Data Cloud Solutions | Data Science Tools | 2 |
+| Data Science Tools | Data Science Tools | 8 |
+| Data Visualization Tools | Data Science Tools | 6 |
+| Hadoop | Data Science Tools | 2 |
+| In-database Algorithms | Data Science Tools | 2 |
+| MapReduce | Data Science Tools | 2 |
+| Massively Parallel Processing | Data Science Tools | 2 |
+| R | Data Science Tools | 2 |
 | Project Charter | Project Deliverables | 2 |
 | Project Deliverables | Project Deliverables | 4 |
+| Agile Artifacts | Agile Artifacts | 3 |
+| Product Backlog | Agile Artifacts | 6 |
 | Backlog Item | Data Driven Scrum Artifacts | 2 |
 | Data Driven Scrum Artifacts | Data Driven Scrum Artifacts | 3 |
 | Task Board | Data Driven Scrum Artifacts | 2 |
 | Data Science Documentation | Data Science Documentation | 3 |
-| Data Science Tools | Data Science Tools | 3 |
-| Data Visualization Tools | Data Science Tools | 2 |
 | Reproducibility | Reproducibility | 4 |
 | Increment | Scrum Artifacts | 2 |
 | Scrum Artifacts | Scrum Artifacts | 3 |
 | Sprint Backlog | Scrum Artifacts | 2 |
-| Agile Artifacts | Agile Artifacts | 2 |
-| Product Backlog | Agile Artifacts | 6 |
+| Documentation | Documentation | 2 |
 | Documentation Templates | Documentation Templates | 2 |
 | Model Card | Documentation Templates | 2 |
 | Product Management Artifacts | Product Management Artifacts | 2 |
@@ -128,22 +164,81 @@ Folder layout, artefacts, documentation, reproducibility
 
 Who does what, team structure, ceremonies
 
-**40 concepts · 41 source articles**
+**101 concepts · 121 source articles**
 
 | Concept | Under | Articles |
 | --- | --- | --- |
+| Change Agent | Organizational Change | 8 |
+| Change Resistance | Organizational Change | 20 |
+| Organizational Change | Organizational Change | 47 |
+| Organizational Change Management | Organizational Change | 24 |
+| Organizational Culture | Organizational Change | 30 |
+| Stakeholder Analysis | Organizational Change | 7 |
+| Business Data Steward | Data Governance Roles | 3 |
+| Chief Data Officer (CDO) | Data Governance Roles | 16 |
+| Chief Information Officer | Data Governance Roles | 3 |
+| Coordinating Data Steward | Data Governance Roles | 2 |
+| Data Governance Roles | Data Governance Roles | 42 |
+| Data Owner | Data Governance Roles | 6 |
+| Data Steward | Data Governance Roles | 30 |
+| Domain Expert | Data Governance Roles | 13 |
+| Executive Data Steward | Data Governance Roles | 2 |
+| Executive Sponsor | Data Governance Roles | 10 |
+| Technical Data Steward | Data Governance Roles | 2 |
+| Analytic Design Lead | Data Science Roles | 2 |
+| Big Data Platform Architect | Data Science Roles | 2 |
 | Data Analyst | Data Science Roles | 3 |
-| Data Architect | Data Science Roles | 2 |
-| Data Engineer | Data Science Roles | 8 |
+| Data Engineer | Data Science Roles | 11 |
 | Data Science Manager | Data Science Roles | 5 |
 | Data Science Project Manager | Data Science Roles | 9 |
-| Data Science Roles | Data Science Roles | 15 |
-| Data Scientist | Data Science Roles | 11 |
+| Data Science Roles | Data Science Roles | 24 |
+| Data Scientist | Data Science Roles | 20 |
+| Ingestion Architect | Data Science Roles | 2 |
 | Machine Learning Engineer | Data Science Roles | 5 |
-| Project Manager | Data Science Roles | 3 |
+| Project Manager | Data Science Roles | 4 |
+| Anchoring Change | Change Practices | 2 |
+| Change Communication | Change Practices | 8 |
+| Change Practices | Change Practices | 17 |
+| Change Vision | Change Practices | 11 |
+| Complacency | Change Practices | 2 |
+| Dissatisfaction with Status Quo | Change Practices | 4 |
+| Guiding Coalition | Change Practices | 6 |
+| Sense of Urgency | Change Practices | 4 |
+| Short-Term Wins | Change Practices | 2 |
+| Center of Excellence | Team Structure | 4 |
+| Centralized Data Science Consultants | Team Structure | 2 |
+| Centralized Data Science Team | Team Structure | 3 |
+| Data Management Organization | Team Structure | 11 |
+| Decentralized Data Science Team | Team Structure | 3 |
+| Global Organization | Team Structure | 2 |
+| Team Structure | Team Structure | 16 |
+| Change Models | Change Models | 13 |
+| Diffusion of Innovations | Change Models | 3 |
+| Kotter Eight Errors | Change Models | 4 |
+| Kotter Eight Stage Process | Change Models | 5 |
+| Business Analyst | Data Management Roles | 3 |
+| Data Architect | Data Management Roles | 7 |
+| Data Management Executive | Data Management Roles | 2 |
+| Data Management Roles | Data Management Roles | 11 |
+| Data Modeler | Data Management Roles | 3 |
+| Data Quality Analyst | Data Management Roles | 5 |
+| Database Administrator | Data Management Roles | 2 |
+| Metadata Specialist | Data Management Roles | 4 |
+| Critical Success Factors | Critical Success Factors | 7 |
+| Evolution Not Revolution | Critical Success Factors | 2 |
+| Executive Sponsorship | Critical Success Factors | 4 |
+| Leadership Alignment | Critical Success Factors | 3 |
+| Orientation and Training | Critical Success Factors | 2 |
+| Stakeholder Engagement | Critical Success Factors | 10 |
 | Development Team | Scrum Roles | 2 |
 | Scrum Master | Scrum Roles | 5 |
 | Scrum Roles | Scrum Roles | 6 |
+| Adoption | Adoption | 4 |
+| Early Adopters | Adoption | 3 |
+| Early Majority | Adoption | 2 |
+| Observability | Adoption | 2 |
+| Relative Advantage | Adoption | 2 |
+| Tipping Point | Adoption | 2 |
 | Professional Fields | Professional Fields | 4 |
 | Software Engineering | Professional Fields | 2 |
 | AI Product Owner | Product Management Roles | 3 |
@@ -153,17 +248,19 @@ Who does what, team structure, ceremonies
 | Data Science Product Manager | Product Management Roles | 7 |
 | Product Management Roles | Product Management Roles | 9 |
 | Project Management Roles | Project Management Roles | 3 |
-| Centralized Data Science Consultants | Team Structure | 2 |
-| Centralized Data Science Team | Team Structure | 3 |
-| Decentralized Data Science Team | Team Structure | 3 |
-| Team Structure | Team Structure | 3 |
 | AI Product Manager | AI Roles | 7 |
-| AI Roles | AI Roles | 2 |
+| AI Roles | AI Roles | 3 |
 | Data Driven Scrum Roles | Data Driven Scrum Roles | 2 |
 | Process Expert | Data Driven Scrum Roles | 5 |
 | Product Owner | Data Driven Scrum Roles | 11 |
 | Data Science Team | Data Science Team | 2 |
 | Management Roles | Management Roles | 2 |
+| Centralized Operating Model | Operating Models | 7 |
+| Decentralized Operating Model | Operating Models | 5 |
+| Federated Operating Model | Operating Models | 5 |
+| Hybrid Operating Model | Operating Models | 3 |
+| Network Operating Model | Operating Models | 4 |
+| Operating Models | Operating Models | 12 |
 | PRINCE2 | Project Management Certifications | 2 |
 | Project Management Certifications | Project Management Certifications | 2 |
 | Project Management Professional (PMP) | Project Management Certifications | 2 |
@@ -175,45 +272,64 @@ Who does what, team structure, ceremonies
 
 ## `practices.md`
 
-Metrics, risk, quality, ethics, maturity
+Metrics, risk, quality, maturity
 
-**35 concepts · 51 source articles**
+**54 concepts · 113 source articles**
 
 | Concept | Under | Articles |
 | --- | --- | --- |
-| Agile Practices | Agile Practices | 16 |
+| Business Case | Project Governance | 10 |
+| Continuous Improvement | Project Governance | 5 |
+| Executive Briefing | Project Governance | 3 |
+| Project Governance | Project Governance | 42 |
+| Project Management Office | Project Governance | 4 |
+| Project Management Stream | Project Governance | 2 |
+| Risk Management | Project Governance | 31 |
+| Capability Maturity Model | Maturity | 5 |
+| Data Management Maturity Assessment | Maturity | 18 |
+| Maturity | Maturity | 19 |
+| Maturity Baseline | Maturity | 3 |
+| Maturity Framework | Maturity | 6 |
+| Maturity Level | Maturity | 4 |
+| Re-assessment | Maturity | 2 |
+| Agile Practices | Agile Practices | 18 |
 | Horizontal Slicing | Agile Practices | 2 |
 | Minimum Viable Product (MVP) | Agile Practices | 7 |
 | User Story | Agile Practices | 6 |
 | Vertical Slicing | Agile Practices | 6 |
+| Data Science Metrics | Success Metrics | 5 |
+| Key Performance Indicators (KPIs) | Success Metrics | 13 |
+| Model Performance Metrics | Success Metrics | 2 |
+| Return on Investment | Success Metrics | 4 |
+| Success Metrics | Success Metrics | 15 |
+| Control Chart | Quality Techniques | 2 |
+| Corrective Actions | Quality Techniques | 5 |
+| Preventive Actions | Quality Techniques | 5 |
+| Quality Techniques | Quality Techniques | 11 |
+| Root Cause Analysis | Quality Techniques | 7 |
+| Statistical Process Control | Quality Techniques | 3 |
 | Backlog Management | Product Management Practices | 2 |
 | Product Life Cycle Management | Product Management Practices | 2 |
 | Product Management Practices | Product Management Practices | 7 |
 | Value Proposition | Product Management Practices | 2 |
 | Project Management Practices | Project Management Practices | 6 |
-| Risk Management | Project Management Practices | 4 |
 | Stakeholder Management | Project Management Practices | 6 |
 | Deployment Gap | Project Risk | 2 |
 | Project Risk | Project Risk | 6 |
 | Data Ownership | Data Science Ethics | 2 |
 | Data Science Ethics | Data Science Ethics | 6 |
 | Data Validity | Data Science Ethics | 2 |
-| Model Bias | Data Science Ethics | 4 |
 | Kanban Board | Kanban Practices | 4 |
 | Kanban Practices | Kanban Practices | 4 |
 | Work In Progress Limit | Kanban Practices | 2 |
-| Key Performance Indicators (KPIs) | Project Metrics | 5 |
 | Project Metrics | Project Metrics | 4 |
+| Quality Assurance | Quality Assurance | 4 |
 | Data Science Project Failure | Project Outcomes | 3 |
 | Project Outcomes | Project Outcomes | 3 |
 | Project Types | Project Types | 3 |
-| Quality Assurance | Quality Assurance | 3 |
-| Regulatory Compliance | Quality Assurance | 2 |
 | Analysis Techniques | Analysis Techniques | 2 |
 | Analytics Frameworks | Analytics Frameworks | 2 |
 | DIKW Pyramid | Analytics Frameworks | 2 |
-| Data Science Metrics | Data Science Metrics | 2 |
-| Model Performance Metrics | Data Science Metrics | 2 |
 | Delivery Strategies | Delivery Strategies | 2 |
 | Project Risk Management | Project Risk Management | 2 |
 
@@ -221,27 +337,152 @@ Metrics, risk, quality, ethics, maturity
 
 AI and GenAI projects, working with AI assistants
 
-**20 concepts · 32 source articles**
+**51 concepts · 67 source articles**
 
 | Concept | Under | Articles |
 | --- | --- | --- |
+| AI Governance Framework | Responsible AI | 2 |
+| Algorithmic Transparency | Responsible AI | 3 |
+| Explainable AI | Responsible AI | 5 |
+| Model Bias | Responsible AI | 10 |
+| Responsible AI | Responsible AI | 20 |
+| Analytics Types | Analytics Types | 15 |
+| Business Intelligence | Analytics Types | 12 |
+| Descriptive Analytics | Analytics Types | 3 |
+| Predictive Analytics | Analytics Types | 9 |
+| Prescriptive Analytics | Analytics Types | 4 |
 | Continuous Training | Machine Learning Operations (MLOps) | 3 |
 | Data Monitoring | Machine Learning Operations (MLOps) | 5 |
 | Machine Learning Operations (MLOps) | Machine Learning Operations (MLOps) | 17 |
 | Model Governance | Machine Learning Operations (MLOps) | 3 |
 | Model Performance Degradation | Machine Learning Operations (MLOps) | 3 |
-| Model Performance Monitoring | Machine Learning Operations (MLOps) | 8 |
+| Model Performance Monitoring | Machine Learning Operations (MLOps) | 9 |
+| Big Data | Big Data | 13 |
+| Data Science | Data Science | 15 |
 | A/B Testing | Model Evaluation | 5 |
-| Model Evaluation | Model Evaluation | 8 |
-| AI Governance Framework | Responsible AI | 2 |
-| Explainable AI | Responsible AI | 4 |
-| Responsible AI | Responsible AI | 9 |
+| Cross-Validation | Model Evaluation | 2 |
+| Model Evaluation | Model Evaluation | 14 |
+| Model Testing | Model Evaluation | 4 |
+| Model Training | Model Evaluation | 5 |
+| Model Validation | Model Evaluation | 7 |
+| Overfitting | Model Evaluation | 2 |
+| Data Drift | Model Operations | 4 |
+| Model Deployment | Model Operations | 7 |
+| Model Monitoring | Model Operations | 4 |
+| Model Operations | Model Operations | 11 |
+| Model Retraining | Model Operations | 3 |
+| Model Versioning | Model Operations | 2 |
+| Analytics Techniques | Analytics Techniques | 6 |
+| Clustering | Analytics Techniques | 4 |
+| Data Mashups | Analytics Techniques | 2 |
+| Sentiment Analysis | Analytics Techniques | 2 |
+| Machine Learning | Machine Learning | 5 |
+| Supervised Learning | Machine Learning | 3 |
+| Unsupervised Learning | Machine Learning | 2 |
 | Generative AI Techniques | Generative AI Techniques | 3 |
 | Large Language Model | Generative AI Techniques | 2 |
 | Prompt Engineering | Generative AI Techniques | 2 |
 | Vector Store Database | Generative AI Techniques | 2 |
-| Model Operations | Model Operations | 6 |
-| AI Ethics | AI Ethics | 2 |
+| AI Ethics | AI Ethics | 6 |
+| Big Data Characteristics | Big Data Characteristics | 2 |
+| Variety | Big Data Characteristics | 2 |
+| Velocity | Big Data Characteristics | 2 |
+| Volume | Big Data Characteristics | 2 |
 | Generative AI Project Management | Generative AI Project Management | 2 |
-| Black Box Model | Model Types | 2 |
+| Model Development | Model Development | 2 |
+| Black Box Model | Model Types | 3 |
 | Model Types | Model Types | 2 |
+
+## `data-governance.md`
+
+Who decides about data, and the policy, quality and privacy bar
+
+**85 concepts · 116 source articles**
+
+| Concept | Under | Articles |
+| --- | --- | --- |
+| Data Asset Valuation | Governance Activities | 4 |
+| Data Governance Metrics | Governance Activities | 11 |
+| Data Governance Strategy | Governance Activities | 3 |
+| Data Strategy | Governance Activities | 22 |
+| Governance Activities | Governance Activities | 72 |
+| Issue Management | Governance Activities | 9 |
+| Policy Enforcement | Governance Activities | 3 |
+| Readiness Assessment | Governance Activities | 5 |
+| Regulatory Compliance | Governance Activities | 18 |
+| Risk Assessment | Governance Activities | 2 |
+| Data Classification | Data Practices | 3 |
+| Data Cleansing | Data Practices | 5 |
+| Data Integration | Data Practices | 7 |
+| Data Lineage | Data Practices | 9 |
+| Data Practices | Data Practices | 50 |
+| Data Profiling | Data Practices | 10 |
+| Data Visualization | Data Practices | 8 |
+| Master Data Management | Data Practices | 19 |
+| Metadata Management | Data Practices | 31 |
+| Reference Data | Data Practices | 3 |
+| Data Standards | Data Standards | 21 |
+| Data Anonymization | Data Privacy | 2 |
+| Data Privacy | Data Privacy | 24 |
+| Data Security | Data Privacy | 15 |
+| GDPR | Data Privacy | 2 |
+| Informed Consent | Data Privacy | 3 |
+| PIPEDA | Data Privacy | 2 |
+| Personally Identifiable Information | Data Privacy | 6 |
+| Privacy by Design | Data Privacy | 2 |
+| Data Lifecycle | Governance Concepts | 10 |
+| Data Monetization | Governance Concepts | 2 |
+| Data Valuation | Governance Concepts | 6 |
+| Data as an Asset | Governance Concepts | 15 |
+| Data-centric Organization | Governance Concepts | 2 |
+| Governance Concepts | Governance Concepts | 20 |
+| Information Gap | Governance Concepts | 2 |
+| Business Glossary | Governance Artifacts | 9 |
+| Communications Plan | Governance Artifacts | 14 |
+| Data Governance Scorecard | Governance Artifacts | 3 |
+| Governance Artifacts | Governance Artifacts | 17 |
+| Guiding Principles | Governance Artifacts | 3 |
+| Implementation Roadmap | Governance Artifacts | 19 |
+| Operating Model | Governance Artifacts | 12 |
+| Data Stewardship | Data Stewardship | 15 |
+| Accuracy | Data Management | 3 |
+| Completeness | Data Management | 7 |
+| Consistency | Data Management | 3 |
+| Critical Data | Data Management | 6 |
+| Data Management | Data Management | 20 |
+| Data Quality | Data Management | 64 |
+| Data Quality Assessment | Data Management | 5 |
+| Data Quality Business Rules | Data Management | 9 |
+| Data Quality Dimensions | Data Management | 11 |
+| Data Quality Improvement | Data Management | 5 |
+| Data Quality Management | Data Management | 7 |
+| Data Quality Metrics | Data Management | 8 |
+| Data Quality Monitoring | Data Management | 6 |
+| Data Quality Reporting | Data Management | 5 |
+| Data Quality SLA | Data Management | 5 |
+| Data Quality Strategy | Data Management | 2 |
+| Fitness for Purpose | Data Management | 4 |
+| Integrity | Data Management | 4 |
+| Reasonability | Data Management | 3 |
+| Redman Dimensions | Data Management | 3 |
+| Timeliness | Data Management | 3 |
+| Uniqueness | Data Management | 5 |
+| Validity | Data Management | 4 |
+| Beneficence | Data Ethics | 2 |
+| Code of Ethics | Data Ethics | 2 |
+| Data Ethics | Data Ethics | 11 |
+| Data Handling Ethics | Data Ethics | 11 |
+| Ethical Data Culture | Data Ethics | 2 |
+| Ethics Training | Data Ethics | 2 |
+| Justice | Data Ethics | 3 |
+| Respect for Persons | Data Ethics | 2 |
+| Social Responsibility | Data Ethics | 3 |
+| Data Policy | Data Policy | 22 |
+| Data Governance Council | Governance Bodies | 11 |
+| Data Governance Office | Governance Bodies | 5 |
+| Data Governance Steering Committee | Governance Bodies | 4 |
+| Data Stewardship Team | Governance Bodies | 2 |
+| Governance Bodies | Governance Bodies | 8 |
+| DAMA-DMBOK Framework | Frameworks | 5 |
+| Frameworks | Frameworks | 6 |
+| Knowledge Area | Frameworks | 6 |

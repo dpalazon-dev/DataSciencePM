@@ -1,0 +1,86 @@
+{
+  "doc_id": "dmbok-ch17-organizational-change-2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 17 Data Management and Organizational Change Management, §2",
+  "leaf_concepts": [
+    "Laws of Change",
+    "Organizational Change Management",
+    "Change Agent",
+    "Change Resistance",
+    "Change Vision",
+    "Stakeholder Engagement",
+    "Data Governance",
+    "Organizational Culture"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Laws of Change"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Change Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Agent"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Resistance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Change Vision"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Stakeholder Engagement"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Laws of Change",
+      "relation": "explains",
+      "tail": "Change Resistance"
+    },
+    {
+      "head": "Change Agent",
+      "relation": "drives",
+      "tail": "Organizational Change Management"
+    },
+    {
+      "head": "Change Vision",
+      "relation": "required by",
+      "tail": "Organizational Change Management"
+    },
+    {
+      "head": "Stakeholder Engagement",
+      "relation": "reduces",
+      "tail": "Change Resistance"
+    }
+  ]
+}

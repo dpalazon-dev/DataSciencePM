@@ -1,0 +1,181 @@
+{
+  "doc_id": "dmbok-ch14-big-data-and-data-science-1",
+  "source": "DAMA-DMBOK 2nd ed., ch. 14 Big Data and Data Science, §1",
+  "leaf_concepts": [
+    "Big Data",
+    "Data Science",
+    "Data Scientist",
+    "Machine Learning",
+    "Predictive Analytics",
+    "Prescriptive Analytics",
+    "Business Intelligence",
+    "Volume",
+    "Variety",
+    "Velocity",
+    "Data Warehouse",
+    "ETL",
+    "ELT",
+    "Data Lake",
+    "Metadata Management",
+    "Data Quality",
+    "Data Visualization"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Big Data"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Data Science"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Science Roles",
+      "Data Scientist"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Machine Learning"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Predictive Analytics"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Prescriptive Analytics"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Business Intelligence"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Big Data Characteristics",
+      "Volume"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Big Data Characteristics",
+      "Variety"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Big Data Characteristics",
+      "Velocity"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Warehouse"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "ETL"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "ELT"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Lake"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Visualization"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Science",
+      "relation": "analyzes",
+      "tail": "Big Data"
+    },
+    {
+      "head": "Data Scientist",
+      "relation": "performs",
+      "tail": "Data Science"
+    },
+    {
+      "head": "Data Science",
+      "relation": "uses",
+      "tail": "Machine Learning"
+    },
+    {
+      "head": "Data Science",
+      "relation": "uses",
+      "tail": "Predictive Analytics"
+    },
+    {
+      "head": "Data Science",
+      "relation": "uses",
+      "tail": "Prescriptive Analytics"
+    },
+    {
+      "head": "Data Science",
+      "relation": "compares with",
+      "tail": "Business Intelligence"
+    },
+    {
+      "head": "Big Data",
+      "relation": "characterized by",
+      "tail": "Volume"
+    },
+    {
+      "head": "Big Data",
+      "relation": "characterized by",
+      "tail": "Variety"
+    },
+    {
+      "head": "Big Data",
+      "relation": "characterized by",
+      "tail": "Velocity"
+    },
+    {
+      "head": "Data Lake",
+      "relation": "uses",
+      "tail": "ELT"
+    },
+    {
+      "head": "Data Warehouse",
+      "relation": "uses",
+      "tail": "ETL"
+    }
+  ]
+}

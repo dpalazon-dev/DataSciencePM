@@ -40,5 +40,25 @@
 
   "Proof of Concept": "Proof of Concept (PoC)",
   "Project Artifacts": "Project Deliverables",
-  "Project Failure Causes": "Project Risk"
+  "Project Failure Causes": "Project Risk",
+
+  "Centralized Data Governance": "Centralized Operating Model",
+  "Federated Data Governance": "Federated Operating Model",
+  "Replicated Data Governance": "Replicated Operating Model",
+  "Operating Framework": "Operating Model",
+
+  "Data Management Maturity Assessment (DMMA)": "Data Management Maturity Assessment",
+  "Capability Maturity Assessment": "Data Management Maturity Assessment",
+  "General Data Protection Regulation (GDPR)": "GDPR",
+  "Personally Identifiable Information (PII)": "Personally Identifiable Information",
+  "Massively Parallel Processing (MPP)": "Massively Parallel Processing",
+  "Master Data Management (MDM)": "Master Data Management",
+  "Natural Language Processing (NLP)": "Natural Language Processing",
+  "Explainable AI (XAI)": "Explainable AI",
+  "Internet of Things (IoT)": "Internet of Things",
+  "Return on Investment (ROI)": "Return on Investment",
+  "Project Management Office (PMO)": "Project Management Office",
+  "Capability Maturity Model Integration (CMMI-DMM)": "CMMI Data Management Maturity Model",
+  "Data Quality Service Level Agreement": "Data Quality SLA",
+  "Model Development Process (MDP)": "Model Development Process"
 }

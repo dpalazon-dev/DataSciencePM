@@ -1,0 +1,55 @@
+{
+  "doc_id": "dmbok-ch02-data-handling-ethics-3_3",
+  "source": "DAMA-DMBOK 2nd ed., ch. 2 Data Handling Ethics, §3.3",
+  "leaf_concepts": [
+    "Data Privacy",
+    "Right to be Forgotten",
+    "Personally Identifiable Information (PII)",
+    "Data Handling Ethics",
+    "Data as an Asset"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Privacy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Right to be Forgotten"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Personally Identifiable Information (PII)"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Data Handling Ethics"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data as an Asset"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Right to be Forgotten",
+      "relation": "part of",
+      "tail": "Data Privacy"
+    },
+    {
+      "head": "Data Handling Ethics",
+      "relation": "governs",
+      "tail": "Personally Identifiable Information (PII)"
+    }
+  ]
+}

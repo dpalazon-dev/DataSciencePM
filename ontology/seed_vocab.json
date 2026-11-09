@@ -6,8 +6,9 @@
     "Teams and Roles",
     "Product Management",
     "AI and ML Project Management",
-    "Project Practices"
+    "Project Practices",
+    "Data Governance"
   ],
   "drop_if_generic": true,
-  "notes": "Derived from the six categories the source site (datascience-pm.com) uses to organise its own content, renamed for explicitness and to avoid a top category that restates the root. Site categories were: agile, artificial-intelligence, life-cycle, product-management, project-management, team."
+  "notes": "The first six are derived from the categories the source site (datascience-pm.com) uses to organise its own content, renamed for explicitness and to avoid a top category that restates the root. Site categories were: agile, artificial-intelligence, life-cycle, product-management, project-management, team. 'Data Governance' was added when the DAMA-DMBOK2 corpus was ingested: chapters 1, 2, 3 and 13 (Data Management, Data Handling Ethics, Data Governance, Data Quality) have no home under the original six, and the alternative was scattering them across Project Practices. It is the only new branch the DMBOK is allowed to grow - chapters 4-12 were deliberately left out of the corpus precisely to avoid branches for data architecture, modeling, storage and integration. DMBOK chapters 15 and 16-17 route to Project Practices and Teams and Roles respectively; chapter 14 routes to Life Cycle Models and AI and ML Project Management."
 }

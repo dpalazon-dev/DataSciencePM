@@ -1,0 +1,103 @@
+{
+  "doc_id": "dmbok-ch15-maturity-assessment-1",
+  "source": "DAMA-DMBOK 2nd ed., ch. 15 Data Management Maturity Assessment, §1",
+  "leaf_concepts": [
+    "Data Management Maturity Assessment",
+    "Capability Maturity Model",
+    "Maturity Level",
+    "Maturity Baseline",
+    "Implementation Roadmap",
+    "Gap Analysis",
+    "Data Strategy",
+    "Data Governance",
+    "Continuous Improvement"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Data Management Maturity Assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Capability Maturity Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Maturity Level"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Maturity Baseline"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Implementation Roadmap"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Gap Analysis"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Continuous Improvement"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Management Maturity Assessment",
+      "relation": "uses",
+      "tail": "Capability Maturity Model"
+    },
+    {
+      "head": "Capability Maturity Model",
+      "relation": "defines",
+      "tail": "Maturity Level"
+    },
+    {
+      "head": "Data Management Maturity Assessment",
+      "relation": "produces",
+      "tail": "Maturity Baseline"
+    },
+    {
+      "head": "Data Management Maturity Assessment",
+      "relation": "produces",
+      "tail": "Gap Analysis"
+    },
+    {
+      "head": "Gap Analysis",
+      "relation": "produces",
+      "tail": "Implementation Roadmap"
+    },
+    {
+      "head": "Data Management Maturity Assessment",
+      "relation": "aligns with",
+      "tail": "Data Strategy"
+    }
+  ]
+}

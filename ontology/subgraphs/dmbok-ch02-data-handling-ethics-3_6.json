@@ -1,0 +1,102 @@
+{
+  "doc_id": "dmbok-ch02-data-handling-ethics-3_6",
+  "source": "DAMA-DMBOK 2nd ed., ch. 2 Data Handling Ethics, §3.6",
+  "leaf_concepts": [
+    "Data Governance",
+    "Data Handling Ethics",
+    "Code of Ethics",
+    "Data Standards",
+    "Data Policy",
+    "Data Stewardship",
+    "Data Science",
+    "Business Intelligence",
+    "Regulatory Compliance",
+    "Social Responsibility"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Data Handling Ethics"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Code of Ethics"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Standards"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Policy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Stewardship"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Data Science"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Business Intelligence"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Regulatory Compliance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Social Responsibility"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Governance",
+      "relation": "oversees",
+      "tail": "Data Handling Ethics"
+    },
+    {
+      "head": "Data Governance",
+      "relation": "sets",
+      "tail": "Data Standards"
+    },
+    {
+      "head": "Data Governance",
+      "relation": "reviews",
+      "tail": "Data Science"
+    },
+    {
+      "head": "Code of Ethics",
+      "relation": "binds",
+      "tail": "Data Stewardship"
+    },
+    {
+      "head": "Data Handling Ethics",
+      "relation": "extends",
+      "tail": "Social Responsibility"
+    }
+  ]
+}

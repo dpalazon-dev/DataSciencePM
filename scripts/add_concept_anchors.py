@@ -42,6 +42,7 @@ KNOWLEDGE = ROOT / "knowledge"
 GUIDES = [
     "methodology", "phases", "project-structure",
     "roles-and-collaboration", "practices", "ai-assisted-delivery",
+    "data-governance",
 ]
 HEADING = re.compile(r"^(#{2,6})\s+(.*?)\s*$")
 ANCHOR = re.compile(r'^<a id="([^"]+)"></a>\s*$')

@@ -59,7 +59,7 @@ are in \`${guideDir}/project.md\`.
 
 ## Which one to read
 
-**Read one, not six.** Each is ~2,500 words and they are written to be loaded individually.
+**Read one, not seven.** Each is ~2,500 words and they are written to be loaded individually.
 
 | Read | When you are… |
 | --- | --- |

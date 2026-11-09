@@ -1,0 +1,209 @@
+{
+  "doc_id": "dmbok-ch14-big-data-and-data-science-1_3-part2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 14 Big Data and Data Science, §1.3 (2/2)",
+  "leaf_concepts": [
+    "Data Mining",
+    "Text Mining",
+    "Machine Learning",
+    "Unsupervised Learning",
+    "Supervised Learning",
+    "Profiling",
+    "Data Reduction",
+    "Association",
+    "Clustering",
+    "Predictive Analytics",
+    "Prescriptive Analytics",
+    "Operational Analytics",
+    "Unstructured Data Analytics",
+    "Data Visualization",
+    "Data Visualization Tools",
+    "Data Mashups",
+    "Data Scientist",
+    "Sentiment Analysis",
+    "Business Intelligence",
+    "AI Ethics"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Techniques",
+      "Data Mining"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Techniques",
+      "Text Mining"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Machine Learning"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Machine Learning",
+      "Unsupervised Learning"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Machine Learning",
+      "Supervised Learning"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Techniques",
+      "Profiling"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Techniques",
+      "Data Reduction"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Techniques",
+      "Association"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Techniques",
+      "Clustering"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Predictive Analytics"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Prescriptive Analytics"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Operational Analytics"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Unstructured Data Analytics"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Visualization"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Science Tools",
+      "Data Visualization Tools"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Techniques",
+      "Data Mashups"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Science Roles",
+      "Data Scientist"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Techniques",
+      "Sentiment Analysis"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Business Intelligence"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Responsible AI",
+      "AI Ethics"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Mining",
+      "relation": "is a",
+      "tail": "Unsupervised Learning"
+    },
+    {
+      "head": "Text Mining",
+      "relation": "uses",
+      "tail": "Data Mining"
+    },
+    {
+      "head": "Data Mining",
+      "relation": "uses",
+      "tail": "Profiling"
+    },
+    {
+      "head": "Data Mining",
+      "relation": "uses",
+      "tail": "Clustering"
+    },
+    {
+      "head": "Data Mining",
+      "relation": "uses",
+      "tail": "Association"
+    },
+    {
+      "head": "Data Mining",
+      "relation": "uses",
+      "tail": "Data Reduction"
+    },
+    {
+      "head": "Predictive Analytics",
+      "relation": "is a",
+      "tail": "Supervised Learning"
+    },
+    {
+      "head": "Prescriptive Analytics",
+      "relation": "extends",
+      "tail": "Predictive Analytics"
+    },
+    {
+      "head": "Unstructured Data Analytics",
+      "relation": "uses",
+      "tail": "Text Mining"
+    },
+    {
+      "head": "Operational Analytics",
+      "relation": "uses",
+      "tail": "Predictive Analytics"
+    },
+    {
+      "head": "Data Visualization",
+      "relation": "uses",
+      "tail": "Data Visualization Tools"
+    },
+    {
+      "head": "Data Visualization",
+      "relation": "risks",
+      "tail": "AI Ethics"
+    }
+  ]
+}

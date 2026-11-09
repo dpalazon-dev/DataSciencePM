@@ -1,0 +1,125 @@
+{
+  "doc_id": "dmbok-ch13-data-quality-4-4_3",
+  "source": "DAMA-DMBOK 2nd ed., ch. 13 Data Quality, §4-4.3",
+  "leaf_concepts": [
+    "Accuracy",
+    "Completeness",
+    "Data Quality Dimensions",
+    "Preventive Actions",
+    "Corrective Actions",
+    "Data Quality Audit",
+    "Data Cleansing",
+    "Data Quality Business Rules",
+    "Data Quality",
+    "Root Cause Analysis",
+    "SDLC",
+    "Data Standards",
+    "Data Quality Monitoring"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Accuracy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Completeness"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Dimensions"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Quality Techniques",
+      "Preventive Actions"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Quality Techniques",
+      "Corrective Actions"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Quality Techniques",
+      "Data Quality Audit"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Cleansing"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Business Rules"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Quality Techniques",
+      "Root Cause Analysis"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Delivery Lifecycle",
+      "SDLC"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Standards"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Monitoring"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Preventive Actions",
+      "relation": "avoids",
+      "tail": "Corrective Actions"
+    },
+    {
+      "head": "Data Quality Audit",
+      "relation": "verifies",
+      "tail": "Data Quality Business Rules"
+    },
+    {
+      "head": "Preventive Actions",
+      "relation": "embedded in",
+      "tail": "SDLC"
+    },
+    {
+      "head": "Corrective Actions",
+      "relation": "uses",
+      "tail": "Data Cleansing"
+    },
+    {
+      "head": "Data Quality Audit",
+      "relation": "supports",
+      "tail": "Data Quality Monitoring"
+    }
+  ]
+}

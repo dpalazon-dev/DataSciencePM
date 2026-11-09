@@ -822,6 +822,210 @@ las notas, que la entrevista mapee bien. `ask.js` tiene una **costura de driver*
 falsear un TTY sobre un pipe no es fiel: readline entra en modo terminal y se traga toda la
 entrada en la primera pregunta. Se prueba mi lógica, no readline.
 
+## 📚 Ingesta del DAMA-DMBOK2, ASUM-DM y CPMAI (2026-07-23)
+
+Corpus ampliado de **88 → 199 documentos** (845.787 → 1.472.267 caracteres). La ontología
+pasa de **192/204/93** a **425 nodos / 469 aristas is-a / 136 relaciones**, y de **seis a
+siete ramas** de primer nivel.
+
+### Los dos PDF que trajo el usuario
+
+- **`Designing_Data_Governance_With_DAMA_DMBOK_Framewor.pdf` no es un libro.** Es un artículo
+  de 11 páginas — Awit Lela Sigi, *Jurnal Teknobisnis* 2022, Vol. 8(2), 79-89 — que aplica el
+  DMBOK a una eléctrica indonesia. **Descartado** por decisión del usuario: fuente secundaria
+  sobre un libro que ya entra de primera mano. Mismo criterio que descartó el folleto de IBM
+  SPSS Modeler.
+- **`dama-dmbok-...-2nd-edition.pdf` sí lo es.** 17 capítulos, 1.581.248 caracteres útiles.
+
+### Extracción: `pdftotext` **sin** `-layout`
+
+Con `-layout` el texto sale **truncado por la derecha** — «regardless of whether they have a
+formal D» / «Governance program exercise…» — y con 3.789 caracteres corruptos. Sin `-layout`:
+sin truncado y solo 724 corruptos. **No usar `-layout` con este PDF.**
+
+### El detalle que decide el troceo
+
+`params.min_weight = 2` y el peso de arista es el nº de documentos que la respaldan. Luego
+**si el DMBOK entra como un documento, todo concepto exclusivo suyo tiene peso 1 y la poda lo
+elimina**: no aportaría un solo nodo. Trocear no es preferencia, es obligatorio.
+
+Troceo elegido: **por sección, solo los capítulos en dominio** → 105 documentos, 581.120
+caracteres, mediana 4,9k (la del corpus previo era 9,6k). 196 secciones sueltas habrían hecho
+del DMBOK el 69% del recuento, así que se empaquetan secciones consecutivas del mismo bloque
+de nivel 1 hasta ~6k.
+
+### Alcance: 8 capítulos de 17 (decisión del usuario)
+
+Entran **1, 2, 3, 13, 14, 15, 16, 17**. Quedan fuera **4-12** (arquitectura, modelado,
+almacenamiento, seguridad, integración, contenido, MDM, DW/BI, metadatos): son ingeniería de
+sistemas de datos, no gestión de proyectos. Con los 17 la ontología crecería tres o cuatro
+ramas y el repo cambiaría de identidad; con ocho crece **una sola**, `Data Governance`, que es
+lo que autoriza el invariante de CLAUDE.md.
+
+Enrutado: cap. 1/2/3/13 → `Data Governance`; cap. 14 → `Life Cycle Models` + `AI and ML
+Project Management`; cap. 15 → `Project Practices`; cap. 16/17 → `Teams and Roles`.
+
+### Tres trampas del parseo, todas resueltas y todas reincidentes
+
+1. **Las notas al pie pasan por cabeceras de sección.** `88 Sourced and used with permission…`
+   casa con `^\d+(\.\d+)*\s+`. La nota 88 se llevó **21.765 caracteres** de contenido ajeno, y
+   la 85 otros 17.816. Solución: exigir numeración **consecutiva** dentro del capítulo.
+2. **Los rótulos de los diagramas de contexto también.** En el cap. 14, `2. Choose Data`,
+   `3. Acquire & Ingest Data Source(s)` y `4. Develop Data Science Hypotheses &` ocuparon el
+   turno de las secciones reales; `4.` se tragó **54.977 caracteres**. Solución: una cabecera
+   real va seguida de prosa o de su propia subsección.
+3. **Medir la prosa por longitud rompe otras.** Con umbral de 120 caracteres,
+   `5. Kotter's Eight Stage Process` se rechazó porque su línea siguiente tiene 107, y todo el
+   resto del cap. 17 cayó dentro de §4.8 (70.941 caracteres). Solución: **puntuación de
+   frase**, no longitud.
+
+### ASUM-DM, CPMAI y R&D
+
+- **Research and Development ya estaba** en el corpus (`research-and-development.md`) y en
+  [methodology.md](knowledge/methodology.md), citado como fuente en cuatro guías. Nada que hacer.
+- **ASUM-DM** (0 menciones previas): datasheet oficial de IBM + artículo de Medium. Cinco
+  fases — Analyze, Design, Configure & Build, Deploy, Operate & Optimize — con flujo
+  transversal de gestión alineado a PMI/PRINCE2 y validación por V-model.
+- **CPMAI** (0 menciones previas): tres fuentes. Seis fases sobre CRISP-DM, con **Model
+  Operationalization** en lugar de Deployment. Nació en Cognilytica, hoy certificación del
+  PMI. **El propio datascience-pm.com no lo cubre** — el sesgo de la fuente primaria lo
+  explica, no es un olvido nuestro.
+- Se añadió además el **Model Development Process** (Biecek, arXiv 1907.04461), que compara
+  CRISP-DM, ASUM-DM y RUP.
+
+⚠️ **Cuatro de esos seis documentos son resúmenes del fetch, no texto íntegro** (`extraction:
+"web-summary"` en el manifiesto). PMI devuelve 403 y Cognilytica redirige a PMI. Los dos
+íntegros son el datasheet de IBM y el paper de arXiv (`extraction: "full-text"`).
+
+### Sesgo del corpus: **ha cambiado de sitio**
+
+NOTES.md avisaba de sesgo hacia ciclos de vida. Ya no es el caso. Pesos de rama ahora:
+
+| Rama | Peso | Antes |
+|---|---|---|
+| Project Practices | 144 | 56 |
+| Teams and Roles | 117 | 37 |
+| **Data Governance** | **89** | — |
+| Life Cycle Models | 65 | 52 |
+| AI and ML Project Management | 59 | 29 |
+| Agile and Iterative Methods | 50 | 46 |
+| Product Management | 30 | 15 |
+
+`Life Cycle Models` pasa de **1ª a 4ª**. No porque haya perdido nada, sino porque los
+capítulos 15/16/17 del DMBOK cargan `Project Practices` y `Teams and Roles`. **El sesgo ahora
+es hacia gobierno y organización.** Vigilarlo al escribir las guías.
+
+### Dos correcciones tras la primera pasada
+
+- **Las dimensiones de calidad se perdieron enteras en la poda.** Solo las había listado en
+  §1.3, luego peso 1 cada una. Pero un grep sobre el corpus muestra que el texto las nombra en
+  **10 de los 17 documentos** del cap. 13. Corregido donde el texto lo respalda — no es
+  inflado, era infrarreporte. Sobreviven las 8.
+- **`Data Quality Frameworks` quedó como grupo hueco.** Strong-Wang e ISO 8000 aparecen en una
+  sola sección cada uno; el grupo se eliminó y sus miembros cuelgan de donde toca.
+
+### Relaciones: 213 etiquetas distintas → 23
+
+La proliferación que avisa LLMs4OL («answer-set mapping»). Se creó
+`ontology/relation_aliases.json` con **118 entradas**. ⚠️ **Solo se fusionan sinónimos de la
+misma dirección**: el script no invierte `head`/`tail`, así que `part of` e `includes` siguen
+separados aunque sean inversos — fusionarlos invertiría el sentido de la arista.
+
+### Procedencia del libro (decisión del usuario)
+
+Formato **libro + capítulo y sección**: `DAMA-DMBOK 2nd ed., ch. 3 Data Governance, §2.9-2.10`.
+Sin URL, pero trazable. **Falta extender el formato de la tabla de Sources en
+[knowledge/SCHEMA.md](knowledge/SCHEMA.md)**, que hoy asume URL.
+
+⚠️ **Licencia:** el DMBOK es *all rights reserved* y este repo es público. `.corpus/` está en
+`.gitignore`, así que el texto crudo no se publica, y las guías son prosa propia. Mantenerlo
+así.
+
+## ✍️ Las siete guías (2026-07-23)
+
+Escrita `knowledge/data-governance.md` y reescritas las seis existentes contra el grafo nuevo.
+`check_guides.py` pasa y los 122 tests del instalador también.
+
+| Guía | Palabras | Cobertura |
+|---|---|---|
+| methodology | 2.496 | 33/33 |
+| phases | 2.490 | 48/48 |
+| project-structure | 2.487 | 45/45 |
+| roles-and-collaboration | 2.494 | 97/101 |
+| practices | 2.490 | 54/54 |
+| ai-assisted-delivery | 2.498 | 51/51 |
+| **data-governance** | **2.399** | **81/85** |
+
+**Total 17.354 palabras ≈ 23k tokens**, y se cargan de una en una.
+
+### El tope de 2.500 palabras ahora es el cuello de botella real
+
+Las seis guías previas ya estaban en el tope — `practices.md` estaba **exactamente en 2.500**.
+El corpus creció un 74% y la ontología un 121%, pero el presupuesto de prosa solo creció lo
+que aporta una guía nueva. Consecuencia: **absorber ~150 conceptos nuevos en las seis
+existentes fue recortar, no ampliar.** Cada guía quedó a menos de 15 palabras del tope.
+
+**Si el grafo vuelve a crecer, ya no hay hueco.** Las opciones serán subir el tope (el
+argumento original — «seis guías × 8.000 palabras = 75k tokens» — asume cargarlas todas, y
+README dice explícitamente que se carga una), o partir alguna guía. No es una decisión que
+convenga tomar en caliente a mitad de una ingesta.
+
+### Por qué una séptima guía es legítima
+
+⚠️ **CLAUDE.md y SCHEMA.md se contradecían.** CLAUDE.md decía que una séptima guía significa
+que «la ontología creció una séptima rama»; SCHEMA.md dice que el mapeo rama→guía es
+muchos-a-muchos y que una guía nueva se justifica «cuando una pregunta que el proyecto debe
+responder no tiene casa, **no porque el grafo creciera**». Mandó SCHEMA.md, que es el
+contrato. La justificación registrada es la suya: ninguna de las seis respondía quién decide
+sobre el dato, qué política lo obliga, qué listón de calidad debe pasar ni qué ley de
+privacidad aplica.
+
+### Decisiones de reparto que no son obvias
+
+- **Roles de gobierno → `roles-and-collaboration`, actividades de gobierno →
+  `data-governance`.** Partir por rol-vs-actividad mantiene la convención que ya existía
+  (Data Science Roles, AI Roles y Scrum Roles ya vivían juntos).
+- **`Operating Models` → roles**, fusionado con las estructuras de equipo que ya había: el
+  DMBOK y el corpus original describen la misma familia (centralizado / descentralizado /
+  híbrido / federado) con dos vocabularios.
+- **`practices.md` pierde «ethics» de su línea de propósito** pero conserva `Data Science
+  Ethics`. La ética *del dato* (privacidad, consentimiento, PII) se fue a `data-governance`;
+  la ética *del proyecto* (sesgo del modelador, transparencia, malinterpretación) se queda.
+
+### Tres trampas del validador, todas reincidentes
+
+1. **El matcher va línea a línea.** `plain()` procesa una línea cada vez, así que un concepto
+   partido por el salto de línea del markdown **nunca casa**. Pasó con «Knowledge / Discovery
+   in Databases» y con «integrate and align / data». Si un concepto aparece como ausente y
+   juras que está escrito, busca el salto de línea.
+2. **El plural no es libre.** `mention()` permite una `s` final opcional, pero no `y→ies`:
+   «data policies» no casa con `Data Policy`, y «operating model» no casa con
+   `Operating Models`. Hay que escribir la forma exacta al menos una vez.
+3. **Comprimir `Sources` borra conceptos.** Cuatro conceptos de `methodology.md` solo estaban
+   mencionados en la bibliografía. Al acortarla desaparecieron de la cobertura — y era lo
+   correcto, porque `add_concept_anchors.py` considera `Sources` **inelegible**: un ancla ahí
+   manda al lector a la bibliografía en vez de al tema. Se rescribieron en el cuerpo.
+
+### Los tests del instalador citan las guías literalmente
+
+`deep.test.mjs` afirma que `dspm deep` cita *textualmente* una frase de `practices.md`.
+Reescribí «is a KPI» → «is a key performance indicator» para satisfacer al matcher de
+conceptos y **rompí el test**. El test tiene razón y el arreglo fue revertir la frase, no
+tocar el test: la cobertura del concepto ya la daba la mención completa dos párrafos después.
+**Antes de reescribir una frase de una guía, comprobar que ningún test la cita.**
+
+### Ausencias que son correctas
+
+8 conceptos sin ancla, todos **nodos contenedor** que inventó la inducción para agrupar
+(`Governance Activities`, `Data Practices`, `Change Models`, `Data Management Roles`…). Ningún
+artículo del corpus los nombra, así que no hay prosa donde anclarlos. `check_guides.py` ya lo
+trata como informativo. No inventarles una sección.
+
+### Procedencia del libro, ya aplicada
+
+`SCHEMA.md` extendido: las fuentes web siguen siendo enlaces markdown, las de libro se citan
+`DAMA-DMBOK 2nd ed., ch. 3 Data Governance, §2.9-2.10`. Sin URL y sin fingir que la hay.
+
 ## 🔒 APLAZADO — no tocar todavía
 
 - **`dspm i <variante>` y todo lo que dependa de él.** Se define **lo último**, cuando exista

@@ -1,0 +1,100 @@
+{
+  "doc_id": "dmbok-ch13-data-quality-4_4-4_5",
+  "source": "DAMA-DMBOK 2nd ed., ch. 13 Data Quality, §4.4-4.5",
+  "leaf_concepts": [
+    "Completeness",
+    "Redman Dimensions",
+    "Data Quality Metrics",
+    "Data Quality Dimensions",
+    "Statistical Process Control",
+    "Control Chart",
+    "Data Quality Monitoring",
+    "Key Performance Indicator (KPI)",
+    "Data Quality Reporting",
+    "Critical Data"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Completeness"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Redman Dimensions"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Metrics"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Dimensions"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Quality Techniques",
+      "Statistical Process Control"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Quality Techniques",
+      "Control Chart"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Monitoring"
+    ],
+    [
+      "Data Science Project Management",
+      "Product Management",
+      "Success Metrics",
+      "Key Performance Indicator (KPI)"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Reporting"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Critical Data"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Quality Metrics",
+      "relation": "derived from",
+      "tail": "Data Quality Dimensions"
+    },
+    {
+      "head": "Statistical Process Control",
+      "relation": "monitors",
+      "tail": "Data Quality Metrics"
+    },
+    {
+      "head": "Control Chart",
+      "relation": "visualizes",
+      "tail": "Statistical Process Control"
+    },
+    {
+      "head": "Data Quality Metrics",
+      "relation": "focuses on",
+      "tail": "Critical Data"
+    }
+  ]
+}

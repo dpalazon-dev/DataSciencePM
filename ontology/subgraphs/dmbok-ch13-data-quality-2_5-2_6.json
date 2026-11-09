@@ -1,0 +1,133 @@
+{
+  "doc_id": "dmbok-ch13-data-quality-2_5-2_6",
+  "source": "DAMA-DMBOK 2nd ed., ch. 13 Data Quality, §2.5-2.6",
+  "leaf_concepts": [
+    "Completeness",
+    "Data Quality Dimensions",
+    "Data Quality Improvement",
+    "Preventive Actions",
+    "Corrective Actions",
+    "Root Cause Analysis",
+    "Business Case",
+    "Risk Management",
+    "Critical Data",
+    "Data Quality Metrics",
+    "Data Quality Assessment",
+    "Implementation Roadmap",
+    "Data Steward",
+    "Data Owner"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Completeness"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Dimensions"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Improvement"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Quality Techniques",
+      "Preventive Actions"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Quality Techniques",
+      "Corrective Actions"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Quality Techniques",
+      "Root Cause Analysis"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Business Case"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Critical Data"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Metrics"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Implementation Roadmap"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Owner"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Quality Improvement",
+      "relation": "prioritized by",
+      "tail": "Business Case"
+    },
+    {
+      "head": "Data Quality Improvement",
+      "relation": "uses",
+      "tail": "Preventive Actions"
+    },
+    {
+      "head": "Data Quality Improvement",
+      "relation": "uses",
+      "tail": "Corrective Actions"
+    },
+    {
+      "head": "Root Cause Analysis",
+      "relation": "targets",
+      "tail": "Preventive Actions"
+    },
+    {
+      "head": "Data Owner",
+      "relation": "approves",
+      "tail": "Data Quality Improvement"
+    }
+  ]
+}

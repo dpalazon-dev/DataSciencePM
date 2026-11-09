@@ -1,0 +1,110 @@
+{
+  "doc_id": "dmbok-ch03-data-governance-2_15-2_17",
+  "source": "DAMA-DMBOK 2nd ed., ch. 3 Data Governance, §2.15-2.17",
+  "leaf_concepts": [
+    "Data Governance Council",
+    "Architecture Review Board",
+    "Data Steward",
+    "Data Strategy",
+    "Data Asset Valuation",
+    "Data as an Asset",
+    "Implementation Roadmap",
+    "Business Case",
+    "Operating Framework",
+    "Data Governance Metrics"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Bodies",
+      "Data Governance Council"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Bodies",
+      "Architecture Review Board"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Data Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Asset Valuation"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data as an Asset"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Implementation Roadmap"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Business Case"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Operating Framework"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance Metrics"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Governance Council",
+      "relation": "coordinates with",
+      "tail": "Architecture Review Board"
+    },
+    {
+      "head": "Data Governance Council",
+      "relation": "sponsors",
+      "tail": "Data Asset Valuation"
+    },
+    {
+      "head": "Data Asset Valuation",
+      "relation": "quantifies",
+      "tail": "Data as an Asset"
+    },
+    {
+      "head": "Data Asset Valuation",
+      "relation": "justifies",
+      "tail": "Business Case"
+    },
+    {
+      "head": "Data Steward",
+      "relation": "maintains",
+      "tail": "Data Strategy"
+    },
+    {
+      "head": "Operating Framework",
+      "relation": "sustained by",
+      "tail": "Data Governance Metrics"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "doc_id": "dmbok-ch15-maturity-assessment-3",
+  "source": "DAMA-DMBOK 2nd ed., ch. 15 Data Management Maturity Assessment, §3",
+  "leaf_concepts": [
+    "Maturity Framework",
+    "Communications Plan",
+    "Metadata Management",
+    "Data Standards",
+    "Data Policy",
+    "Business Intelligence",
+    "Data Management Maturity Assessment"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Maturity Framework"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Communications Plan"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Standards"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Policy"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Business Intelligence"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Data Management Maturity Assessment"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Maturity Framework",
+      "relation": "is a tool for",
+      "tail": "Data Management Maturity Assessment"
+    },
+    {
+      "head": "Metadata Management",
+      "relation": "evidences",
+      "tail": "Data Management Maturity Assessment"
+    },
+    {
+      "head": "Data Standards",
+      "relation": "evidences",
+      "tail": "Data Management Maturity Assessment"
+    }
+  ]
+}

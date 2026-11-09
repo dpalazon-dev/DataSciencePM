@@ -1,0 +1,104 @@
+{
+  "doc_id": "dmbok-ch17-organizational-change-9_4-9_5",
+  "source": "DAMA-DMBOK 2nd ed., ch. 17 Data Management and Organizational Change Management, §9.4-9.5",
+  "leaf_concepts": [
+    "Communications Plan",
+    "Change Communication",
+    "Stakeholder Engagement",
+    "Key Performance Indicator (KPI)",
+    "Data Management",
+    "Data Management Organization",
+    "Business Case",
+    "Organizational Culture",
+    "Change Vision",
+    "Executive Sponsor"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Communications Plan"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Change Communication"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Stakeholder Engagement"
+    ],
+    [
+      "Data Science Project Management",
+      "Product Management",
+      "Success Metrics",
+      "Key Performance Indicator (KPI)"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Team Structures",
+      "Data Management Organization"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Business Case"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Change Vision"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Executive Sponsor"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Communications Plan",
+      "relation": "schedules",
+      "tail": "Change Communication"
+    },
+    {
+      "head": "Communications Plan",
+      "relation": "measured by",
+      "tail": "Key Performance Indicator (KPI)"
+    },
+    {
+      "head": "Change Communication",
+      "relation": "sustains",
+      "tail": "Data Management Organization"
+    },
+    {
+      "head": "Change Communication",
+      "relation": "renews",
+      "tail": "Business Case"
+    },
+    {
+      "head": "Change Communication",
+      "relation": "shifts",
+      "tail": "Organizational Culture"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "doc_id": "dmbok-ch01-data-management-2_6",
+  "source": "DAMA-DMBOK 2nd ed., ch. 1 Data Management, §2.6",
+  "leaf_concepts": [
+    "Data Strategy",
+    "Data Management",
+    "Data Management Charter",
+    "Implementation Roadmap",
+    "Guiding Principles",
+    "Chief Data Officer",
+    "Data Governance",
+    "Data Governance Council",
+    "Data Stewardship",
+    "Data Quality",
+    "Data Security",
+    "Risk Management",
+    "Knowledge Area"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Data Management Charter"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Implementation Roadmap"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Guiding Principles"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Chief Data Officer"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Governance Council"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Stewardship"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Security"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Frameworks",
+      "Knowledge Area"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Strategy",
+      "relation": "derived from",
+      "tail": "Data Management"
+    },
+    {
+      "head": "Data Strategy",
+      "relation": "produces",
+      "tail": "Data Management Charter"
+    },
+    {
+      "head": "Data Strategy",
+      "relation": "produces",
+      "tail": "Implementation Roadmap"
+    },
+    {
+      "head": "Chief Data Officer",
+      "relation": "owns",
+      "tail": "Data Strategy"
+    },
+    {
+      "head": "Data Governance Council",
+      "relation": "enacts",
+      "tail": "Data Strategy"
+    },
+    {
+      "head": "Data Strategy",
+      "relation": "covers",
+      "tail": "Knowledge Area"
+    }
+  ]
+}

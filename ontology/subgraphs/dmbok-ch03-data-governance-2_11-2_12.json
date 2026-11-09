@@ -1,0 +1,95 @@
+{
+  "doc_id": "dmbok-ch03-data-governance-2_11-2_12",
+  "source": "DAMA-DMBOK 2nd ed., ch. 3 Data Governance, §2.11-2.12",
+  "leaf_concepts": [
+    "Regulatory Compliance",
+    "Data Policy",
+    "Implementation Roadmap",
+    "Business Glossary",
+    "Data Asset Valuation",
+    "Federated Data Governance",
+    "Data Management Maturity Assessment",
+    "Risk Management"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Regulatory Compliance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Policy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Implementation Roadmap"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Business Glossary"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Asset Valuation"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Operating Models",
+      "Federated Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Data Management Maturity Assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Regulatory Compliance",
+      "relation": "requires",
+      "tail": "Data Policy"
+    },
+    {
+      "head": "Regulatory Compliance",
+      "relation": "drives",
+      "tail": "Implementation Roadmap"
+    },
+    {
+      "head": "Regulatory Compliance",
+      "relation": "part of",
+      "tail": "Risk Management"
+    },
+    {
+      "head": "Implementation Roadmap",
+      "relation": "produces",
+      "tail": "Business Glossary"
+    },
+    {
+      "head": "Implementation Roadmap",
+      "relation": "produces",
+      "tail": "Data Asset Valuation"
+    },
+    {
+      "head": "Federated Data Governance",
+      "relation": "phases",
+      "tail": "Implementation Roadmap"
+    }
+  ]
+}

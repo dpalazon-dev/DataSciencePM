@@ -1,0 +1,117 @@
+{
+  "doc_id": "dmbok-ch13-data-quality-6-6_2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 13 Data Quality, §6-6.2",
+  "leaf_concepts": [
+    "Data Governance",
+    "Data Quality Policy",
+    "Data Quality Metrics",
+    "Data Quality Management",
+    "Data Policy",
+    "Data Standards",
+    "Data Steward",
+    "Data Quality Reporting",
+    "Issue Management",
+    "Data Stewardship",
+    "Key Performance Indicator (KPI)",
+    "Data Quality Service Level Agreement"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Policy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Metrics"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Policy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Standards"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Reporting"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Issue Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Stewardship"
+    ],
+    [
+      "Data Science Project Management",
+      "Product Management",
+      "Success Metrics",
+      "Key Performance Indicator (KPI)"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Service Level Agreement"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Governance",
+      "relation": "issues",
+      "tail": "Data Quality Policy"
+    },
+    {
+      "head": "Data Quality Policy",
+      "relation": "is a",
+      "tail": "Data Policy"
+    },
+    {
+      "head": "Data Quality Policy",
+      "relation": "enforces",
+      "tail": "Data Standards"
+    },
+    {
+      "head": "Data Quality Metrics",
+      "relation": "reports to",
+      "tail": "Data Governance"
+    },
+    {
+      "head": "Data Stewardship",
+      "relation": "executes",
+      "tail": "Data Quality Policy"
+    }
+  ]
+}

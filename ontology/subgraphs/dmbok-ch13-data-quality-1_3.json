@@ -1,0 +1,201 @@
+{
+  "doc_id": "dmbok-ch13-data-quality-1_3",
+  "source": "DAMA-DMBOK 2nd ed., ch. 13 Data Quality, §1.3 (1/3)",
+  "leaf_concepts": [
+    "Data Quality",
+    "Critical Data",
+    "Data Quality Dimensions",
+    "Accuracy",
+    "Completeness",
+    "Consistency",
+    "Currency",
+    "Timeliness",
+    "Validity",
+    "Uniqueness",
+    "Integrity",
+    "Reasonability",
+    "Strong-Wang Framework",
+    "Redman Dimensions",
+    "Data Quality Business Rules",
+    "Fitness for Purpose",
+    "Data Quality Assessment",
+    "Risk Management"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Critical Data"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Dimensions"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Accuracy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Completeness"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Consistency"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Currency"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Timeliness"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Validity"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Uniqueness"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Integrity"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Reasonability"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Strong-Wang Framework"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Redman Dimensions"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Business Rules"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Fitness for Purpose"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Quality Dimensions",
+      "relation": "measures",
+      "tail": "Data Quality"
+    },
+    {
+      "head": "Data Quality Dimensions",
+      "relation": "includes",
+      "tail": "Accuracy"
+    },
+    {
+      "head": "Data Quality Dimensions",
+      "relation": "includes",
+      "tail": "Completeness"
+    },
+    {
+      "head": "Data Quality Dimensions",
+      "relation": "includes",
+      "tail": "Consistency"
+    },
+    {
+      "head": "Data Quality Dimensions",
+      "relation": "includes",
+      "tail": "Currency"
+    },
+    {
+      "head": "Data Quality Dimensions",
+      "relation": "includes",
+      "tail": "Timeliness"
+    },
+    {
+      "head": "Data Quality Dimensions",
+      "relation": "includes",
+      "tail": "Validity"
+    },
+    {
+      "head": "Data Quality Dimensions",
+      "relation": "includes",
+      "tail": "Uniqueness"
+    },
+    {
+      "head": "Data Quality Dimensions",
+      "relation": "includes",
+      "tail": "Integrity"
+    },
+    {
+      "head": "Strong-Wang Framework",
+      "relation": "defines",
+      "tail": "Data Quality Dimensions"
+    },
+    {
+      "head": "Redman Dimensions",
+      "relation": "defines",
+      "tail": "Data Quality Dimensions"
+    },
+    {
+      "head": "Data Quality Business Rules",
+      "relation": "derived from",
+      "tail": "Data Quality Dimensions"
+    },
+    {
+      "head": "Critical Data",
+      "relation": "prioritized by",
+      "tail": "Risk Management"
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "doc_id": "dmbok-ch14-big-data-and-data-science-2_6",
+  "source": "DAMA-DMBOK 2nd ed., ch. 14 Big Data and Data Science, §2.6",
+  "leaf_concepts": [
+    "Explore Data Using Models",
+    "Model Training",
+    "Model Validation",
+    "Overfitting",
+    "Ensemble Learning",
+    "Outlier Detection",
+    "Model Bias",
+    "Predictive Analytics",
+    "Data Scientist",
+    "R",
+    "AI Ethics",
+    "Data Visualization",
+    "Model Testing",
+    "Data Science Metrics"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Life Cycle Models",
+      "Process Model Phases",
+      "Explore Data Using Models"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Model Evaluation",
+      "Model Training"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Model Evaluation",
+      "Model Validation"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Model Evaluation",
+      "Overfitting"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Model Evaluation",
+      "Ensemble Learning"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Model Evaluation",
+      "Outlier Detection"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Responsible AI",
+      "Model Bias"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Predictive Analytics"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Science Roles",
+      "Data Scientist"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Science Tools",
+      "R"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Responsible AI",
+      "AI Ethics"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Visualization"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Model Evaluation",
+      "Model Testing"
+    ],
+    [
+      "Data Science Project Management",
+      "Product Management",
+      "Success Metrics",
+      "Data Science Metrics"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Explore Data Using Models",
+      "relation": "uses",
+      "tail": "Model Training"
+    },
+    {
+      "head": "Model Training",
+      "relation": "risks",
+      "tail": "Overfitting"
+    },
+    {
+      "head": "Model Training",
+      "relation": "precedes",
+      "tail": "Model Validation"
+    },
+    {
+      "head": "Model Validation",
+      "relation": "uses",
+      "tail": "Outlier Detection"
+    },
+    {
+      "head": "Model Validation",
+      "relation": "detects",
+      "tail": "Model Bias"
+    },
+    {
+      "head": "Ensemble Learning",
+      "relation": "improves",
+      "tail": "Model Training"
+    },
+    {
+      "head": "Explore Data Using Models",
+      "relation": "requires",
+      "tail": "AI Ethics"
+    },
+    {
+      "head": "Explore Data Using Models",
+      "relation": "produces",
+      "tail": "Data Visualization"
+    },
+    {
+      "head": "Model Training",
+      "relation": "uses",
+      "tail": "R"
+    }
+  ]
+}

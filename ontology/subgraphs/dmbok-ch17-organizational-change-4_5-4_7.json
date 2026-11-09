@@ -1,0 +1,105 @@
+{
+  "doc_id": "dmbok-ch17-organizational-change-4_5-4_7",
+  "source": "DAMA-DMBOK 2nd ed., ch. 17 Data Management and Organizational Change Management, §4.5-4.7",
+  "leaf_concepts": [
+    "Kotter Eight Errors",
+    "Change Vision",
+    "Change Resistance",
+    "Short-Term Wins",
+    "Organizational Culture",
+    "Data Quality",
+    "Business Glossary",
+    "Key Performance Indicator (KPI)",
+    "Regulatory Compliance",
+    "Change Agent"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Models",
+      "Kotter Eight Errors"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Change Vision"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Resistance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Short-Term Wins"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Business Glossary"
+    ],
+    [
+      "Data Science Project Management",
+      "Product Management",
+      "Success Metrics",
+      "Key Performance Indicator (KPI)"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Regulatory Compliance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Agent"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Kotter Eight Errors",
+      "relation": "warns about",
+      "tail": "Change Resistance"
+    },
+    {
+      "head": "Change Resistance",
+      "relation": "blocks",
+      "tail": "Change Vision"
+    },
+    {
+      "head": "Short-Term Wins",
+      "relation": "sustains",
+      "tail": "Change Vision"
+    },
+    {
+      "head": "Business Glossary",
+      "relation": "produces",
+      "tail": "Short-Term Wins"
+    },
+    {
+      "head": "Data Quality",
+      "relation": "produces",
+      "tail": "Short-Term Wins"
+    }
+  ]
+}

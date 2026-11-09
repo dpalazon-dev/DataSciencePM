@@ -1,0 +1,174 @@
+{
+  "doc_id": "dmbok-ch03-data-governance-2_9-2_10",
+  "source": "DAMA-DMBOK 2nd ed., ch. 3 Data Governance, §2.9-2.10",
+  "leaf_concepts": [
+    "Organizational Change Management",
+    "Stakeholder Analysis",
+    "Change Resistance",
+    "Communications Plan",
+    "Executive Sponsor",
+    "Data Steward",
+    "SDLC",
+    "Project Management Office (PMO)",
+    "Issue Management",
+    "Data Policy",
+    "Data Quality",
+    "Data Security",
+    "Data Privacy",
+    "Data Standards",
+    "Data Governance Council",
+    "Data Stewardship Team",
+    "Data Governance Scorecard",
+    "Data Governance Metrics"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Change Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Stakeholder Analysis"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Resistance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Communications Plan"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Executive Sponsor"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Delivery Lifecycle",
+      "SDLC"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Project Management Office (PMO)"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Issue Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Policy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Security"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Privacy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Standards"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Bodies",
+      "Data Governance Council"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Bodies",
+      "Data Stewardship Team"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Data Governance Scorecard"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance Metrics"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Organizational Change Management",
+      "relation": "uses",
+      "tail": "Stakeholder Analysis"
+    },
+    {
+      "head": "Organizational Change Management",
+      "relation": "overcomes",
+      "tail": "Change Resistance"
+    },
+    {
+      "head": "Organizational Change Management",
+      "relation": "uses",
+      "tail": "Communications Plan"
+    },
+    {
+      "head": "Executive Sponsor",
+      "relation": "sponsors",
+      "tail": "Organizational Change Management"
+    },
+    {
+      "head": "Issue Management",
+      "relation": "escalates to",
+      "tail": "Data Governance Council"
+    },
+    {
+      "head": "Data Stewardship Team",
+      "relation": "resolves",
+      "tail": "Issue Management"
+    },
+    {
+      "head": "Issue Management",
+      "relation": "tracked by",
+      "tail": "Data Governance Scorecard"
+    },
+    {
+      "head": "Data Governance Metrics",
+      "relation": "measures",
+      "tail": "Organizational Change Management"
+    }
+  ]
+}

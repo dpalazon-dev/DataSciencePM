@@ -1,0 +1,216 @@
+{
+  "doc_id": "dmbok-ch02-data-handling-ethics-3_4",
+  "source": "DAMA-DMBOK 2nd ed., ch. 2 Data Handling Ethics, §3.4",
+  "leaf_concepts": [
+    "Data Handling Ethics",
+    "Model Bias",
+    "Sampling Bias",
+    "Justice",
+    "Algorithmic Transparency",
+    "Algorithmic Accountability",
+    "Data Visualization",
+    "Data Quality",
+    "Data Lineage",
+    "Metadata Management",
+    "Data Integration",
+    "Data Anonymization",
+    "Data Masking",
+    "Data Marking",
+    "Data Aggregation",
+    "Personally Identifiable Information (PII)",
+    "Data Lake",
+    "Data Science",
+    "Business Intelligence",
+    "Data Governance",
+    "Data Privacy"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Data Handling Ethics"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Responsible AI",
+      "Model Bias"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Sampling Bias"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Justice"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Responsible AI",
+      "Algorithmic Transparency"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Responsible AI",
+      "Algorithmic Accountability"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Visualization"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Lineage"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Integration"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Anonymization"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Masking"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Marking"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Aggregation"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Personally Identifiable Information (PII)"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Lake"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Data Science"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Business Intelligence"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Privacy"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Model Bias",
+      "relation": "violates",
+      "tail": "Justice"
+    },
+    {
+      "head": "Sampling Bias",
+      "relation": "produces",
+      "tail": "Model Bias"
+    },
+    {
+      "head": "Algorithmic Transparency",
+      "relation": "counters",
+      "tail": "Model Bias"
+    },
+    {
+      "head": "Algorithmic Accountability",
+      "relation": "counters",
+      "tail": "Model Bias"
+    },
+    {
+      "head": "Data Visualization",
+      "relation": "can mislead",
+      "tail": "Data Handling Ethics"
+    },
+    {
+      "head": "Data Integration",
+      "relation": "risks",
+      "tail": "Data Lineage"
+    },
+    {
+      "head": "Metadata Management",
+      "relation": "records",
+      "tail": "Data Lineage"
+    },
+    {
+      "head": "Data Anonymization",
+      "relation": "protects",
+      "tail": "Personally Identifiable Information (PII)"
+    },
+    {
+      "head": "Data Masking",
+      "relation": "protects",
+      "tail": "Personally Identifiable Information (PII)"
+    },
+    {
+      "head": "Data Marking",
+      "relation": "classifies",
+      "tail": "Data Privacy"
+    },
+    {
+      "head": "Data Aggregation",
+      "relation": "weakens",
+      "tail": "Data Anonymization"
+    },
+    {
+      "head": "Data Lake",
+      "relation": "risks",
+      "tail": "Data Privacy"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "doc_id": "dmbok-ch02-data-handling-ethics-1",
+  "source": "DAMA-DMBOK 2nd ed., ch. 2 Data Handling Ethics, §1",
+  "leaf_concepts": [
+    "Data Handling Ethics",
+    "Data Lifecycle",
+    "Data Quality",
+    "Data Privacy",
+    "Personally Identifiable Information (PII)",
+    "Data as an Asset",
+    "General Data Protection Regulation (GDPR)",
+    "PIPEDA",
+    "Regulatory Compliance",
+    "Organizational Culture",
+    "Data Steward",
+    "Chief Data Officer",
+    "Communications Plan",
+    "Ethics Training",
+    "Social Responsibility",
+    "Data Policy",
+    "Data Governance"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Data Handling Ethics"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data Lifecycle"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Privacy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Personally Identifiable Information (PII)"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data as an Asset"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "General Data Protection Regulation (GDPR)"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "PIPEDA"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Regulatory Compliance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Chief Data Officer"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Communications Plan"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Ethics Training"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Social Responsibility"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Policy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Handling Ethics",
+      "relation": "spans",
+      "tail": "Data Lifecycle"
+    },
+    {
+      "head": "Data Handling Ethics",
+      "relation": "requires",
+      "tail": "Data Quality"
+    },
+    {
+      "head": "Data Handling Ethics",
+      "relation": "protects",
+      "tail": "Data Privacy"
+    },
+    {
+      "head": "Data Handling Ethics",
+      "relation": "is a",
+      "tail": "Social Responsibility"
+    },
+    {
+      "head": "General Data Protection Regulation (GDPR)",
+      "relation": "codifies",
+      "tail": "Data Privacy"
+    },
+    {
+      "head": "PIPEDA",
+      "relation": "codifies",
+      "tail": "Data Privacy"
+    },
+    {
+      "head": "Regulatory Compliance",
+      "relation": "enforces",
+      "tail": "Data Privacy"
+    },
+    {
+      "head": "Ethics Training",
+      "relation": "instills",
+      "tail": "Data Handling Ethics"
+    }
+  ]
+}

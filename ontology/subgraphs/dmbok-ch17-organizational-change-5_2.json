@@ -1,0 +1,105 @@
+{
+  "doc_id": "dmbok-ch17-organizational-change-5_2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 17 Data Management and Organizational Change Management, §5.2",
+  "leaf_concepts": [
+    "Guiding Coalition",
+    "Executive Sponsor",
+    "Executive Sponsorship",
+    "Leadership Alignment",
+    "Stakeholder Analysis",
+    "Change Agent",
+    "Data Steward",
+    "Chief Data Officer",
+    "Kotter Eight Stage Process",
+    "Data Management Organization"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Guiding Coalition"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Executive Sponsor"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Critical Success Factors",
+      "Executive Sponsorship"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Critical Success Factors",
+      "Leadership Alignment"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Stakeholder Analysis"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Agent"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Chief Data Officer"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Models",
+      "Kotter Eight Stage Process"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Team Structures",
+      "Data Management Organization"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Guiding Coalition",
+      "relation": "led by",
+      "tail": "Executive Sponsor"
+    },
+    {
+      "head": "Guiding Coalition",
+      "relation": "requires",
+      "tail": "Leadership Alignment"
+    },
+    {
+      "head": "Stakeholder Analysis",
+      "relation": "identifies",
+      "tail": "Guiding Coalition"
+    },
+    {
+      "head": "Chief Data Officer",
+      "relation": "joins",
+      "tail": "Guiding Coalition"
+    },
+    {
+      "head": "Data Steward",
+      "relation": "joins",
+      "tail": "Guiding Coalition"
+    }
+  ]
+}

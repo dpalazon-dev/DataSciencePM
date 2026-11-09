@@ -1,5 +1,5 @@
 /**
- * A content-derived version for the six installed guides.
+ * A content-derived version for the seven installed guides.
  *
  * project.md records "guides_source: local", which says where the guides came from, not
  * which text they actually are. Two projects can both say "local" and still be installed

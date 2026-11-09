@@ -1,0 +1,113 @@
+{
+  "doc_id": "dmbok-ch17-organizational-change-3",
+  "source": "DAMA-DMBOK 2nd ed., ch. 17 Data Management and Organizational Change Management, §3",
+  "leaf_concepts": [
+    "Bridges Transition Model",
+    "The Ending",
+    "The Neutral Zone",
+    "The New Beginning",
+    "Organizational Change Management",
+    "Change Agent",
+    "Change Resistance",
+    "Stakeholder Analysis",
+    "Change Vision"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Models",
+      "Bridges Transition Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Models",
+      "The Ending"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Models",
+      "The Neutral Zone"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Models",
+      "The New Beginning"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Change Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Agent"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Resistance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Stakeholder Analysis"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Change Vision"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Bridges Transition Model",
+      "relation": "has phase",
+      "tail": "The Ending"
+    },
+    {
+      "head": "Bridges Transition Model",
+      "relation": "has phase",
+      "tail": "The Neutral Zone"
+    },
+    {
+      "head": "Bridges Transition Model",
+      "relation": "has phase",
+      "tail": "The New Beginning"
+    },
+    {
+      "head": "The Ending",
+      "relation": "precedes",
+      "tail": "The Neutral Zone"
+    },
+    {
+      "head": "The Neutral Zone",
+      "relation": "precedes",
+      "tail": "The New Beginning"
+    },
+    {
+      "head": "Bridges Transition Model",
+      "relation": "explains",
+      "tail": "Change Resistance"
+    },
+    {
+      "head": "Change Agent",
+      "relation": "guides",
+      "tail": "Bridges Transition Model"
+    },
+    {
+      "head": "Stakeholder Analysis",
+      "relation": "informs",
+      "tail": "The Ending"
+    }
+  ]
+}

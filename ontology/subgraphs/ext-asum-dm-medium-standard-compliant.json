@@ -1,0 +1,46 @@
+{
+  "doc_id": "ext-asum-dm-medium-standard-compliant",
+  "source": "https://medium.com/data-smart-services/standard-compliant-data-projects-50f75bd12cdd",
+  "leaf_concepts": [
+    "ASUM-DM",
+    "CRISP-DM",
+    "Analyze",
+    "Design",
+    "Configure and Build",
+    "Deploy",
+    "Operate and Optimize",
+    "Project Management Stream",
+    "Scrum",
+    "Model Deployment",
+    "Model Monitoring"
+  ],
+  "paths": [
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "ASUM-DM"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Models", "CRISP-DM"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Analyze"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Design"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Configure and Build"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Deploy"],
+    ["Data Science Project Management", "Life Cycle Models", "Process Model Phases", "Operate and Optimize"],
+    ["Data Science Project Management", "Project Practices", "Project Governance", "Project Management Stream"],
+    ["Data Science Project Management", "Agile and Iterative Methods", "Agile Frameworks", "Scrum"],
+    ["Data Science Project Management", "AI and ML Project Management", "Model Operations", "Model Deployment"],
+    ["Data Science Project Management", "AI and ML Project Management", "Model Operations", "Model Monitoring"]
+  ],
+  "relations": [
+    {"head": "ASUM-DM", "relation": "extends", "tail": "CRISP-DM"},
+    {"head": "ASUM-DM", "relation": "has phase", "tail": "Analyze"},
+    {"head": "ASUM-DM", "relation": "has phase", "tail": "Design"},
+    {"head": "ASUM-DM", "relation": "has phase", "tail": "Configure and Build"},
+    {"head": "ASUM-DM", "relation": "has phase", "tail": "Deploy"},
+    {"head": "ASUM-DM", "relation": "has phase", "tail": "Operate and Optimize"},
+    {"head": "Analyze", "relation": "precedes", "tail": "Design"},
+    {"head": "Design", "relation": "precedes", "tail": "Configure and Build"},
+    {"head": "Configure and Build", "relation": "precedes", "tail": "Deploy"},
+    {"head": "Deploy", "relation": "precedes", "tail": "Operate and Optimize"},
+    {"head": "ASUM-DM", "relation": "uses", "tail": "Project Management Stream"},
+    {"head": "ASUM-DM", "relation": "compares with", "tail": "Scrum"},
+    {"head": "Deploy", "relation": "uses", "tail": "Model Deployment"},
+    {"head": "Operate and Optimize", "relation": "uses", "tail": "Model Monitoring"}
+  ]
+}

@@ -9,33 +9,89 @@
     "AI Product Owner",
     "AI Roles",
     "AI and ML Project Management",
+    "ASUM-DM",
+    "Accuracy",
+    "Acquire and Ingest Data",
     "Ad Hoc Data Science",
     "Ad Hoc Process",
+    "Adoption",
+    "Agile",
     "Agile Artifacts",
     "Agile Data Science",
     "Agile Frameworks",
     "Agile Practices",
     "Agile and Iterative Methods",
     "Agile-Waterfall Hybrid",
+    "Algorithmic Transparency",
     "Analysis Techniques",
+    "Analytic Design Lead",
     "Analytics Frameworks",
     "Analytics Product Manager",
+    "Analytics Techniques",
+    "Analytics Types",
+    "Analyze",
+    "Anchoring Change",
     "Backlog Item",
     "Backlog Management",
+    "Benchmarking",
+    "Beneficence",
+    "Big Data",
+    "Big Data Characteristics",
+    "Big Data Cloud Solutions",
+    "Big Data Platform Architect",
     "Black Box Model",
+    "Business Analyst",
+    "Business Case",
+    "Business Data Steward",
+    "Business Glossary",
+    "Business Intelligence",
     "Business Understanding",
+    "CPMAI",
     "CRISP-DM",
     "CRISP-ML(Q)",
+    "Capability Maturity Model",
+    "Capability Roadmap",
     "Capability-Based Iteration",
+    "Center of Excellence",
     "Centralized Data Science Consultants",
     "Centralized Data Science Team",
+    "Centralized Operating Model",
+    "Change Agent",
+    "Change Communication",
+    "Change Models",
+    "Change Practices",
+    "Change Resistance",
+    "Change Vision",
+    "Chief Data Officer (CDO)",
+    "Chief Information Officer",
+    "Choose Data Sources",
+    "Clustering",
+    "Code of Ethics",
+    "Communications Plan",
+    "Complacency",
+    "Completeness",
+    "Configure and Build",
+    "Consistency",
+    "Continuous Improvement",
     "Continuous Training",
+    "Control Chart",
+    "Coordinating Data Steward",
     "Coordination Framework",
+    "Corrective Actions",
     "Create-Observe-Analyze Cycle",
+    "Critical Data",
+    "Critical Success Factors",
+    "Cross-Validation",
+    "DAMA-DMBOK Framework",
     "DIKW Pyramid",
     "Daily Scrum",
     "Data Analyst",
+    "Data Anonymization",
     "Data Architect",
+    "Data Architecture",
+    "Data Asset Valuation",
+    "Data Classification",
+    "Data Cleansing",
     "Data Drift",
     "Data Driven Scrum",
     "Data Driven Scrum Activities",
@@ -44,19 +100,59 @@
     "Data Driven Scrum Roles",
     "Data Engineer",
     "Data Engineering",
+    "Data Ethics",
+    "Data Governance",
+    "Data Governance Council",
+    "Data Governance Metrics",
+    "Data Governance Office",
+    "Data Governance Roles",
+    "Data Governance Scorecard",
+    "Data Governance Steering Committee",
+    "Data Governance Strategy",
+    "Data Handling Ethics",
     "Data Ingestion",
+    "Data Integration",
+    "Data Lake",
+    "Data Lifecycle",
+    "Data Lineage",
     "Data Management",
+    "Data Management Executive",
+    "Data Management Maturity Assessment",
+    "Data Management Organization",
+    "Data Management Roles",
+    "Data Mashups",
+    "Data Modeler",
+    "Data Modeling",
+    "Data Monetization",
     "Data Monitoring",
+    "Data Owner",
     "Data Ownership",
+    "Data Policy",
+    "Data Practices",
     "Data Preparation",
+    "Data Privacy",
     "Data Product Manager",
     "Data Product Owner",
+    "Data Profiling",
     "Data Quality",
+    "Data Quality Analyst",
+    "Data Quality Assessment",
+    "Data Quality Business Rules",
+    "Data Quality Dimensions",
+    "Data Quality Improvement",
+    "Data Quality Management",
+    "Data Quality Metrics",
+    "Data Quality Monitoring",
+    "Data Quality Reporting",
+    "Data Quality SLA",
+    "Data Quality Strategy",
+    "Data Science",
     "Data Science Documentation",
     "Data Science Ethics",
     "Data Science Life Cycle",
     "Data Science Manager",
     "Data Science Metrics",
+    "Data Science Process",
     "Data Science Product Manager",
     "Data Science Project Failure",
     "Data Science Project Management",
@@ -67,67 +163,167 @@
     "Data Science Tools",
     "Data Science Workflow",
     "Data Scientist",
+    "Data Security",
     "Data Splitting",
+    "Data Standards",
+    "Data Steward",
+    "Data Stewardship",
+    "Data Stewardship Team",
+    "Data Strategy",
+    "Data Swamp",
     "Data Understanding",
     "Data Validity",
+    "Data Valuation",
+    "Data Visualization",
     "Data Visualization Tools",
+    "Data Warehouse",
     "Data Wrangling",
+    "Data as an Asset",
+    "Data-centric Organization",
+    "Database Administrator",
     "Decentralized Data Science Team",
+    "Decentralized Operating Model",
+    "Define Big Data Strategy",
+    "Delivery Lifecycle",
     "Delivery Strategies",
+    "Deploy",
+    "Deploy and Monitor",
     "Deployment",
     "Deployment Gap",
+    "Descriptive Analytics",
+    "Design",
+    "Develop Data Science Hypotheses",
     "Development Phase",
     "Development Team",
+    "Diffusion of Innovations",
+    "Dissatisfaction with Status Quo",
+    "Documentation",
     "Documentation Templates",
+    "Domain Expert",
     "Domino Data Science Life Cycle",
+    "ELT",
+    "ETL",
+    "Early Adopters",
+    "Early Majority",
+    "Enterprise Architecture",
+    "Ethical Data Culture",
+    "Ethics Training",
     "Evaluation",
+    "Evolution Not Revolution",
+    "Executive Briefing",
+    "Executive Data Steward",
+    "Executive Sponsor",
+    "Executive Sponsorship",
     "Explainable AI",
     "Exploration and Validation",
     "Explore",
+    "Explore Data Using Models",
     "Feasibility Assessment",
+    "Federated Operating Model",
+    "Fitness for Purpose",
+    "Frameworks",
+    "GDPR",
+    "Gap Analysis",
     "Generative AI Project Management",
     "Generative AI Techniques",
+    "Global Organization",
+    "Governance Activities",
+    "Governance Artifacts",
+    "Governance Bodies",
+    "Governance Concepts",
+    "Guiding Coalition",
+    "Guiding Principles",
+    "Hadoop",
     "Horizontal Slicing",
     "Hybrid Approaches",
+    "Hybrid Operating Model",
+    "Implementation Roadmap",
+    "In-database Algorithms",
     "Increment",
+    "Information Gap",
+    "Informed Consent",
+    "Ingestion Architect",
+    "Integrate and Align Data",
+    "Integrity",
+    "Internet of Things",
     "Interpret",
+    "Issue Management",
     "Iteration",
     "Iteration Practices",
+    "Justice",
     "Kanban",
     "Kanban Board",
     "Kanban Practices",
     "Key Performance Indicators (KPIs)",
+    "Knowledge Area",
     "Knowledge Discovery in Data Science (KDDS)",
     "Knowledge Discovery in Databases (KDD)",
+    "Kotter Eight Errors",
+    "Kotter Eight Stage Process",
     "Large Language Model",
+    "Leadership Alignment",
     "Life Cycle Concepts",
     "Life Cycle Models",
+    "Machine Learning",
     "Machine Learning Canvas",
     "Machine Learning Engineer",
     "Machine Learning Life Cycle",
     "Machine Learning Operations (MLOps)",
     "Management Roles",
+    "MapReduce",
+    "Massively Parallel Processing",
+    "Master Data Management",
+    "Maturity",
+    "Maturity Baseline",
+    "Maturity Framework",
+    "Maturity Level",
+    "Metadata Management",
+    "Metadata Specialist",
     "Minimum Viable Product (MVP)",
     "Model Bias",
     "Model Card",
     "Model Deployment",
+    "Model Development",
     "Model Engineering",
     "Model Evaluation",
     "Model Governance",
+    "Model Monitoring",
+    "Model Operationalization",
     "Model Operations",
     "Model Packaging",
     "Model Performance Degradation",
     "Model Performance Metrics",
     "Model Performance Monitoring",
+    "Model Retraining",
     "Model Serving",
     "Model Testing",
     "Model Training",
     "Model Types",
+    "Model Validation",
+    "Model Versioning",
     "Modeling",
+    "Network Operating Model",
     "OSEMN",
+    "Observability",
     "Obtain",
+    "Operate and Optimize",
+    "Operating Model",
+    "Operating Models",
+    "Organizational Change",
+    "Organizational Change Management",
+    "Organizational Culture",
+    "Orientation and Training",
+    "Overfitting",
+    "PIPEDA",
     "PRINCE2",
     "People Management",
+    "Personally Identifiable Information",
+    "Pilot",
+    "Policy Enforcement",
+    "Predictive Analytics",
+    "Prescriptive Analytics",
+    "Preventive Actions",
+    "Privacy by Design",
     "Problem Definition",
     "Process Expert",
     "Process Maturity",
@@ -145,10 +341,13 @@
     "Professional Fields",
     "Project Charter",
     "Project Deliverables",
+    "Project Governance",
     "Project Management Certifications",
+    "Project Management Office",
     "Project Management Practices",
     "Project Management Professional (PMP)",
     "Project Management Roles",
+    "Project Management Stream",
     "Project Manager",
     "Project Metrics",
     "Project Outcomes",
@@ -159,12 +358,26 @@
     "Project Roles",
     "Project Types",
     "Prompt Engineering",
+    "Prototype",
     "Quality Assurance",
+    "Quality Techniques",
+    "R",
+    "Re-assessment",
+    "Readiness Assessment",
+    "Reasonability",
+    "Redman Dimensions",
+    "Reference Data",
     "Regulatory Compliance",
+    "Relative Advantage",
     "Reproducibility",
     "Research Phase",
+    "Respect for Persons",
     "Responsible AI",
+    "Return on Investment",
+    "Risk Assessment",
     "Risk Management",
+    "Root Cause Analysis",
+    "SDLC",
     "SEMMA",
     "Scrub",
     "Scrum",
@@ -172,6 +385,10 @@
     "Scrum Events",
     "Scrum Master",
     "Scrum Roles",
+    "Sense of Urgency",
+    "Sentiment Analysis",
+    "Short-Term Wins",
+    "Social Responsibility",
     "Software Engineer",
     "Software Engineering",
     "Sprint",
@@ -179,7 +396,14 @@
     "Sprint Planning",
     "Sprint Retrospective",
     "Sprint Review",
+    "Stakeholder Analysis",
+    "Stakeholder Engagement",
     "Stakeholder Management",
+    "Statistical Process Control",
+    "Strategy Alignment",
+    "Success Metrics",
+    "Supervised Learning",
+    "Target State",
     "Task Board",
     "Team Coordination",
     "Team Data Science Process (TDSP)",
@@ -187,10 +411,19 @@
     "Team Process Categories",
     "Team Structure",
     "Teams and Roles",
+    "Technical Data Steward",
+    "Timeliness",
+    "Tipping Point",
+    "Uniqueness",
+    "Unsupervised Learning",
     "User Story",
+    "Validity",
     "Value Proposition",
+    "Variety",
     "Vector Store Database",
+    "Velocity",
     "Vertical Slicing",
+    "Volume",
     "Waterfall",
     "Work In Progress Limit"
   ],
@@ -212,6 +445,31 @@
     },
     {
       "parent": "AI and ML Project Management",
+      "child": "Analytics Techniques",
+      "weight": 6
+    },
+    {
+      "parent": "AI and ML Project Management",
+      "child": "Analytics Types",
+      "weight": 15
+    },
+    {
+      "parent": "AI and ML Project Management",
+      "child": "Big Data",
+      "weight": 13
+    },
+    {
+      "parent": "AI and ML Project Management",
+      "child": "Big Data Characteristics",
+      "weight": 2
+    },
+    {
+      "parent": "AI and ML Project Management",
+      "child": "Data Science",
+      "weight": 13
+    },
+    {
+      "parent": "AI and ML Project Management",
       "child": "Generative AI Project Management",
       "weight": 2
     },
@@ -222,18 +480,28 @@
     },
     {
       "parent": "AI and ML Project Management",
+      "child": "Machine Learning",
+      "weight": 5
+    },
+    {
+      "parent": "AI and ML Project Management",
       "child": "Machine Learning Operations (MLOps)",
       "weight": 15
     },
     {
       "parent": "AI and ML Project Management",
+      "child": "Model Development",
+      "weight": 2
+    },
+    {
+      "parent": "AI and ML Project Management",
       "child": "Model Evaluation",
-      "weight": 7
+      "weight": 12
     },
     {
       "parent": "AI and ML Project Management",
       "child": "Model Operations",
-      "weight": 3
+      "weight": 8
     },
     {
       "parent": "AI and ML Project Management",
@@ -243,7 +511,32 @@
     {
       "parent": "AI and ML Project Management",
       "child": "Responsible AI",
-      "weight": 6
+      "weight": 17
+    },
+    {
+      "parent": "Adoption",
+      "child": "Early Adopters",
+      "weight": 3
+    },
+    {
+      "parent": "Adoption",
+      "child": "Early Majority",
+      "weight": 2
+    },
+    {
+      "parent": "Adoption",
+      "child": "Observability",
+      "weight": 2
+    },
+    {
+      "parent": "Adoption",
+      "child": "Relative Advantage",
+      "weight": 2
+    },
+    {
+      "parent": "Adoption",
+      "child": "Tipping Point",
+      "weight": 2
     },
     {
       "parent": "Agile Artifacts",
@@ -263,7 +556,7 @@
     {
       "parent": "Agile Frameworks",
       "child": "Scrum",
-      "weight": 30
+      "weight": 31
     },
     {
       "parent": "Agile Practices",
@@ -287,23 +580,28 @@
     },
     {
       "parent": "Agile and Iterative Methods",
-      "child": "Agile Artifacts",
+      "child": "Agile",
       "weight": 2
     },
     {
       "parent": "Agile and Iterative Methods",
+      "child": "Agile Artifacts",
+      "weight": 3
+    },
+    {
+      "parent": "Agile and Iterative Methods",
       "child": "Agile Data Science",
-      "weight": 6
+      "weight": 7
     },
     {
       "parent": "Agile and Iterative Methods",
       "child": "Agile Frameworks",
-      "weight": 34
+      "weight": 35
     },
     {
       "parent": "Agile and Iterative Methods",
       "child": "Agile Practices",
-      "weight": 16
+      "weight": 18
     },
     {
       "parent": "Agile and Iterative Methods",
@@ -356,6 +654,176 @@
       "weight": 2
     },
     {
+      "parent": "Analytics Techniques",
+      "child": "Clustering",
+      "weight": 4
+    },
+    {
+      "parent": "Analytics Techniques",
+      "child": "Data Mashups",
+      "weight": 2
+    },
+    {
+      "parent": "Analytics Techniques",
+      "child": "Sentiment Analysis",
+      "weight": 2
+    },
+    {
+      "parent": "Analytics Types",
+      "child": "Business Intelligence",
+      "weight": 12
+    },
+    {
+      "parent": "Analytics Types",
+      "child": "Descriptive Analytics",
+      "weight": 2
+    },
+    {
+      "parent": "Analytics Types",
+      "child": "Predictive Analytics",
+      "weight": 8
+    },
+    {
+      "parent": "Analytics Types",
+      "child": "Prescriptive Analytics",
+      "weight": 3
+    },
+    {
+      "parent": "Big Data Characteristics",
+      "child": "Variety",
+      "weight": 2
+    },
+    {
+      "parent": "Big Data Characteristics",
+      "child": "Velocity",
+      "weight": 2
+    },
+    {
+      "parent": "Big Data Characteristics",
+      "child": "Volume",
+      "weight": 2
+    },
+    {
+      "parent": "Change Models",
+      "child": "Diffusion of Innovations",
+      "weight": 3
+    },
+    {
+      "parent": "Change Models",
+      "child": "Kotter Eight Errors",
+      "weight": 4
+    },
+    {
+      "parent": "Change Models",
+      "child": "Kotter Eight Stage Process",
+      "weight": 5
+    },
+    {
+      "parent": "Change Practices",
+      "child": "Anchoring Change",
+      "weight": 2
+    },
+    {
+      "parent": "Change Practices",
+      "child": "Change Communication",
+      "weight": 8
+    },
+    {
+      "parent": "Change Practices",
+      "child": "Change Vision",
+      "weight": 11
+    },
+    {
+      "parent": "Change Practices",
+      "child": "Complacency",
+      "weight": 2
+    },
+    {
+      "parent": "Change Practices",
+      "child": "Dissatisfaction with Status Quo",
+      "weight": 4
+    },
+    {
+      "parent": "Change Practices",
+      "child": "Guiding Coalition",
+      "weight": 6
+    },
+    {
+      "parent": "Change Practices",
+      "child": "Sense of Urgency",
+      "weight": 4
+    },
+    {
+      "parent": "Change Practices",
+      "child": "Short-Term Wins",
+      "weight": 2
+    },
+    {
+      "parent": "Critical Success Factors",
+      "child": "Evolution Not Revolution",
+      "weight": 2
+    },
+    {
+      "parent": "Critical Success Factors",
+      "child": "Executive Sponsorship",
+      "weight": 4
+    },
+    {
+      "parent": "Critical Success Factors",
+      "child": "Leadership Alignment",
+      "weight": 3
+    },
+    {
+      "parent": "Critical Success Factors",
+      "child": "Orientation and Training",
+      "weight": 2
+    },
+    {
+      "parent": "Critical Success Factors",
+      "child": "Stakeholder Engagement",
+      "weight": 3
+    },
+    {
+      "parent": "Data Architecture",
+      "child": "Data Lake",
+      "weight": 6
+    },
+    {
+      "parent": "Data Architecture",
+      "child": "Data Modeling",
+      "weight": 5
+    },
+    {
+      "parent": "Data Architecture",
+      "child": "Data Swamp",
+      "weight": 3
+    },
+    {
+      "parent": "Data Architecture",
+      "child": "Data Warehouse",
+      "weight": 16
+    },
+    {
+      "parent": "Data Architecture",
+      "child": "ELT",
+      "weight": 2
+    },
+    {
+      "parent": "Data Architecture",
+      "child": "ETL",
+      "weight": 2
+    },
+    {
+      "parent": "Data Architecture",
+      "child": "Enterprise Architecture",
+      "weight": 6
+    },
+    {
+      "parent": "Data Architecture",
+      "child": "Internet of Things",
+      "weight": 2
+    },
+    {
       "parent": "Data Driven Scrum Activities",
       "child": "Capability-Based Iteration",
       "weight": 2
@@ -396,6 +864,181 @@
       "weight": 2
     },
     {
+      "parent": "Data Ethics",
+      "child": "Beneficence",
+      "weight": 2
+    },
+    {
+      "parent": "Data Ethics",
+      "child": "Code of Ethics",
+      "weight": 2
+    },
+    {
+      "parent": "Data Ethics",
+      "child": "Data Handling Ethics",
+      "weight": 11
+    },
+    {
+      "parent": "Data Ethics",
+      "child": "Ethical Data Culture",
+      "weight": 2
+    },
+    {
+      "parent": "Data Ethics",
+      "child": "Ethics Training",
+      "weight": 2
+    },
+    {
+      "parent": "Data Ethics",
+      "child": "Justice",
+      "weight": 3
+    },
+    {
+      "parent": "Data Ethics",
+      "child": "Respect for Persons",
+      "weight": 2
+    },
+    {
+      "parent": "Data Ethics",
+      "child": "Social Responsibility",
+      "weight": 3
+    },
+    {
+      "parent": "Data Governance",
+      "child": "Data Ethics",
+      "weight": 11
+    },
+    {
+      "parent": "Data Governance",
+      "child": "Data Management",
+      "weight": 14
+    },
+    {
+      "parent": "Data Governance",
+      "child": "Data Policy",
+      "weight": 9
+    },
+    {
+      "parent": "Data Governance",
+      "child": "Data Privacy",
+      "weight": 20
+    },
+    {
+      "parent": "Data Governance",
+      "child": "Data Quality",
+      "weight": 56
+    },
+    {
+      "parent": "Data Governance",
+      "child": "Data Quality Dimensions",
+      "weight": 10
+    },
+    {
+      "parent": "Data Governance",
+      "child": "Data Standards",
+      "weight": 21
+    },
+    {
+      "parent": "Data Governance",
+      "child": "Data Stewardship",
+      "weight": 15
+    },
+    {
+      "parent": "Data Governance",
+      "child": "Frameworks",
+      "weight": 6
+    },
+    {
+      "parent": "Data Governance",
+      "child": "Governance Activities",
+      "weight": 72
+    },
+    {
+      "parent": "Data Governance",
+      "child": "Governance Artifacts",
+      "weight": 17
+    },
+    {
+      "parent": "Data Governance",
+      "child": "Governance Bodies",
+      "weight": 8
+    },
+    {
+      "parent": "Data Governance",
+      "child": "Governance Concepts",
+      "weight": 20
+    },
+    {
+      "parent": "Data Governance",
+      "child": "Operating Models",
+      "weight": 2
+    },
+    {
+      "parent": "Data Governance Roles",
+      "child": "Business Data Steward",
+      "weight": 3
+    },
+    {
+      "parent": "Data Governance Roles",
+      "child": "Chief Data Officer (CDO)",
+      "weight": 14
+    },
+    {
+      "parent": "Data Governance Roles",
+      "child": "Chief Information Officer",
+      "weight": 2
+    },
+    {
+      "parent": "Data Governance Roles",
+      "child": "Coordinating Data Steward",
+      "weight": 2
+    },
+    {
+      "parent": "Data Governance Roles",
+      "child": "Data Governance Council",
+      "weight": 3
+    },
+    {
+      "parent": "Data Governance Roles",
+      "child": "Data Governance Office",
+      "weight": 2
+    },
+    {
+      "parent": "Data Governance Roles",
+      "child": "Data Governance Steering Committee",
+      "weight": 2
+    },
+    {
+      "parent": "Data Governance Roles",
+      "child": "Data Owner",
+      "weight": 6
+    },
+    {
+      "parent": "Data Governance Roles",
+      "child": "Data Steward",
+      "weight": 30
+    },
+    {
+      "parent": "Data Governance Roles",
+      "child": "Domain Expert",
+      "weight": 8
+    },
+    {
+      "parent": "Data Governance Roles",
+      "child": "Executive Data Steward",
+      "weight": 2
+    },
+    {
+      "parent": "Data Governance Roles",
+      "child": "Executive Sponsor",
+      "weight": 10
+    },
+    {
+      "parent": "Data Governance Roles",
+      "child": "Technical Data Steward",
+      "weight": 2
+    },
+    {
       "parent": "Data Management",
       "child": "Data Drift",
       "weight": 2
@@ -404,6 +1047,231 @@
       "parent": "Data Management",
       "child": "Data Quality",
       "weight": 3
+    },
+    {
+      "parent": "Data Management Roles",
+      "child": "Business Analyst",
+      "weight": 2
+    },
+    {
+      "parent": "Data Management Roles",
+      "child": "Data Architect",
+      "weight": 5
+    },
+    {
+      "parent": "Data Management Roles",
+      "child": "Data Management Executive",
+      "weight": 2
+    },
+    {
+      "parent": "Data Management Roles",
+      "child": "Data Modeler",
+      "weight": 3
+    },
+    {
+      "parent": "Data Management Roles",
+      "child": "Data Quality Analyst",
+      "weight": 5
+    },
+    {
+      "parent": "Data Management Roles",
+      "child": "Database Administrator",
+      "weight": 2
+    },
+    {
+      "parent": "Data Management Roles",
+      "child": "Metadata Specialist",
+      "weight": 2
+    },
+    {
+      "parent": "Data Practices",
+      "child": "Data Classification",
+      "weight": 3
+    },
+    {
+      "parent": "Data Practices",
+      "child": "Data Cleansing",
+      "weight": 5
+    },
+    {
+      "parent": "Data Practices",
+      "child": "Data Integration",
+      "weight": 7
+    },
+    {
+      "parent": "Data Practices",
+      "child": "Data Lineage",
+      "weight": 9
+    },
+    {
+      "parent": "Data Practices",
+      "child": "Data Profiling",
+      "weight": 10
+    },
+    {
+      "parent": "Data Practices",
+      "child": "Data Quality",
+      "weight": 5
+    },
+    {
+      "parent": "Data Practices",
+      "child": "Data Visualization",
+      "weight": 7
+    },
+    {
+      "parent": "Data Practices",
+      "child": "Master Data Management",
+      "weight": 19
+    },
+    {
+      "parent": "Data Practices",
+      "child": "Metadata Management",
+      "weight": 31
+    },
+    {
+      "parent": "Data Practices",
+      "child": "Reference Data",
+      "weight": 3
+    },
+    {
+      "parent": "Data Privacy",
+      "child": "Data Anonymization",
+      "weight": 2
+    },
+    {
+      "parent": "Data Privacy",
+      "child": "Data Security",
+      "weight": 13
+    },
+    {
+      "parent": "Data Privacy",
+      "child": "GDPR",
+      "weight": 2
+    },
+    {
+      "parent": "Data Privacy",
+      "child": "Informed Consent",
+      "weight": 2
+    },
+    {
+      "parent": "Data Privacy",
+      "child": "PIPEDA",
+      "weight": 2
+    },
+    {
+      "parent": "Data Privacy",
+      "child": "Personally Identifiable Information",
+      "weight": 6
+    },
+    {
+      "parent": "Data Privacy",
+      "child": "Privacy by Design",
+      "weight": 2
+    },
+    {
+      "parent": "Data Quality",
+      "child": "Critical Data",
+      "weight": 6
+    },
+    {
+      "parent": "Data Quality",
+      "child": "Data Quality Assessment",
+      "weight": 5
+    },
+    {
+      "parent": "Data Quality",
+      "child": "Data Quality Business Rules",
+      "weight": 9
+    },
+    {
+      "parent": "Data Quality",
+      "child": "Data Quality Dimensions",
+      "weight": 11
+    },
+    {
+      "parent": "Data Quality",
+      "child": "Data Quality Improvement",
+      "weight": 5
+    },
+    {
+      "parent": "Data Quality",
+      "child": "Data Quality Management",
+      "weight": 7
+    },
+    {
+      "parent": "Data Quality",
+      "child": "Data Quality Metrics",
+      "weight": 8
+    },
+    {
+      "parent": "Data Quality",
+      "child": "Data Quality Monitoring",
+      "weight": 6
+    },
+    {
+      "parent": "Data Quality",
+      "child": "Data Quality Reporting",
+      "weight": 5
+    },
+    {
+      "parent": "Data Quality",
+      "child": "Data Quality SLA",
+      "weight": 5
+    },
+    {
+      "parent": "Data Quality",
+      "child": "Data Quality Strategy",
+      "weight": 2
+    },
+    {
+      "parent": "Data Quality",
+      "child": "Fitness for Purpose",
+      "weight": 4
+    },
+    {
+      "parent": "Data Quality Dimensions",
+      "child": "Accuracy",
+      "weight": 3
+    },
+    {
+      "parent": "Data Quality Dimensions",
+      "child": "Completeness",
+      "weight": 7
+    },
+    {
+      "parent": "Data Quality Dimensions",
+      "child": "Consistency",
+      "weight": 3
+    },
+    {
+      "parent": "Data Quality Dimensions",
+      "child": "Integrity",
+      "weight": 4
+    },
+    {
+      "parent": "Data Quality Dimensions",
+      "child": "Reasonability",
+      "weight": 3
+    },
+    {
+      "parent": "Data Quality Dimensions",
+      "child": "Redman Dimensions",
+      "weight": 3
+    },
+    {
+      "parent": "Data Quality Dimensions",
+      "child": "Timeliness",
+      "weight": 3
+    },
+    {
+      "parent": "Data Quality Dimensions",
+      "child": "Uniqueness",
+      "weight": 5
+    },
+    {
+      "parent": "Data Quality Dimensions",
+      "child": "Validity",
+      "weight": 4
     },
     {
       "parent": "Data Science Ethics",
@@ -428,32 +1296,47 @@
     {
       "parent": "Data Science Project Management",
       "child": "AI and ML Project Management",
-      "weight": 29
+      "weight": 59
     },
     {
       "parent": "Data Science Project Management",
       "child": "Agile and Iterative Methods",
-      "weight": 46
+      "weight": 50
+    },
+    {
+      "parent": "Data Science Project Management",
+      "child": "Data Governance",
+      "weight": 89
     },
     {
       "parent": "Data Science Project Management",
       "child": "Life Cycle Models",
-      "weight": 52
+      "weight": 65
     },
     {
       "parent": "Data Science Project Management",
       "child": "Product Management",
-      "weight": 15
+      "weight": 30
     },
     {
       "parent": "Data Science Project Management",
       "child": "Project Practices",
-      "weight": 56
+      "weight": 144
     },
     {
       "parent": "Data Science Project Management",
       "child": "Teams and Roles",
-      "weight": 37
+      "weight": 117
+    },
+    {
+      "parent": "Data Science Roles",
+      "child": "Analytic Design Lead",
+      "weight": 2
+    },
+    {
+      "parent": "Data Science Roles",
+      "child": "Big Data Platform Architect",
+      "weight": 2
     },
     {
       "parent": "Data Science Roles",
@@ -468,7 +1351,7 @@
     {
       "parent": "Data Science Roles",
       "child": "Data Engineer",
-      "weight": 7
+      "weight": 10
     },
     {
       "parent": "Data Science Roles",
@@ -483,12 +1366,27 @@
     {
       "parent": "Data Science Roles",
       "child": "Data Scientist",
-      "weight": 10
+      "weight": 19
+    },
+    {
+      "parent": "Data Science Roles",
+      "child": "Domain Expert",
+      "weight": 4
+    },
+    {
+      "parent": "Data Science Roles",
+      "child": "Ingestion Architect",
+      "weight": 2
     },
     {
       "parent": "Data Science Roles",
       "child": "Machine Learning Engineer",
       "weight": 5
+    },
+    {
+      "parent": "Data Science Roles",
+      "child": "Metadata Specialist",
+      "weight": 2
     },
     {
       "parent": "Data Science Roles",
@@ -503,12 +1401,47 @@
     {
       "parent": "Data Science Roles",
       "child": "Project Manager",
+      "weight": 3
+    },
+    {
+      "parent": "Data Science Tools",
+      "child": "Big Data Cloud Solutions",
       "weight": 2
     },
     {
       "parent": "Data Science Tools",
       "child": "Data Visualization Tools",
+      "weight": 6
+    },
+    {
+      "parent": "Data Science Tools",
+      "child": "Hadoop",
       "weight": 2
+    },
+    {
+      "parent": "Data Science Tools",
+      "child": "In-database Algorithms",
+      "weight": 2
+    },
+    {
+      "parent": "Data Science Tools",
+      "child": "MapReduce",
+      "weight": 2
+    },
+    {
+      "parent": "Data Science Tools",
+      "child": "Massively Parallel Processing",
+      "weight": 2
+    },
+    {
+      "parent": "Data Science Tools",
+      "child": "R",
+      "weight": 2
+    },
+    {
+      "parent": "Delivery Lifecycle",
+      "child": "SDLC",
+      "weight": 8
     },
     {
       "parent": "Delivery Strategies",
@@ -519,6 +1452,16 @@
       "parent": "Documentation Templates",
       "child": "Model Card",
       "weight": 2
+    },
+    {
+      "parent": "Frameworks",
+      "child": "DAMA-DMBOK Framework",
+      "weight": 5
+    },
+    {
+      "parent": "Frameworks",
+      "child": "Knowledge Area",
+      "weight": 6
     },
     {
       "parent": "Generative AI Techniques",
@@ -533,6 +1476,151 @@
     {
       "parent": "Generative AI Techniques",
       "child": "Vector Store Database",
+      "weight": 2
+    },
+    {
+      "parent": "Governance Activities",
+      "child": "Data Asset Valuation",
+      "weight": 4
+    },
+    {
+      "parent": "Governance Activities",
+      "child": "Data Governance Metrics",
+      "weight": 11
+    },
+    {
+      "parent": "Governance Activities",
+      "child": "Data Governance Strategy",
+      "weight": 3
+    },
+    {
+      "parent": "Governance Activities",
+      "child": "Data Policy",
+      "weight": 13
+    },
+    {
+      "parent": "Governance Activities",
+      "child": "Data Privacy",
+      "weight": 3
+    },
+    {
+      "parent": "Governance Activities",
+      "child": "Data Security",
+      "weight": 2
+    },
+    {
+      "parent": "Governance Activities",
+      "child": "Data Strategy",
+      "weight": 16
+    },
+    {
+      "parent": "Governance Activities",
+      "child": "Issue Management",
+      "weight": 9
+    },
+    {
+      "parent": "Governance Activities",
+      "child": "Policy Enforcement",
+      "weight": 3
+    },
+    {
+      "parent": "Governance Activities",
+      "child": "Readiness Assessment",
+      "weight": 2
+    },
+    {
+      "parent": "Governance Activities",
+      "child": "Regulatory Compliance",
+      "weight": 16
+    },
+    {
+      "parent": "Governance Activities",
+      "child": "Risk Assessment",
+      "weight": 2
+    },
+    {
+      "parent": "Governance Artifacts",
+      "child": "Business Glossary",
+      "weight": 9
+    },
+    {
+      "parent": "Governance Artifacts",
+      "child": "Communications Plan",
+      "weight": 3
+    },
+    {
+      "parent": "Governance Artifacts",
+      "child": "Data Governance Scorecard",
+      "weight": 3
+    },
+    {
+      "parent": "Governance Artifacts",
+      "child": "Data Strategy",
+      "weight": 5
+    },
+    {
+      "parent": "Governance Artifacts",
+      "child": "Guiding Principles",
+      "weight": 2
+    },
+    {
+      "parent": "Governance Artifacts",
+      "child": "Implementation Roadmap",
+      "weight": 6
+    },
+    {
+      "parent": "Governance Artifacts",
+      "child": "Operating Model",
+      "weight": 5
+    },
+    {
+      "parent": "Governance Bodies",
+      "child": "Data Governance Council",
+      "weight": 8
+    },
+    {
+      "parent": "Governance Bodies",
+      "child": "Data Governance Office",
+      "weight": 3
+    },
+    {
+      "parent": "Governance Bodies",
+      "child": "Data Governance Steering Committee",
+      "weight": 2
+    },
+    {
+      "parent": "Governance Bodies",
+      "child": "Data Stewardship Team",
+      "weight": 2
+    },
+    {
+      "parent": "Governance Concepts",
+      "child": "Data Lifecycle",
+      "weight": 9
+    },
+    {
+      "parent": "Governance Concepts",
+      "child": "Data Monetization",
+      "weight": 2
+    },
+    {
+      "parent": "Governance Concepts",
+      "child": "Data Valuation",
+      "weight": 6
+    },
+    {
+      "parent": "Governance Concepts",
+      "child": "Data as an Asset",
+      "weight": 15
+    },
+    {
+      "parent": "Governance Concepts",
+      "child": "Data-centric Organization",
+      "weight": 2
+    },
+    {
+      "parent": "Governance Concepts",
+      "child": "Information Gap",
       "weight": 2
     },
     {
@@ -573,7 +1661,7 @@
     {
       "parent": "Life Cycle Models",
       "child": "Hybrid Approaches",
-      "weight": 2
+      "weight": 3
     },
     {
       "parent": "Life Cycle Models",
@@ -588,12 +1676,22 @@
     {
       "parent": "Life Cycle Models",
       "child": "Process Model Phases",
-      "weight": 29
+      "weight": 41
     },
     {
       "parent": "Life Cycle Models",
       "child": "Process Models",
-      "weight": 41
+      "weight": 49
+    },
+    {
+      "parent": "Machine Learning",
+      "child": "Supervised Learning",
+      "weight": 3
+    },
+    {
+      "parent": "Machine Learning",
+      "child": "Unsupervised Learning",
+      "weight": 2
     },
     {
       "parent": "Machine Learning Operations (MLOps)",
@@ -626,14 +1724,159 @@
       "weight": 2
     },
     {
+      "parent": "Maturity",
+      "child": "Capability Maturity Model",
+      "weight": 4
+    },
+    {
+      "parent": "Maturity",
+      "child": "Data Management Maturity Assessment",
+      "weight": 18
+    },
+    {
+      "parent": "Maturity",
+      "child": "Maturity Baseline",
+      "weight": 3
+    },
+    {
+      "parent": "Maturity",
+      "child": "Maturity Framework",
+      "weight": 6
+    },
+    {
+      "parent": "Maturity",
+      "child": "Maturity Level",
+      "weight": 4
+    },
+    {
+      "parent": "Maturity",
+      "child": "Re-assessment",
+      "weight": 2
+    },
+    {
       "parent": "Model Evaluation",
       "child": "A/B Testing",
       "weight": 4
     },
     {
+      "parent": "Model Evaluation",
+      "child": "Cross-Validation",
+      "weight": 2
+    },
+    {
+      "parent": "Model Evaluation",
+      "child": "Model Testing",
+      "weight": 2
+    },
+    {
+      "parent": "Model Evaluation",
+      "child": "Model Training",
+      "weight": 3
+    },
+    {
+      "parent": "Model Evaluation",
+      "child": "Model Validation",
+      "weight": 5
+    },
+    {
+      "parent": "Model Evaluation",
+      "child": "Overfitting",
+      "weight": 2
+    },
+    {
+      "parent": "Model Operations",
+      "child": "Data Drift",
+      "weight": 2
+    },
+    {
+      "parent": "Model Operations",
+      "child": "Model Deployment",
+      "weight": 4
+    },
+    {
+      "parent": "Model Operations",
+      "child": "Model Monitoring",
+      "weight": 3
+    },
+    {
+      "parent": "Model Operations",
+      "child": "Model Retraining",
+      "weight": 2
+    },
+    {
+      "parent": "Model Operations",
+      "child": "Model Versioning",
+      "weight": 2
+    },
+    {
       "parent": "Model Types",
       "child": "Black Box Model",
       "weight": 2
+    },
+    {
+      "parent": "Operating Models",
+      "child": "Centralized Operating Model",
+      "weight": 7
+    },
+    {
+      "parent": "Operating Models",
+      "child": "Decentralized Operating Model",
+      "weight": 5
+    },
+    {
+      "parent": "Operating Models",
+      "child": "Federated Operating Model",
+      "weight": 5
+    },
+    {
+      "parent": "Operating Models",
+      "child": "Hybrid Operating Model",
+      "weight": 3
+    },
+    {
+      "parent": "Operating Models",
+      "child": "Network Operating Model",
+      "weight": 4
+    },
+    {
+      "parent": "Operating Models",
+      "child": "Operating Model",
+      "weight": 7
+    },
+    {
+      "parent": "Organizational Change",
+      "child": "Change Agent",
+      "weight": 8
+    },
+    {
+      "parent": "Organizational Change",
+      "child": "Change Resistance",
+      "weight": 20
+    },
+    {
+      "parent": "Organizational Change",
+      "child": "Communications Plan",
+      "weight": 11
+    },
+    {
+      "parent": "Organizational Change",
+      "child": "Organizational Change Management",
+      "weight": 24
+    },
+    {
+      "parent": "Organizational Change",
+      "child": "Organizational Culture",
+      "weight": 30
+    },
+    {
+      "parent": "Organizational Change",
+      "child": "Stakeholder Analysis",
+      "weight": 7
+    },
+    {
+      "parent": "Organizational Change",
+      "child": "Stakeholder Engagement",
+      "weight": 6
     },
     {
       "parent": "Process Maturity",
@@ -642,8 +1885,28 @@
     },
     {
       "parent": "Process Model Phases",
+      "child": "Acquire and Ingest Data",
+      "weight": 2
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Analyze",
+      "weight": 2
+    },
+    {
+      "parent": "Process Model Phases",
       "child": "Business Understanding",
-      "weight": 14
+      "weight": 17
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Choose Data Sources",
+      "weight": 2
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Configure and Build",
+      "weight": 2
     },
     {
       "parent": "Process Model Phases",
@@ -658,7 +1921,7 @@
     {
       "parent": "Process Model Phases",
       "child": "Data Preparation",
-      "weight": 12
+      "weight": 16
     },
     {
       "parent": "Process Model Phases",
@@ -668,7 +1931,7 @@
     {
       "parent": "Process Model Phases",
       "child": "Data Understanding",
-      "weight": 9
+      "weight": 13
     },
     {
       "parent": "Process Model Phases",
@@ -677,8 +1940,33 @@
     },
     {
       "parent": "Process Model Phases",
+      "child": "Define Big Data Strategy",
+      "weight": 2
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Deploy",
+      "weight": 2
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Deploy and Monitor",
+      "weight": 2
+    },
+    {
+      "parent": "Process Model Phases",
       "child": "Deployment",
-      "weight": 15
+      "weight": 16
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Design",
+      "weight": 2
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Develop Data Science Hypotheses",
+      "weight": 2
     },
     {
       "parent": "Process Model Phases",
@@ -688,7 +1976,7 @@
     {
       "parent": "Process Model Phases",
       "child": "Evaluation",
-      "weight": 11
+      "weight": 12
     },
     {
       "parent": "Process Model Phases",
@@ -698,6 +1986,16 @@
     {
       "parent": "Process Model Phases",
       "child": "Explore",
+      "weight": 3
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Explore Data Using Models",
+      "weight": 3
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Integrate and Align Data",
       "weight": 3
     },
     {
@@ -712,7 +2010,22 @@
     },
     {
       "parent": "Process Model Phases",
+      "child": "Model Development",
+      "weight": 2
+    },
+    {
+      "parent": "Process Model Phases",
       "child": "Model Engineering",
+      "weight": 2
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Model Evaluation",
+      "weight": 2
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Model Operationalization",
       "weight": 2
     },
     {
@@ -738,12 +2051,17 @@
     {
       "parent": "Process Model Phases",
       "child": "Modeling",
-      "weight": 15
+      "weight": 16
     },
     {
       "parent": "Process Model Phases",
       "child": "Obtain",
       "weight": 4
+    },
+    {
+      "parent": "Process Model Phases",
+      "child": "Operate and Optimize",
+      "weight": 2
     },
     {
       "parent": "Process Model Phases",
@@ -767,8 +2085,18 @@
     },
     {
       "parent": "Process Models",
+      "child": "ASUM-DM",
+      "weight": 4
+    },
+    {
+      "parent": "Process Models",
+      "child": "CPMAI",
+      "weight": 3
+    },
+    {
+      "parent": "Process Models",
       "child": "CRISP-DM",
-      "weight": 28
+      "weight": 33
     },
     {
       "parent": "Process Models",
@@ -778,6 +2106,11 @@
     {
       "parent": "Process Models",
       "child": "Data Science Life Cycle",
+      "weight": 2
+    },
+    {
+      "parent": "Process Models",
+      "child": "Data Science Process",
       "weight": 2
     },
     {
@@ -803,7 +2136,7 @@
     {
       "parent": "Process Models",
       "child": "SEMMA",
-      "weight": 10
+      "weight": 11
     },
     {
       "parent": "Process Models",
@@ -813,7 +2146,7 @@
     {
       "parent": "Process Models",
       "child": "Waterfall",
-      "weight": 8
+      "weight": 10
     },
     {
       "parent": "Product Management",
@@ -834,6 +2167,11 @@
       "parent": "Product Management",
       "child": "Product Management Roles",
       "weight": 3
+    },
+    {
+      "parent": "Product Management",
+      "child": "Success Metrics",
+      "weight": 15
     },
     {
       "parent": "Product Management Artifacts",
@@ -901,6 +2239,36 @@
       "weight": 2
     },
     {
+      "parent": "Project Governance",
+      "child": "Business Case",
+      "weight": 10
+    },
+    {
+      "parent": "Project Governance",
+      "child": "Continuous Improvement",
+      "weight": 4
+    },
+    {
+      "parent": "Project Governance",
+      "child": "Executive Briefing",
+      "weight": 3
+    },
+    {
+      "parent": "Project Governance",
+      "child": "Project Management Office",
+      "weight": 3
+    },
+    {
+      "parent": "Project Governance",
+      "child": "Project Management Stream",
+      "weight": 2
+    },
+    {
+      "parent": "Project Governance",
+      "child": "Risk Management",
+      "weight": 27
+    },
+    {
       "parent": "Project Management Certifications",
       "child": "PRINCE2",
       "weight": 2
@@ -937,6 +2305,16 @@
     },
     {
       "parent": "Project Planning",
+      "child": "Benchmarking",
+      "weight": 2
+    },
+    {
+      "parent": "Project Planning",
+      "child": "Capability Roadmap",
+      "weight": 2
+    },
+    {
+      "parent": "Project Planning",
       "child": "Data Science Project Roadmap",
       "weight": 3
     },
@@ -947,7 +2325,42 @@
     },
     {
       "parent": "Project Planning",
+      "child": "Gap Analysis",
+      "weight": 4
+    },
+    {
+      "parent": "Project Planning",
+      "child": "Implementation Roadmap",
+      "weight": 13
+    },
+    {
+      "parent": "Project Planning",
       "child": "Machine Learning Canvas",
+      "weight": 3
+    },
+    {
+      "parent": "Project Planning",
+      "child": "Pilot",
+      "weight": 4
+    },
+    {
+      "parent": "Project Planning",
+      "child": "Prototype",
+      "weight": 2
+    },
+    {
+      "parent": "Project Planning",
+      "child": "Readiness Assessment",
+      "weight": 3
+    },
+    {
+      "parent": "Project Planning",
+      "child": "Strategy Alignment",
+      "weight": 2
+    },
+    {
+      "parent": "Project Planning",
+      "child": "Target State",
       "weight": 3
     },
     {
@@ -957,8 +2370,18 @@
     },
     {
       "parent": "Project Practices",
+      "child": "Data Architecture",
+      "weight": 25
+    },
+    {
+      "parent": "Project Practices",
       "child": "Data Management",
       "weight": 6
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Data Practices",
+      "weight": 50
     },
     {
       "parent": "Project Practices",
@@ -978,7 +2401,12 @@
     {
       "parent": "Project Practices",
       "child": "Data Science Tools",
-      "weight": 3
+      "weight": 8
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Delivery Lifecycle",
+      "weight": 8
     },
     {
       "parent": "Project Practices",
@@ -987,8 +2415,18 @@
     },
     {
       "parent": "Project Practices",
+      "child": "Documentation",
+      "weight": 2
+    },
+    {
+      "parent": "Project Practices",
       "child": "Documentation Templates",
       "weight": 2
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Maturity",
+      "weight": 19
     },
     {
       "parent": "Project Practices",
@@ -1004,6 +2442,11 @@
       "parent": "Project Practices",
       "child": "Project Deliverables",
       "weight": 4
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Project Governance",
+      "weight": 42
     },
     {
       "parent": "Project Practices",
@@ -1023,7 +2466,7 @@
     {
       "parent": "Project Practices",
       "child": "Project Planning",
-      "weight": 8
+      "weight": 28
     },
     {
       "parent": "Project Practices",
@@ -1043,7 +2486,12 @@
     {
       "parent": "Project Practices",
       "child": "Quality Assurance",
-      "weight": 3
+      "weight": 4
+    },
+    {
+      "parent": "Project Practices",
+      "child": "Quality Techniques",
+      "weight": 11
     },
     {
       "parent": "Project Practices",
@@ -1076,14 +2524,54 @@
       "weight": 2
     },
     {
+      "parent": "Quality Techniques",
+      "child": "Control Chart",
+      "weight": 2
+    },
+    {
+      "parent": "Quality Techniques",
+      "child": "Corrective Actions",
+      "weight": 5
+    },
+    {
+      "parent": "Quality Techniques",
+      "child": "Preventive Actions",
+      "weight": 5
+    },
+    {
+      "parent": "Quality Techniques",
+      "child": "Root Cause Analysis",
+      "weight": 7
+    },
+    {
+      "parent": "Quality Techniques",
+      "child": "Statistical Process Control",
+      "weight": 3
+    },
+    {
+      "parent": "Responsible AI",
+      "child": "AI Ethics",
+      "weight": 4
+    },
+    {
       "parent": "Responsible AI",
       "child": "AI Governance Framework",
       "weight": 2
     },
     {
       "parent": "Responsible AI",
+      "child": "Algorithmic Transparency",
+      "weight": 3
+    },
+    {
+      "parent": "Responsible AI",
       "child": "Explainable AI",
-      "weight": 4
+      "weight": 5
+    },
+    {
+      "parent": "Responsible AI",
+      "child": "Model Bias",
+      "weight": 6
     },
     {
       "parent": "Scrum Artifacts",
@@ -1141,9 +2629,29 @@
       "weight": 4
     },
     {
+      "parent": "Success Metrics",
+      "child": "Data Science Metrics",
+      "weight": 3
+    },
+    {
+      "parent": "Success Metrics",
+      "child": "Key Performance Indicators (KPIs)",
+      "weight": 8
+    },
+    {
+      "parent": "Success Metrics",
+      "child": "Return on Investment",
+      "weight": 3
+    },
+    {
       "parent": "Team Process Categories",
       "child": "Ad Hoc Data Science",
       "weight": 2
+    },
+    {
+      "parent": "Team Structure",
+      "child": "Center of Excellence",
+      "weight": 4
     },
     {
       "parent": "Team Structure",
@@ -1157,8 +2665,38 @@
     },
     {
       "parent": "Team Structure",
+      "child": "Data Management Organization",
+      "weight": 11
+    },
+    {
+      "parent": "Team Structure",
       "child": "Decentralized Data Science Team",
       "weight": 3
+    },
+    {
+      "parent": "Team Structure",
+      "child": "Global Organization",
+      "weight": 2
+    },
+    {
+      "parent": "Teams and Roles",
+      "child": "Adoption",
+      "weight": 4
+    },
+    {
+      "parent": "Teams and Roles",
+      "child": "Change Models",
+      "weight": 13
+    },
+    {
+      "parent": "Teams and Roles",
+      "child": "Change Practices",
+      "weight": 17
+    },
+    {
+      "parent": "Teams and Roles",
+      "child": "Critical Success Factors",
+      "weight": 7
     },
     {
       "parent": "Teams and Roles",
@@ -1167,8 +2705,18 @@
     },
     {
       "parent": "Teams and Roles",
+      "child": "Data Governance Roles",
+      "weight": 42
+    },
+    {
+      "parent": "Teams and Roles",
+      "child": "Data Management Roles",
+      "weight": 11
+    },
+    {
+      "parent": "Teams and Roles",
       "child": "Data Science Roles",
-      "weight": 15
+      "weight": 24
     },
     {
       "parent": "Teams and Roles",
@@ -1179,6 +2727,16 @@
       "parent": "Teams and Roles",
       "child": "Management Roles",
       "weight": 2
+    },
+    {
+      "parent": "Teams and Roles",
+      "child": "Operating Models",
+      "weight": 10
+    },
+    {
+      "parent": "Teams and Roles",
+      "child": "Organizational Change",
+      "weight": 47
     },
     {
       "parent": "Teams and Roles",
@@ -1213,7 +2771,7 @@
     {
       "parent": "Teams and Roles",
       "child": "Team Structure",
-      "weight": 3
+      "weight": 16
     }
   ],
   "relations": [
@@ -1221,6 +2779,48 @@
       "head": "AI Product Manager",
       "relation": "produces",
       "tail": "Minimum Viable Product (MVP)",
+      "weight": 2
+    },
+    {
+      "head": "ASUM-DM",
+      "relation": "extends",
+      "tail": "CRISP-DM",
+      "weight": 3
+    },
+    {
+      "head": "ASUM-DM",
+      "relation": "has phase",
+      "tail": "Analyze",
+      "weight": 2
+    },
+    {
+      "head": "ASUM-DM",
+      "relation": "has phase",
+      "tail": "Configure and Build",
+      "weight": 2
+    },
+    {
+      "head": "ASUM-DM",
+      "relation": "has phase",
+      "tail": "Deploy",
+      "weight": 2
+    },
+    {
+      "head": "ASUM-DM",
+      "relation": "has phase",
+      "tail": "Design",
+      "weight": 2
+    },
+    {
+      "head": "ASUM-DM",
+      "relation": "has phase",
+      "tail": "Operate and Optimize",
+      "weight": 2
+    },
+    {
+      "head": "ASUM-DM",
+      "relation": "uses",
+      "tail": "Project Management Stream",
       "weight": 2
     },
     {
@@ -1236,21 +2836,81 @@
       "weight": 2
     },
     {
+      "head": "Analyze",
+      "relation": "precedes",
+      "tail": "Design",
+      "weight": 2
+    },
+    {
       "head": "Backlog Management",
       "relation": "uses",
       "tail": "User Story",
       "weight": 2
     },
     {
+      "head": "Business Glossary",
+      "relation": "part of",
+      "tail": "Metadata Management",
+      "weight": 2
+    },
+    {
       "head": "Business Understanding",
       "relation": "precedes",
       "tail": "Data Understanding",
-      "weight": 4
+      "weight": 5
     },
     {
       "head": "Business Understanding",
       "relation": "uses",
       "tail": "Machine Learning Canvas",
+      "weight": 2
+    },
+    {
+      "head": "CPMAI",
+      "relation": "complements",
+      "tail": "Agile",
+      "weight": 2
+    },
+    {
+      "head": "CPMAI",
+      "relation": "extends",
+      "tail": "CRISP-DM",
+      "weight": 3
+    },
+    {
+      "head": "CPMAI",
+      "relation": "has phase",
+      "tail": "Business Understanding",
+      "weight": 2
+    },
+    {
+      "head": "CPMAI",
+      "relation": "has phase",
+      "tail": "Data Preparation",
+      "weight": 2
+    },
+    {
+      "head": "CPMAI",
+      "relation": "has phase",
+      "tail": "Data Understanding",
+      "weight": 2
+    },
+    {
+      "head": "CPMAI",
+      "relation": "has phase",
+      "tail": "Model Development",
+      "weight": 2
+    },
+    {
+      "head": "CPMAI",
+      "relation": "has phase",
+      "tail": "Model Evaluation",
+      "weight": 2
+    },
+    {
+      "head": "CPMAI",
+      "relation": "has phase",
+      "tail": "Model Operationalization",
       "weight": 2
     },
     {
@@ -1269,37 +2929,37 @@
       "head": "CRISP-DM",
       "relation": "has phase",
       "tail": "Business Understanding",
-      "weight": 10
+      "weight": 11
     },
     {
       "head": "CRISP-DM",
       "relation": "has phase",
       "tail": "Data Preparation",
-      "weight": 10
+      "weight": 11
     },
     {
       "head": "CRISP-DM",
       "relation": "has phase",
       "tail": "Data Understanding",
-      "weight": 8
-    },
-    {
-      "head": "CRISP-DM",
-      "relation": "has phase",
-      "tail": "Deployment",
-      "weight": 10
-    },
-    {
-      "head": "CRISP-DM",
-      "relation": "has phase",
-      "tail": "Evaluation",
       "weight": 9
     },
     {
       "head": "CRISP-DM",
       "relation": "has phase",
+      "tail": "Deployment",
+      "weight": 11
+    },
+    {
+      "head": "CRISP-DM",
+      "relation": "has phase",
+      "tail": "Evaluation",
+      "weight": 10
+    },
+    {
+      "head": "CRISP-DM",
+      "relation": "has phase",
       "tail": "Modeling",
-      "weight": 8
+      "weight": 9
     },
     {
       "head": "CRISP-DM",
@@ -1338,9 +2998,39 @@
       "weight": 2
     },
     {
+      "head": "Change Vision",
+      "relation": "precedes",
+      "tail": "Change Communication",
+      "weight": 2
+    },
+    {
+      "head": "Chief Data Officer (CDO)",
+      "relation": "owns",
+      "tail": "Data Strategy",
+      "weight": 3
+    },
+    {
+      "head": "Communications Plan",
+      "relation": "enables",
+      "tail": "Stakeholder Engagement",
+      "weight": 2
+    },
+    {
+      "head": "Configure and Build",
+      "relation": "precedes",
+      "tail": "Deploy",
+      "weight": 2
+    },
+    {
       "head": "Data Analyst",
       "relation": "compares with",
       "tail": "Data Scientist",
+      "weight": 2
+    },
+    {
+      "head": "Data Asset Valuation",
+      "relation": "measures",
+      "tail": "Data as an Asset",
       "weight": 2
     },
     {
@@ -1410,6 +3100,48 @@
       "weight": 2
     },
     {
+      "head": "Data Governance",
+      "relation": "defines",
+      "tail": "Data Standards",
+      "weight": 2
+    },
+    {
+      "head": "Data Governance",
+      "relation": "governs",
+      "tail": "Data Handling Ethics",
+      "weight": 2
+    },
+    {
+      "head": "Data Governance Council",
+      "relation": "governs",
+      "tail": "Data Policy",
+      "weight": 2
+    },
+    {
+      "head": "Data Governance Council",
+      "relation": "governs",
+      "tail": "Data Standards",
+      "weight": 2
+    },
+    {
+      "head": "Data Governance Metrics",
+      "relation": "measures",
+      "tail": "Risk Management",
+      "weight": 2
+    },
+    {
+      "head": "Data Management Maturity Assessment",
+      "relation": "aligns with",
+      "tail": "Data Strategy",
+      "weight": 2
+    },
+    {
+      "head": "Data Management Maturity Assessment",
+      "relation": "uses",
+      "tail": "Capability Maturity Model",
+      "weight": 2
+    },
+    {
       "head": "Data Preparation",
       "relation": "precedes",
       "tail": "Modeling",
@@ -1422,21 +3154,57 @@
       "weight": 2
     },
     {
+      "head": "Data Quality SLA",
+      "relation": "defines",
+      "tail": "Data Quality Metrics",
+      "weight": 2
+    },
+    {
       "head": "Data Scientist",
       "relation": "compares with",
       "tail": "Software Engineer",
       "weight": 2
     },
     {
+      "head": "Data Security",
+      "relation": "protects",
+      "tail": "Data Privacy",
+      "weight": 2
+    },
+    {
+      "head": "Data Steward",
+      "relation": "owns",
+      "tail": "Business Glossary",
+      "weight": 2
+    },
+    {
+      "head": "Data Steward",
+      "relation": "performs",
+      "tail": "Data Stewardship",
+      "weight": 2
+    },
+    {
       "head": "Data Understanding",
       "relation": "precedes",
       "tail": "Data Preparation",
-      "weight": 4
+      "weight": 5
+    },
+    {
+      "head": "Deploy",
+      "relation": "precedes",
+      "tail": "Operate and Optimize",
+      "weight": 2
     },
     {
       "head": "Deployment Gap",
       "relation": "causes",
       "tail": "Data Science Project Failure",
+      "weight": 2
+    },
+    {
+      "head": "Design",
+      "relation": "precedes",
+      "tail": "Configure and Build",
       "weight": 2
     },
     {
@@ -1458,6 +3226,18 @@
       "weight": 2
     },
     {
+      "head": "Gap Analysis",
+      "relation": "produces",
+      "tail": "Implementation Roadmap",
+      "weight": 2
+    },
+    {
+      "head": "Hadoop",
+      "relation": "uses",
+      "tail": "MapReduce",
+      "weight": 2
+    },
+    {
       "head": "Kanban",
       "relation": "alternative to",
       "tail": "Scrum",
@@ -1473,6 +3253,18 @@
       "head": "Kanban",
       "relation": "uses",
       "tail": "Work In Progress Limit",
+      "weight": 2
+    },
+    {
+      "head": "Knowledge Area",
+      "relation": "includes",
+      "tail": "Data Quality",
+      "weight": 2
+    },
+    {
+      "head": "Knowledge Area",
+      "relation": "includes",
+      "tail": "Metadata Management",
       "weight": 2
     },
     {
@@ -1503,6 +3295,18 @@
       "head": "Machine Learning Operations (MLOps)",
       "relation": "uses",
       "tail": "Model Performance Monitoring",
+      "weight": 2
+    },
+    {
+      "head": "Metadata Management",
+      "relation": "prevents",
+      "tail": "Data Swamp",
+      "weight": 3
+    },
+    {
+      "head": "Metadata Management",
+      "relation": "records",
+      "tail": "Data Lineage",
       "weight": 2
     },
     {
@@ -1614,9 +3418,21 @@
       "weight": 2
     },
     {
+      "head": "Organizational Change Management",
+      "relation": "prevents",
+      "tail": "Change Resistance",
+      "weight": 2
+    },
+    {
       "head": "People Management",
       "relation": "performed by",
       "tail": "Data Science Manager",
+      "weight": 2
+    },
+    {
+      "head": "Policy Enforcement",
+      "relation": "governs",
+      "tail": "Data Standards",
       "weight": 2
     },
     {
@@ -1635,7 +3451,7 @@
       "head": "SEMMA",
       "relation": "alternative to",
       "tail": "CRISP-DM",
-      "weight": 2
+      "weight": 3
     },
     {
       "head": "SEMMA",
@@ -1784,18 +3600,18 @@
     "min_rel_weight": 2
   },
   "stats": {
-    "n_subgraphs": 83,
-    "nodes_raw": 601,
-    "edges_raw": 697,
-    "relations_raw": 852,
-    "nodes_final": 192,
-    "edges_final": 204,
+    "n_subgraphs": 194,
+    "nodes_raw": 935,
+    "edges_raw": 1101,
+    "relations_raw": 1587,
+    "nodes_final": 425,
+    "edges_final": 469,
     "has_cycles": false,
     "example_cycle": null,
     "roots_detected": [
       "Data Science Project Management"
     ],
-    "relations_final": 93,
+    "relations_final": 136,
     "relation_endpoints_off_backbone": [
       "People Management",
       "Software Engineer"

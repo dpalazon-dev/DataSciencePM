@@ -1,0 +1,151 @@
+{
+  "doc_id": "dmbok-ch01-data-management-2_5-part2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 1 Data Management, §2.5 (2/2)",
+  "leaf_concepts": [
+    "Data Classification",
+    "Master Data Management (MDM)",
+    "Reference Data",
+    "Metadata Management",
+    "Data Quality",
+    "Risk Management",
+    "Information Gap",
+    "Data Privacy",
+    "Regulatory Compliance",
+    "Data Lineage",
+    "Data Handling Ethics",
+    "Chief Data Officer",
+    "Organizational Culture",
+    "Data Strategy",
+    "Data as an Asset",
+    "Data Management"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Classification"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Master Data Management (MDM)"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Reference Data"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Information Gap"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Privacy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Regulatory Compliance"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Lineage"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Data Handling Ethics"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Chief Data Officer"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data as an Asset"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Management"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Classification",
+      "relation": "organizes",
+      "tail": "Data Management"
+    },
+    {
+      "head": "Regulatory Compliance",
+      "relation": "drives",
+      "tail": "Data Lineage"
+    },
+    {
+      "head": "Regulatory Compliance",
+      "relation": "drives",
+      "tail": "Data Quality"
+    },
+    {
+      "head": "Data Handling Ethics",
+      "relation": "governs",
+      "tail": "Data Privacy"
+    },
+    {
+      "head": "Chief Data Officer",
+      "relation": "owns",
+      "tail": "Data Strategy"
+    },
+    {
+      "head": "Chief Data Officer",
+      "relation": "leads",
+      "tail": "Organizational Culture"
+    }
+  ]
+}

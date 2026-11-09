@@ -1,0 +1,141 @@
+{
+  "doc_id": "dmbok-ch14-big-data-and-data-science-6-6_4",
+  "source": "DAMA-DMBOK 2nd ed., ch. 14 Big Data and Data Science, §6-6.4",
+  "leaf_concepts": [
+    "Data Governance",
+    "Data Security",
+    "Data Privacy",
+    "Data Sharing Agreement",
+    "Visualization Standards",
+    "Data Standards",
+    "Metadata Management",
+    "Data Lineage",
+    "Data Lake",
+    "Data Swamp",
+    "Data Visualization Tools",
+    "Big Data",
+    "Master Data Management (MDM)",
+    "Model Bias"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Security"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Privacy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Sharing Agreement"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Visualization Standards"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Standards"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Lineage"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Lake"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Swamp"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Science Tools",
+      "Data Visualization Tools"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Big Data"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Master Data Management (MDM)"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Responsible AI",
+      "Model Bias"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Governance",
+      "relation": "governs",
+      "tail": "Big Data"
+    },
+    {
+      "head": "Data Governance",
+      "relation": "requires",
+      "tail": "Data Sharing Agreement"
+    },
+    {
+      "head": "Visualization Standards",
+      "relation": "is a",
+      "tail": "Data Standards"
+    },
+    {
+      "head": "Visualization Standards",
+      "relation": "prevents",
+      "tail": "Model Bias"
+    },
+    {
+      "head": "Data Security",
+      "relation": "protects",
+      "tail": "Data Privacy"
+    },
+    {
+      "head": "Metadata Management",
+      "relation": "records",
+      "tail": "Data Lineage"
+    },
+    {
+      "head": "Metadata Management",
+      "relation": "prevents",
+      "tail": "Data Swamp"
+    }
+  ]
+}

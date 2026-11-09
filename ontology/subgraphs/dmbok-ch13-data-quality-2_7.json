@@ -1,0 +1,180 @@
+{
+  "doc_id": "dmbok-ch13-data-quality-2_7",
+  "source": "DAMA-DMBOK 2nd ed., ch. 13 Data Quality, §2.7 (1/2)",
+  "leaf_concepts": [
+    "Completeness",
+    "Timeliness",
+    "Validity",
+    "Uniqueness",
+    "Data Quality Dimensions",
+    "Data Quality Management",
+    "Data Quality Monitoring",
+    "Data Quality Reporting",
+    "Data Quality Metrics",
+    "Data Cleansing",
+    "Corrective Actions",
+    "Data Quality Business Rules",
+    "Data Quality Service Level Agreement",
+    "Statistical Process Control",
+    "Control Chart",
+    "Issue Management",
+    "Data Steward",
+    "Data Quality Analyst",
+    "SDLC",
+    "Data Governance"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Completeness"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Timeliness"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Validity"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Uniqueness"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Dimensions"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Monitoring"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Reporting"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Metrics"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Cleansing"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Quality Techniques",
+      "Corrective Actions"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Business Rules"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Service Level Agreement"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Quality Techniques",
+      "Statistical Process Control"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Quality Techniques",
+      "Control Chart"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Issue Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Management Roles",
+      "Data Quality Analyst"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Delivery Lifecycle",
+      "SDLC"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Quality Monitoring",
+      "relation": "produces",
+      "tail": "Data Quality Reporting"
+    },
+    {
+      "head": "Data Quality Monitoring",
+      "relation": "uses",
+      "tail": "Data Quality Business Rules"
+    },
+    {
+      "head": "Statistical Process Control",
+      "relation": "uses",
+      "tail": "Control Chart"
+    },
+    {
+      "head": "Data Quality Reporting",
+      "relation": "feeds",
+      "tail": "Data Governance"
+    },
+    {
+      "head": "Data Cleansing",
+      "relation": "resolves",
+      "tail": "Issue Management"
+    },
+    {
+      "head": "SDLC",
+      "relation": "embeds",
+      "tail": "Data Quality Business Rules"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "doc_id": "dmbok-ch14-big-data-and-data-science-1_1-1_2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 14 Big Data and Data Science, §1.1-1.2",
+  "leaf_concepts": [
+    "Big Data",
+    "Data Science",
+    "Machine Learning",
+    "Data Scientist",
+    "Big Data Platform Architect",
+    "Ingestion Architect",
+    "Metadata Specialist",
+    "Analytic Design Lead",
+    "Subject Matter Expert",
+    "Metadata Management",
+    "Data Visualization",
+    "Data Science Metrics",
+    "Risk Management",
+    "Data Science Process",
+    "Data Mashups",
+    "Supervised Learning"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Big Data"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Data Science"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Machine Learning"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Science Roles",
+      "Data Scientist"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Science Roles",
+      "Big Data Platform Architect"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Science Roles",
+      "Ingestion Architect"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Science Roles",
+      "Metadata Specialist"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Science Roles",
+      "Analytic Design Lead"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Science Roles",
+      "Subject Matter Expert"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Visualization"
+    ],
+    [
+      "Data Science Project Management",
+      "Product Management",
+      "Success Metrics",
+      "Data Science Metrics"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Life Cycle Models",
+      "Process Models",
+      "Data Science Process"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Techniques",
+      "Data Mashups"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Machine Learning",
+      "Supervised Learning"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Machine Learning",
+      "relation": "automates",
+      "tail": "Data Science"
+    },
+    {
+      "head": "Big Data",
+      "relation": "requires",
+      "tail": "Metadata Management"
+    },
+    {
+      "head": "Data Science Process",
+      "relation": "part of",
+      "tail": "Data Science"
+    },
+    {
+      "head": "Data Scientist",
+      "relation": "collaborates with",
+      "tail": "Big Data Platform Architect"
+    },
+    {
+      "head": "Data Scientist",
+      "relation": "collaborates with",
+      "tail": "Ingestion Architect"
+    },
+    {
+      "head": "Data Science",
+      "relation": "measured by",
+      "tail": "Data Science Metrics"
+    }
+  ]
+}

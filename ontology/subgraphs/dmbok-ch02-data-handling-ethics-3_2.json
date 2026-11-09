@@ -1,0 +1,167 @@
+{
+  "doc_id": "dmbok-ch02-data-handling-ethics-3_2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 2 Data Handling Ethics, §3.2",
+  "leaf_concepts": [
+    "Data Privacy",
+    "General Data Protection Regulation (GDPR)",
+    "PIPEDA",
+    "Fair Information Processing Principles",
+    "Privacy by Design",
+    "Data Minimization",
+    "Purpose Limitation",
+    "Storage Limitation",
+    "Informed Consent",
+    "Data Quality",
+    "Data Security",
+    "Regulatory Compliance",
+    "Data Policy",
+    "Personally Identifiable Information (PII)",
+    "Data Governance",
+    "Data Handling Ethics"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Privacy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "General Data Protection Regulation (GDPR)"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "PIPEDA"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Fair Information Processing Principles"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Privacy by Design"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Minimization"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Purpose Limitation"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Storage Limitation"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Informed Consent"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Security"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Regulatory Compliance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Policy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Personally Identifiable Information (PII)"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Data Handling Ethics"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "General Data Protection Regulation (GDPR)",
+      "relation": "requires",
+      "tail": "Data Minimization"
+    },
+    {
+      "head": "General Data Protection Regulation (GDPR)",
+      "relation": "requires",
+      "tail": "Purpose Limitation"
+    },
+    {
+      "head": "General Data Protection Regulation (GDPR)",
+      "relation": "requires",
+      "tail": "Storage Limitation"
+    },
+    {
+      "head": "General Data Protection Regulation (GDPR)",
+      "relation": "requires",
+      "tail": "Privacy by Design"
+    },
+    {
+      "head": "General Data Protection Regulation (GDPR)",
+      "relation": "requires",
+      "tail": "Informed Consent"
+    },
+    {
+      "head": "General Data Protection Regulation (GDPR)",
+      "relation": "requires",
+      "tail": "Data Quality"
+    },
+    {
+      "head": "Fair Information Processing Principles",
+      "relation": "precedes",
+      "tail": "General Data Protection Regulation (GDPR)"
+    },
+    {
+      "head": "PIPEDA",
+      "relation": "implements",
+      "tail": "Fair Information Processing Principles"
+    },
+    {
+      "head": "Data Policy",
+      "relation": "implements",
+      "tail": "Regulatory Compliance"
+    }
+  ]
+}

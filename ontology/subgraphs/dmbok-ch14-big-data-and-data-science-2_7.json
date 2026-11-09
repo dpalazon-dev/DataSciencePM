@@ -1,0 +1,71 @@
+{
+  "doc_id": "dmbok-ch14-big-data-and-data-science-2_7",
+  "source": "DAMA-DMBOK 2nd ed., ch. 14 Big Data and Data Science, §2.7",
+  "leaf_concepts": [
+    "Deploy and Monitor",
+    "Model Deployment",
+    "Model Performance Monitoring",
+    "Data Visualization",
+    "Data Science",
+    "Explore Data Using Models"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Life Cycle Models",
+      "Process Model Phases",
+      "Deploy and Monitor"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Model Operations",
+      "Model Deployment"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Model Operations",
+      "Model Performance Monitoring"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Visualization"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Data Science"
+    ],
+    [
+      "Data Science Project Management",
+      "Life Cycle Models",
+      "Process Model Phases",
+      "Explore Data Using Models"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Deploy and Monitor",
+      "relation": "uses",
+      "tail": "Model Deployment"
+    },
+    {
+      "head": "Deploy and Monitor",
+      "relation": "uses",
+      "tail": "Model Performance Monitoring"
+    },
+    {
+      "head": "Deploy and Monitor",
+      "relation": "produces",
+      "tail": "Data Visualization"
+    },
+    {
+      "head": "Deploy and Monitor",
+      "relation": "iterates to",
+      "tail": "Explore Data Using Models"
+    }
+  ]
+}

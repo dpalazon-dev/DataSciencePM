@@ -1,0 +1,161 @@
+{
+  "doc_id": "dmbok-ch17-organizational-change-7-7_1",
+  "source": "DAMA-DMBOK 2nd ed., ch. 17 Data Management and Organizational Change Management, §7-7.1",
+  "leaf_concepts": [
+    "Diffusion of Innovations",
+    "Innovators",
+    "Early Adopters",
+    "Early Majority",
+    "Late Majority",
+    "Laggards",
+    "Tipping Point",
+    "Change Resistance",
+    "Data Quality",
+    "Data Profiling",
+    "Orientation and Training",
+    "Dissatisfaction with Status Quo",
+    "Organizational Change Management"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Models",
+      "Diffusion of Innovations"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Adoption",
+      "Innovators"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Adoption",
+      "Early Adopters"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Adoption",
+      "Early Majority"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Adoption",
+      "Late Majority"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Adoption",
+      "Laggards"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Adoption",
+      "Tipping Point"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Resistance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Profiling"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Critical Success Factors",
+      "Orientation and Training"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Dissatisfaction with Status Quo"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Change Management"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Diffusion of Innovations",
+      "relation": "describes",
+      "tail": "Innovators"
+    },
+    {
+      "head": "Diffusion of Innovations",
+      "relation": "describes",
+      "tail": "Early Adopters"
+    },
+    {
+      "head": "Diffusion of Innovations",
+      "relation": "describes",
+      "tail": "Early Majority"
+    },
+    {
+      "head": "Diffusion of Innovations",
+      "relation": "describes",
+      "tail": "Late Majority"
+    },
+    {
+      "head": "Diffusion of Innovations",
+      "relation": "describes",
+      "tail": "Laggards"
+    },
+    {
+      "head": "Innovators",
+      "relation": "precedes",
+      "tail": "Early Adopters"
+    },
+    {
+      "head": "Early Adopters",
+      "relation": "precedes",
+      "tail": "Early Majority"
+    },
+    {
+      "head": "Early Majority",
+      "relation": "precedes",
+      "tail": "Late Majority"
+    },
+    {
+      "head": "Late Majority",
+      "relation": "precedes",
+      "tail": "Laggards"
+    },
+    {
+      "head": "Early Adopters",
+      "relation": "reaches",
+      "tail": "Tipping Point"
+    },
+    {
+      "head": "Laggards",
+      "relation": "embodies",
+      "tail": "Change Resistance"
+    },
+    {
+      "head": "Orientation and Training",
+      "relation": "accelerates",
+      "tail": "Diffusion of Innovations"
+    }
+  ]
+}

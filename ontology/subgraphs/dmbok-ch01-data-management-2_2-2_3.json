@@ -1,0 +1,92 @@
+{
+  "doc_id": "dmbok-ch01-data-management-2_2-2_3",
+  "source": "DAMA-DMBOK 2nd ed., ch. 1 Data Management, §2.2-2.3",
+  "leaf_concepts": [
+    "Data as an Asset",
+    "Data-centric Organization",
+    "Data Quality",
+    "Data Management",
+    "Data Valuation",
+    "Data Warehouse",
+    "Data Monetization",
+    "Predictive Analytics",
+    "Risk Management"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data as an Asset"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data-centric Organization"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data Valuation"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Warehouse"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data Monetization"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Predictive Analytics"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data-centric Organization",
+      "relation": "treats",
+      "tail": "Data as an Asset"
+    },
+    {
+      "head": "Data Valuation",
+      "relation": "quantifies",
+      "tail": "Data as an Asset"
+    },
+    {
+      "head": "Data-centric Organization",
+      "relation": "uses",
+      "tail": "Predictive Analytics"
+    },
+    {
+      "head": "Data as an Asset",
+      "relation": "enables",
+      "tail": "Data Monetization"
+    }
+  ]
+}

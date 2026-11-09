@@ -1,0 +1,77 @@
+{
+  "doc_id": "dmbok-ch17-organizational-change-1",
+  "source": "DAMA-DMBOK 2nd ed., ch. 17 Data Management and Organizational Change Management, §1",
+  "leaf_concepts": [
+    "Organizational Change Management",
+    "Data Management",
+    "Data Quality",
+    "Data Stewardship",
+    "Change Resistance",
+    "Organizational Culture",
+    "Data Valuation"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Change Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Stewardship"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Resistance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data Valuation"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Organizational Change Management",
+      "relation": "enables",
+      "tail": "Data Management"
+    },
+    {
+      "head": "Organizational Change Management",
+      "relation": "overcomes",
+      "tail": "Change Resistance"
+    },
+    {
+      "head": "Data Stewardship",
+      "relation": "requires",
+      "tail": "Organizational Change Management"
+    },
+    {
+      "head": "Data Valuation",
+      "relation": "motivates",
+      "tail": "Organizational Change Management"
+    }
+  ]
+}

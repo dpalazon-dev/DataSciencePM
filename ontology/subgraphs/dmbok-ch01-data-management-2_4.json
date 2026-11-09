@@ -1,0 +1,121 @@
+{
+  "doc_id": "dmbok-ch01-data-management-2_4",
+  "source": "DAMA-DMBOK 2nd ed., ch. 1 Data Management, §2.4",
+  "leaf_concepts": [
+    "Data Management Principles",
+    "Data as an Asset",
+    "Data Valuation",
+    "Data Quality",
+    "Metadata Management",
+    "Data Lifecycle",
+    "Risk Management",
+    "Data Governance",
+    "Data Management",
+    "Guiding Principles",
+    "Data Strategy"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data Management Principles"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data as an Asset"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data Valuation"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data Lifecycle"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Guiding Principles"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Strategy"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Management Principles",
+      "relation": "is a",
+      "tail": "Guiding Principles"
+    },
+    {
+      "head": "Data Management Principles",
+      "relation": "requires",
+      "tail": "Data Quality"
+    },
+    {
+      "head": "Data Management Principles",
+      "relation": "requires",
+      "tail": "Metadata Management"
+    },
+    {
+      "head": "Data Management Principles",
+      "relation": "requires",
+      "tail": "Data Lifecycle"
+    },
+    {
+      "head": "Data Management Principles",
+      "relation": "requires",
+      "tail": "Risk Management"
+    },
+    {
+      "head": "Data Management Principles",
+      "relation": "requires",
+      "tail": "Data Valuation"
+    },
+    {
+      "head": "Data Management",
+      "relation": "guided by",
+      "tail": "Data Management Principles"
+    }
+  ]
+}

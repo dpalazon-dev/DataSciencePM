@@ -1,0 +1,97 @@
+{
+  "doc_id": "dmbok-ch14-big-data-and-data-science-6_5-6_6",
+  "source": "DAMA-DMBOK 2nd ed., ch. 14 Big Data and Data Science, §6.5-6.6",
+  "leaf_concepts": [
+    "Data Quality",
+    "Data Profiling",
+    "Metadata Management",
+    "Data Science Metrics",
+    "Big Data",
+    "Data Governance",
+    "Integrate and Align Data",
+    "Data Warehouse",
+    "Business Intelligence"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Profiling"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Product Management",
+      "Success Metrics",
+      "Data Science Metrics"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Big Data"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Life Cycle Models",
+      "Process Model Phases",
+      "Integrate and Align Data"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Warehouse"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Business Intelligence"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Quality",
+      "relation": "assessed by",
+      "tail": "Data Profiling"
+    },
+    {
+      "head": "Data Quality",
+      "relation": "produces",
+      "tail": "Metadata Management"
+    },
+    {
+      "head": "Data Quality",
+      "relation": "required by",
+      "tail": "Integrate and Align Data"
+    },
+    {
+      "head": "Data Governance",
+      "relation": "measures",
+      "tail": "Data Science Metrics"
+    },
+    {
+      "head": "Data Quality",
+      "relation": "governs",
+      "tail": "Big Data"
+    }
+  ]
+}

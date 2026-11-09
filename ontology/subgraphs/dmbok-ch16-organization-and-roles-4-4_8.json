@@ -1,0 +1,162 @@
+{
+  "doc_id": "dmbok-ch16-organization-and-roles-4-4_8",
+  "source": "DAMA-DMBOK 2nd ed., ch. 16 Data Management Organization and Role Expectations, §4-4.8",
+  "leaf_concepts": [
+    "Executive Sponsorship",
+    "Clear Vision",
+    "Leadership Alignment",
+    "Stakeholder Engagement",
+    "Orientation and Training",
+    "Adoption Measurement",
+    "Organizational Change Management",
+    "Communications Plan",
+    "Stakeholder Analysis",
+    "Change Resistance",
+    "Data Management Organization",
+    "Data Steward",
+    "Data Owner",
+    "Implementation Roadmap",
+    "Risk Management",
+    "Data Policy"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Critical Success Factors",
+      "Executive Sponsorship"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Critical Success Factors",
+      "Clear Vision"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Critical Success Factors",
+      "Leadership Alignment"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Critical Success Factors",
+      "Stakeholder Engagement"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Critical Success Factors",
+      "Orientation and Training"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Critical Success Factors",
+      "Adoption Measurement"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Change Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Communications Plan"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Stakeholder Analysis"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Resistance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Team Structures",
+      "Data Management Organization"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Owner"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Implementation Roadmap"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Policy"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Executive Sponsorship",
+      "relation": "enables",
+      "tail": "Data Management Organization"
+    },
+    {
+      "head": "Clear Vision",
+      "relation": "enables",
+      "tail": "Data Management Organization"
+    },
+    {
+      "head": "Organizational Change Management",
+      "relation": "sustains",
+      "tail": "Data Management Organization"
+    },
+    {
+      "head": "Leadership Alignment",
+      "relation": "prevents",
+      "tail": "Change Resistance"
+    },
+    {
+      "head": "Stakeholder Engagement",
+      "relation": "uses",
+      "tail": "Stakeholder Analysis"
+    },
+    {
+      "head": "Communications Plan",
+      "relation": "supports",
+      "tail": "Stakeholder Engagement"
+    },
+    {
+      "head": "Orientation and Training",
+      "relation": "targets",
+      "tail": "Data Steward"
+    },
+    {
+      "head": "Adoption Measurement",
+      "relation": "tracks",
+      "tail": "Implementation Roadmap"
+    }
+  ]
+}

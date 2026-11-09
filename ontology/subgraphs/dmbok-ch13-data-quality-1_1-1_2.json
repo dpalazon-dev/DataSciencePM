@@ -1,0 +1,149 @@
+{
+  "doc_id": "dmbok-ch13-data-quality-1_1-1_2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 13 Data Quality, §1.1-1.2",
+  "leaf_concepts": [
+    "Data Quality",
+    "Data Quality Management",
+    "Critical Data",
+    "Data Lifecycle",
+    "Preventive Actions",
+    "Root Cause Analysis",
+    "Data Governance",
+    "Data Standards",
+    "Data Quality Metrics",
+    "Data Quality Service Level Agreement",
+    "Risk Management",
+    "Regulatory Compliance",
+    "Data as an Asset",
+    "Data Quality Improvement",
+    "Fitness for Purpose"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Critical Data"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data Lifecycle"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Quality Techniques",
+      "Preventive Actions"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Quality Techniques",
+      "Root Cause Analysis"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Standards"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Metrics"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Service Level Agreement"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Regulatory Compliance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data as an Asset"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Improvement"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Fitness for Purpose"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Quality Management",
+      "relation": "prioritizes",
+      "tail": "Critical Data"
+    },
+    {
+      "head": "Preventive Actions",
+      "relation": "preferred over",
+      "tail": "Corrective Actions"
+    },
+    {
+      "head": "Root Cause Analysis",
+      "relation": "guides",
+      "tail": "Data Quality Improvement"
+    },
+    {
+      "head": "Data Governance",
+      "relation": "supports",
+      "tail": "Data Quality Management"
+    },
+    {
+      "head": "Regulatory Compliance",
+      "relation": "demands",
+      "tail": "Data Quality"
+    },
+    {
+      "head": "Data Quality",
+      "relation": "reduces",
+      "tail": "Risk Management"
+    },
+    {
+      "head": "Data Quality Service Level Agreement",
+      "relation": "formalizes",
+      "tail": "Data Quality Metrics"
+    }
+  ]
+}

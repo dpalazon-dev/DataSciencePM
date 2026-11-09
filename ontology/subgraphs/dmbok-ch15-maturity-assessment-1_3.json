@@ -1,0 +1,205 @@
+{
+  "doc_id": "dmbok-ch15-maturity-assessment-1_3",
+  "source": "DAMA-DMBOK 2nd ed., ch. 15 Data Management Maturity Assessment, §1.3",
+  "leaf_concepts": [
+    "Capability Maturity Model",
+    "Maturity Level",
+    "Maturity Framework",
+    "Capability Maturity Model Integration (CMMI-DMM)",
+    "EDM Council DCAM",
+    "IBM Data Governance Council Maturity Model",
+    "Stanford Data Governance Maturity Model",
+    "Gartner Enterprise Information Management Maturity Model",
+    "Data Governance",
+    "Data Quality",
+    "Data Stewardship",
+    "Data Standards",
+    "Data Strategy",
+    "Metadata Management",
+    "Master Data Management (MDM)",
+    "Enterprise Architecture",
+    "Data Policy",
+    "Risk Management",
+    "Data Modeler",
+    "Target State",
+    "Gap Analysis"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Capability Maturity Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Maturity Level"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Maturity Framework"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Capability Maturity Model Integration (CMMI-DMM)"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "EDM Council DCAM"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "IBM Data Governance Council Maturity Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Stanford Data Governance Maturity Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Gartner Enterprise Information Management Maturity Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Stewardship"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Standards"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Master Data Management (MDM)"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Enterprise Architecture"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Policy"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Management Roles",
+      "Data Modeler"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Target State"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Gap Analysis"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Capability Maturity Model Integration (CMMI-DMM)",
+      "relation": "is a",
+      "tail": "Maturity Framework"
+    },
+    {
+      "head": "EDM Council DCAM",
+      "relation": "is a",
+      "tail": "Maturity Framework"
+    },
+    {
+      "head": "IBM Data Governance Council Maturity Model",
+      "relation": "is a",
+      "tail": "Maturity Framework"
+    },
+    {
+      "head": "Stanford Data Governance Maturity Model",
+      "relation": "is a",
+      "tail": "Maturity Framework"
+    },
+    {
+      "head": "Gartner Enterprise Information Management Maturity Model",
+      "relation": "is a",
+      "tail": "Maturity Framework"
+    },
+    {
+      "head": "Maturity Framework",
+      "relation": "assesses",
+      "tail": "Data Governance"
+    },
+    {
+      "head": "Maturity Framework",
+      "relation": "assesses",
+      "tail": "Data Quality"
+    },
+    {
+      "head": "Maturity Framework",
+      "relation": "assesses",
+      "tail": "Enterprise Architecture"
+    },
+    {
+      "head": "Gap Analysis",
+      "relation": "compares",
+      "tail": "Target State"
+    },
+    {
+      "head": "Gap Analysis",
+      "relation": "reveals",
+      "tail": "Risk Management"
+    }
+  ]
+}

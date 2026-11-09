@@ -1,0 +1,397 @@
+{
+  "doc_id": "dmbok-ch14-big-data-and-data-science-1_3",
+  "source": "DAMA-DMBOK 2nd ed., ch. 14 Big Data and Data Science, §1.3 (1/2)",
+  "leaf_concepts": [
+    "Data Science",
+    "Data Science Process",
+    "Big Data",
+    "Data Scientist",
+    "Define Big Data Strategy",
+    "Choose Data Sources",
+    "Acquire and Ingest Data",
+    "Develop Data Science Hypotheses",
+    "Integrate and Align Data",
+    "Explore Data Using Models",
+    "Deploy and Monitor",
+    "Volume",
+    "Velocity",
+    "Variety",
+    "Veracity",
+    "Volatility",
+    "Viscosity",
+    "Data Lake",
+    "Data Swamp",
+    "Data Warehouse",
+    "ETL",
+    "ELT",
+    "Services-based Architecture",
+    "Internet of Things (IoT)",
+    "Machine Learning",
+    "Supervised Learning",
+    "Unsupervised Learning",
+    "Reinforcement Learning",
+    "Deep Learning",
+    "Sentiment Analysis",
+    "Natural Language Processing (NLP)",
+    "Descriptive Analytics",
+    "Predictive Analytics",
+    "Prescriptive Analytics",
+    "Business Intelligence",
+    "Metadata Management",
+    "Black Box Model",
+    "Algorithmic Transparency",
+    "Data Engineer",
+    "Master Data Management (MDM)"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Data Science"
+    ],
+    [
+      "Data Science Project Management",
+      "Life Cycle Models",
+      "Process Models",
+      "Data Science Process"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Big Data"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Science Roles",
+      "Data Scientist"
+    ],
+    [
+      "Data Science Project Management",
+      "Life Cycle Models",
+      "Process Model Phases",
+      "Define Big Data Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Life Cycle Models",
+      "Process Model Phases",
+      "Choose Data Sources"
+    ],
+    [
+      "Data Science Project Management",
+      "Life Cycle Models",
+      "Process Model Phases",
+      "Acquire and Ingest Data"
+    ],
+    [
+      "Data Science Project Management",
+      "Life Cycle Models",
+      "Process Model Phases",
+      "Develop Data Science Hypotheses"
+    ],
+    [
+      "Data Science Project Management",
+      "Life Cycle Models",
+      "Process Model Phases",
+      "Integrate and Align Data"
+    ],
+    [
+      "Data Science Project Management",
+      "Life Cycle Models",
+      "Process Model Phases",
+      "Explore Data Using Models"
+    ],
+    [
+      "Data Science Project Management",
+      "Life Cycle Models",
+      "Process Model Phases",
+      "Deploy and Monitor"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Big Data Characteristics",
+      "Volume"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Big Data Characteristics",
+      "Velocity"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Big Data Characteristics",
+      "Variety"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Big Data Characteristics",
+      "Veracity"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Big Data Characteristics",
+      "Volatility"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Big Data Characteristics",
+      "Viscosity"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Lake"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Swamp"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Warehouse"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "ETL"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "ELT"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Services-based Architecture"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Internet of Things (IoT)"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Machine Learning"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Machine Learning",
+      "Supervised Learning"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Machine Learning",
+      "Unsupervised Learning"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Machine Learning",
+      "Reinforcement Learning"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Machine Learning",
+      "Deep Learning"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Techniques",
+      "Sentiment Analysis"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Techniques",
+      "Natural Language Processing (NLP)"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Descriptive Analytics"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Predictive Analytics"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Prescriptive Analytics"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Business Intelligence"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Responsible AI",
+      "Black Box Model"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Responsible AI",
+      "Algorithmic Transparency"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Science Roles",
+      "Data Engineer"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Master Data Management (MDM)"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Science Process",
+      "relation": "has phase",
+      "tail": "Define Big Data Strategy"
+    },
+    {
+      "head": "Data Science Process",
+      "relation": "has phase",
+      "tail": "Choose Data Sources"
+    },
+    {
+      "head": "Data Science Process",
+      "relation": "has phase",
+      "tail": "Acquire and Ingest Data"
+    },
+    {
+      "head": "Data Science Process",
+      "relation": "has phase",
+      "tail": "Develop Data Science Hypotheses"
+    },
+    {
+      "head": "Data Science Process",
+      "relation": "has phase",
+      "tail": "Integrate and Align Data"
+    },
+    {
+      "head": "Data Science Process",
+      "relation": "has phase",
+      "tail": "Explore Data Using Models"
+    },
+    {
+      "head": "Data Science Process",
+      "relation": "has phase",
+      "tail": "Deploy and Monitor"
+    },
+    {
+      "head": "Define Big Data Strategy",
+      "relation": "precedes",
+      "tail": "Choose Data Sources"
+    },
+    {
+      "head": "Choose Data Sources",
+      "relation": "precedes",
+      "tail": "Acquire and Ingest Data"
+    },
+    {
+      "head": "Acquire and Ingest Data",
+      "relation": "precedes",
+      "tail": "Develop Data Science Hypotheses"
+    },
+    {
+      "head": "Develop Data Science Hypotheses",
+      "relation": "precedes",
+      "tail": "Integrate and Align Data"
+    },
+    {
+      "head": "Integrate and Align Data",
+      "relation": "precedes",
+      "tail": "Explore Data Using Models"
+    },
+    {
+      "head": "Explore Data Using Models",
+      "relation": "precedes",
+      "tail": "Deploy and Monitor"
+    },
+    {
+      "head": "Machine Learning",
+      "relation": "includes",
+      "tail": "Supervised Learning"
+    },
+    {
+      "head": "Machine Learning",
+      "relation": "includes",
+      "tail": "Unsupervised Learning"
+    },
+    {
+      "head": "Machine Learning",
+      "relation": "includes",
+      "tail": "Reinforcement Learning"
+    },
+    {
+      "head": "Unsupervised Learning",
+      "relation": "used by",
+      "tail": "Data Mining"
+    },
+    {
+      "head": "Data Swamp",
+      "relation": "risk of",
+      "tail": "Data Lake"
+    },
+    {
+      "head": "Metadata Management",
+      "relation": "prevents",
+      "tail": "Data Swamp"
+    },
+    {
+      "head": "Deep Learning",
+      "relation": "produces",
+      "tail": "Black Box Model"
+    },
+    {
+      "head": "Black Box Model",
+      "relation": "threatens",
+      "tail": "Algorithmic Transparency"
+    },
+    {
+      "head": "Internet of Things (IoT)",
+      "relation": "generates",
+      "tail": "Big Data"
+    }
+  ]
+}

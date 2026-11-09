@@ -1,0 +1,265 @@
+{
+  "doc_id": "dmbok-ch01-data-management-3_5",
+  "source": "DAMA-DMBOK 2nd ed., ch. 1 Data Management, §3.5",
+  "leaf_concepts": [
+    "DAMA-DMBOK Framework",
+    "Knowledge Area",
+    "Data Governance",
+    "Data Strategy",
+    "Data Policy",
+    "Data Stewardship",
+    "Data Valuation",
+    "Data Handling Ethics",
+    "Data Lifecycle",
+    "Data Architecture",
+    "Data Modeling",
+    "Data Warehouse",
+    "Master Data Management (MDM)",
+    "Reference Data",
+    "Data Integration",
+    "Big Data",
+    "Data Science",
+    "Business Intelligence",
+    "Predictive Analytics",
+    "Data Monetization",
+    "Metadata Management",
+    "Data Quality",
+    "Data Security",
+    "Data Privacy",
+    "Regulatory Compliance",
+    "Risk Management",
+    "Organizational Change Management",
+    "Organizational Culture",
+    "Data Classification"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Frameworks",
+      "DAMA-DMBOK Framework"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Frameworks",
+      "Knowledge Area"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Policy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Stewardship"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data Valuation"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Ethics",
+      "Data Handling Ethics"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data Lifecycle"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Architecture"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Modeling"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Warehouse"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Master Data Management (MDM)"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Reference Data"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Integration"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Big Data"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Data Science"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Business Intelligence"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Predictive Analytics"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data Monetization"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Security"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Privacy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Regulatory Compliance"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Change Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Classification"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Governance",
+      "relation": "oversees",
+      "tail": "Data Lifecycle"
+    },
+    {
+      "head": "Data Governance",
+      "relation": "includes",
+      "tail": "Data Valuation"
+    },
+    {
+      "head": "Data Governance",
+      "relation": "includes",
+      "tail": "Data Handling Ethics"
+    },
+    {
+      "head": "Data Governance",
+      "relation": "includes",
+      "tail": "Data Stewardship"
+    },
+    {
+      "head": "Data Governance",
+      "relation": "engages",
+      "tail": "Organizational Change Management"
+    },
+    {
+      "head": "Metadata Management",
+      "relation": "foundational to",
+      "tail": "Data Lifecycle"
+    },
+    {
+      "head": "Data Quality",
+      "relation": "foundational to",
+      "tail": "Data Lifecycle"
+    },
+    {
+      "head": "Risk Management",
+      "relation": "foundational to",
+      "tail": "Data Lifecycle"
+    },
+    {
+      "head": "Data Science",
+      "relation": "emerges from",
+      "tail": "Data Lifecycle"
+    },
+    {
+      "head": "Big Data",
+      "relation": "supports",
+      "tail": "Data Science"
+    },
+    {
+      "head": "Data Monetization",
+      "relation": "realizes",
+      "tail": "Data as an Asset"
+    }
+  ]
+}

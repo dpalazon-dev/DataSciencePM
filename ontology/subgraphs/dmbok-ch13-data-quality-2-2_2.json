@@ -1,0 +1,119 @@
+{
+  "doc_id": "dmbok-ch13-data-quality-2-2_2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 13 Data Quality, §2-2.2",
+  "leaf_concepts": [
+    "Data Quality Management",
+    "Data Quality Strategy",
+    "Fitness for Purpose",
+    "Data Quality Dimensions",
+    "Data Quality Business Rules",
+    "Critical Data",
+    "Data Governance",
+    "Data Strategy",
+    "Data Steward",
+    "Implementation Roadmap",
+    "Data Quality Metrics",
+    "Business Case"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Fitness for Purpose"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Dimensions"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Business Rules"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Critical Data"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Implementation Roadmap"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Metrics"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Business Case"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Quality Strategy",
+      "relation": "part of",
+      "tail": "Data Quality Management"
+    },
+    {
+      "head": "Data Quality Strategy",
+      "relation": "aligns with",
+      "tail": "Data Strategy"
+    },
+    {
+      "head": "Data Quality Strategy",
+      "relation": "produces",
+      "tail": "Implementation Roadmap"
+    },
+    {
+      "head": "Fitness for Purpose",
+      "relation": "defined by",
+      "tail": "Data Steward"
+    },
+    {
+      "head": "Data Quality Business Rules",
+      "relation": "expresses",
+      "tail": "Fitness for Purpose"
+    }
+  ]
+}

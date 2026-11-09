@@ -1,0 +1,149 @@
+{
+  "doc_id": "dmbok-ch16-organization-and-roles-6_3-6_5",
+  "source": "DAMA-DMBOK 2nd ed., ch. 16 Data Management Organization and Role Expectations, §6.3-6.5",
+  "leaf_concepts": [
+    "Data Quality",
+    "Data Quality Analyst",
+    "Center of Excellence",
+    "Master Data Management (MDM)",
+    "Metadata Management",
+    "Data Management Organization",
+    "Enterprise Architecture",
+    "Architecture Review Board",
+    "Data Architect",
+    "Data Governance",
+    "Federated Operating Model",
+    "Network Operating Model",
+    "Global Organization",
+    "Data Standards",
+    "Data Warehouse"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Management Roles",
+      "Data Quality Analyst"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Team Structures",
+      "Center of Excellence"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Master Data Management (MDM)"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Team Structures",
+      "Data Management Organization"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Enterprise Architecture"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Architecture Review Board"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Management Roles",
+      "Data Architect"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Operating Models",
+      "Federated Operating Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Operating Models",
+      "Network Operating Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Team Structures",
+      "Global Organization"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Standards"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Warehouse"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Quality",
+      "relation": "seeds",
+      "tail": "Data Management Organization"
+    },
+    {
+      "head": "Center of Excellence",
+      "relation": "unifies",
+      "tail": "Data Quality"
+    },
+    {
+      "head": "Data Quality",
+      "relation": "expands into",
+      "tail": "Master Data Management (MDM)"
+    },
+    {
+      "head": "Data Quality",
+      "relation": "expands into",
+      "tail": "Metadata Management"
+    },
+    {
+      "head": "Data Architect",
+      "relation": "sits in",
+      "tail": "Enterprise Architecture"
+    },
+    {
+      "head": "Architecture Review Board",
+      "relation": "approves",
+      "tail": "Data Standards"
+    },
+    {
+      "head": "Global Organization",
+      "relation": "requires",
+      "tail": "Federated Operating Model"
+    }
+  ]
+}

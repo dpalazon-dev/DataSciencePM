@@ -1,0 +1,67 @@
+{
+  "doc_id": "dmbok-ch13-data-quality-4_6",
+  "source": "DAMA-DMBOK 2nd ed., ch. 13 Data Quality, §4.6",
+  "leaf_concepts": [
+    "Root Cause Analysis",
+    "Data Quality Improvement",
+    "Preventive Actions",
+    "Issue Management",
+    "Data Quality",
+    "Data Quality Assessment"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Quality Techniques",
+      "Root Cause Analysis"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Improvement"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Quality Techniques",
+      "Preventive Actions"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Issue Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Assessment"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Root Cause Analysis",
+      "relation": "informs",
+      "tail": "Preventive Actions"
+    },
+    {
+      "head": "Root Cause Analysis",
+      "relation": "resolves",
+      "tail": "Issue Management"
+    },
+    {
+      "head": "Root Cause Analysis",
+      "relation": "drives",
+      "tail": "Data Quality Improvement"
+    }
+  ]
+}

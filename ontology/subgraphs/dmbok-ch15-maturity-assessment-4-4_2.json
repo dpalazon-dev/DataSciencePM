@@ -1,0 +1,74 @@
+{
+  "doc_id": "dmbok-ch15-maturity-assessment-4-4_2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 15 Data Management Maturity Assessment, §4-4.2",
+  "leaf_concepts": [
+    "Maturity Framework",
+    "Data Management Maturity Assessment",
+    "Capability Maturity Model",
+    "Benchmarking",
+    "Data Governance",
+    "Continuous Improvement",
+    "Gap Analysis"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Maturity Framework"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Data Management Maturity Assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Capability Maturity Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Benchmarking"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Continuous Improvement"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Gap Analysis"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Maturity Framework",
+      "relation": "enables",
+      "tail": "Benchmarking"
+    },
+    {
+      "head": "Maturity Framework",
+      "relation": "must be",
+      "tail": "Continuous Improvement"
+    },
+    {
+      "head": "Data Management Maturity Assessment",
+      "relation": "selects",
+      "tail": "Maturity Framework"
+    }
+  ]
+}

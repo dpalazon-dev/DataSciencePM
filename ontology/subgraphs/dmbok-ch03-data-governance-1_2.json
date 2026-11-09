@@ -1,0 +1,102 @@
+{
+  "doc_id": "dmbok-ch03-data-governance-1_2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 3 Data Governance, §1.2",
+  "leaf_concepts": [
+    "Data as an Asset",
+    "Data Policy",
+    "Data Standards",
+    "Data Strategy",
+    "Data Governance Metrics",
+    "Data Stewardship",
+    "Operating Framework",
+    "Executive Sponsor",
+    "Business Data Steward",
+    "Technical Data Steward"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data as an Asset"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Policy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Standards"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Data Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance Metrics"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Stewardship"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Operating Framework"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Executive Sponsor"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Business Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Technical Data Steward"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Strategy",
+      "relation": "derived from",
+      "tail": "Data as an Asset"
+    },
+    {
+      "head": "Executive Sponsor",
+      "relation": "sponsors",
+      "tail": "Data Policy"
+    },
+    {
+      "head": "Data Stewardship",
+      "relation": "shared between",
+      "tail": "Business Data Steward"
+    },
+    {
+      "head": "Data Stewardship",
+      "relation": "shared between",
+      "tail": "Technical Data Steward"
+    },
+    {
+      "head": "Operating Framework",
+      "relation": "defines",
+      "tail": "Data Stewardship"
+    }
+  ]
+}

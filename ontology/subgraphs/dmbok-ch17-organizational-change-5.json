@@ -1,0 +1,142 @@
+{
+  "doc_id": "dmbok-ch17-organizational-change-5",
+  "source": "DAMA-DMBOK 2nd ed., ch. 17 Data Management and Organizational Change Management, §5",
+  "leaf_concepts": [
+    "Kotter Eight Stage Process",
+    "Kotter Eight Errors",
+    "Sense of Urgency",
+    "Guiding Coalition",
+    "Change Vision",
+    "Change Communication",
+    "Empowering Broad-based Action",
+    "Short-Term Wins",
+    "Anchoring Change",
+    "Change Resistance",
+    "Organizational Culture"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Models",
+      "Kotter Eight Stage Process"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Models",
+      "Kotter Eight Errors"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Sense of Urgency"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Guiding Coalition"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Change Vision"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Change Communication"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Empowering Broad-based Action"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Short-Term Wins"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Anchoring Change"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Resistance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Kotter Eight Stage Process",
+      "relation": "counters",
+      "tail": "Kotter Eight Errors"
+    },
+    {
+      "head": "Kotter Eight Stage Process",
+      "relation": "has phase",
+      "tail": "Sense of Urgency"
+    },
+    {
+      "head": "Kotter Eight Stage Process",
+      "relation": "has phase",
+      "tail": "Guiding Coalition"
+    },
+    {
+      "head": "Kotter Eight Stage Process",
+      "relation": "has phase",
+      "tail": "Change Vision"
+    },
+    {
+      "head": "Kotter Eight Stage Process",
+      "relation": "has phase",
+      "tail": "Change Communication"
+    },
+    {
+      "head": "Kotter Eight Stage Process",
+      "relation": "has phase",
+      "tail": "Empowering Broad-based Action"
+    },
+    {
+      "head": "Kotter Eight Stage Process",
+      "relation": "has phase",
+      "tail": "Short-Term Wins"
+    },
+    {
+      "head": "Kotter Eight Stage Process",
+      "relation": "has phase",
+      "tail": "Anchoring Change"
+    },
+    {
+      "head": "Sense of Urgency",
+      "relation": "precedes",
+      "tail": "Guiding Coalition"
+    },
+    {
+      "head": "Guiding Coalition",
+      "relation": "precedes",
+      "tail": "Change Vision"
+    },
+    {
+      "head": "Change Vision",
+      "relation": "precedes",
+      "tail": "Change Communication"
+    }
+  ]
+}

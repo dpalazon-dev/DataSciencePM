@@ -5,8 +5,8 @@ summary: >
   Decide what a GenAI project changes, what a deployed model obliges you to build
   and watch, and where an AI assistant may be trusted inside this project.
 applies_to: [projects that train or fine-tune a model, projects that call an LLM, projects with a model already in production, any project where an AI assistant writes code or analysis]
-concepts: 20
-sources: 32
+concepts: 51
+sources: 67
 maturity: draft
 ---
 
@@ -20,39 +20,77 @@ maturity: draft
 
 ## What changes when the project is GenAI
 
+<a id="overfitting"></a>
 <a id="generative-ai-techniques"></a>
 <a id="large-language-model"></a>
 <a id="prompt-engineering"></a>
 <a id="vector-store-database"></a>
+<a id="generative-ai-project-management"></a>
+<a id="model-development"></a>
 
-The GenAI life cycle runs Problem Definition, Data Investigation, Data Preparation, Development, Evaluation, Deployment, and Monitoring and Improvement. Phase for phase that is [CRISP-DM](methodology.md#crisp-dm) with one addition: monitoring is promoted from a footnote of deployment to a named phase. Do not treat the difference between GenAI and classical work as a difference of process. Manage it as the same iterative life cycle with different work inside four phases.
+The GenAI life cycle runs Problem Definition, Data Investigation, Data Preparation, Development, Evaluation, Deployment, and Monitoring and Improvement. Phase for phase that is [CRISP-DM](methodology.md#crisp-dm) with one addition: monitoring is promoted from a footnote of deployment to a named phase. Do not treat GenAI as a different process — it is the same iterative life cycle with different work inside four phases.
 
-**Do not accept the claim that generative work needs no data preparation.** A generative application that must answer from proprietary knowledge needs that knowledge cleaned, organised and stripped of irrelevance before it is usable. In Data Investigation, decide what corpus will feed retrieval-augmented generation and assess its availability, relevance and quality — this is narrower than the general data survey of a classical project, and it is not optional. In Data Preparation, the deliverable is usually data processed and embedded into a **vector store database**. Budget that embedding work explicitly: high-dimensional embedding of a large corpus is slow, and the risk of the phase overrunning is real even though feature engineering has largely disappeared.
+**Do not accept the claim that generative work needs no data preparation.** A generative application answering from proprietary knowledge needs that knowledge cleaned, organised and stripped of irrelevance first. In Data Investigation, decide what corpus will feed retrieval-augmented generation and assess its availability, relevance and quality — narrower than a classical project's data survey, and not optional. In Data Preparation the deliverable is usually data embedded into a **vector store database**. Budget that work explicitly: embedding a large corpus is slow, and the phase overruns even though feature engineering has largely disappeared.
 
-Development replaces modelling, and the generative AI techniques it draws on are not statistical ones. A **large language model** will normally be pre-trained and used as it is, so the work is prompt engineering, wiring retrieval, formatting output, sometimes chaining several agents, and only where necessary fine-tuning. **Prompt engineering is your first accuracy lever, the retrieval corpus is the second, and a different model is the third.** Reach for fine-tuning last: it is a full data-collection and training exercise with the usual risks of overfitting and repeated iteration, and it removes the main economic advantage of using a pre-trained model.
+**Model development** replaces modelling, and the generative AI techniques **generative AI project management** draws on are not statistical ones. A **large language model** will normally be pre-trained and used as it is, so the work is prompt engineering, wiring retrieval, formatting output, sometimes chaining several agents, and only where necessary fine-tuning. **Prompt engineering is your first accuracy lever, the retrieval corpus is the second, and a different model is the third.** Reach for fine-tuning last: it is a full data-collection and training exercise with the usual risks of overfitting and repeated iteration, and it removes the main economic advantage of using a pre-trained model.
 
-Evaluation is where GenAI projects fail quietly. A classical model has accuracy, precision and recall; a generated email or image has no such number, so define a protocol instead. **Write down, before development, what "good enough" means, which examples you will judge against, and who does the judging.** Expect that to include human evaluators, and expect the criteria to be user-facing — correctness, readability, reliability in interaction — not only statistical. Include an explicit check that outputs are not biased or harmful; for a generative system, that is an evaluation criterion, not an afterthought.
+Evaluation is where GenAI projects fail quietly. A classical model has accuracy, precision and recall; a generated email or image has no such number, so define a protocol instead. **Write down, before development, what "good enough" means, which examples you will judge against, and who does the judging.** Expect human evaluators, and expect user-facing criteria — correctness, readability, reliability in interaction — not only statistical ones. Include an explicit check that outputs are not biased or harmful.
 
-Two risks carry over from classical projects with a changed shape. Model-accuracy uncertainty becomes uncertainty about whether contextually correct answers can be generated at all, and sometimes the answer is no even after prompts, retrieval and model have all been improved. Deployment cost rises, because inference is computationally heavier. Say so in planning; do not discover it at rollout.
+Two risks carry over with a changed shape. Model-accuracy uncertainty becomes uncertainty about whether contextually correct answers can be generated at all, and sometimes the answer is no even after prompts, retrieval and model have all been improved. Deployment cost rises, because inference is heavier. Say so in planning; do not discover it at rollout.
+
+## Know which kind of analytics you are being asked for
+
+<a id="analytics-types"></a>
+<a id="business-intelligence"></a>
+<a id="descriptive-analytics"></a>
+<a id="predictive-analytics"></a>
+<a id="prescriptive-analytics"></a>
+<a id="big-data"></a>
+<a id="analytics-techniques"></a>
+<a id="clustering"></a>
+<a id="data-mashups"></a>
+<a id="sentiment-analysis"></a>
+<a id="supervised-learning"></a>
+<a id="big-data-characteristics"></a>
+<a id="variety"></a>
+<a id="velocity"></a>
+<a id="volume"></a>
+
+The most expensive misunderstanding here is agreeing to build the wrong class of thing. The four **analytics types** form a ladder of cost and of claim:
+
+- **Descriptive analytics** — what happened. **Business intelligence** territory: reports, dashboards, drill-down. Cheapest, most trusted, and often enough.
+- Diagnostic — why it happened. Still mostly query work.
+- **Predictive analytics** — what is likely to happen, from a model fitted on history. Where **supervised learning** begins, and where the project acquires an obligation to keep the model alive.
+- **Prescriptive analytics** — what to do about it. Predictive plus a decision rule, and the point at which the system starts acting rather than informing.
+
+Do not climb the ladder without being asked. A stakeholder who says "predict churn" often needs the descriptive answer first, and a dashboard shipping next week beats a model shipping next quarter.
+
+Name the **analytics techniques** underneath so the conversation stays honest. **Clustering** groups records by shared characteristics — customer segmentation is the common case — and is unsupervised: it always returns groups, including from noise. Data mining, text mining and sentiment analysis are the same family. **Big data** changes the engineering, not the statistics: its **big data characteristics** — volume, velocity, variety — push you toward the distributed storage in [project structure](project-structure.md#where-the-data-actually-sits), while veracity is answered in [data governance](data-governance.md). **Data mashups** combining sources for a single view are cheap to build and the usual place where two definitions of "customer" collide.
 
 ## Evaluating a model and deciding to deploy
 
 <a id="ab-testing"></a>
+<a id="cross-validation"></a>
 <a id="model-evaluation"></a>
+<a id="model-testing"></a>
+<a id="model-training"></a>
+<a id="model-validation"></a>
 
-Model evaluation is two activities with different purposes, and teams routinely conflate them.
+Model evaluation is two activities teams routinely conflate. Before either, be clear about the three sets **model training** consumes: a training set to fit on, a validation set to select against, and a test set touched once. **Cross-validation** across k folds gives a more honest estimate than a single split, and is the cheapest guard against overfitting.
 
-**Offline evaluation** happens before deployment. Specify the metrics and the test data before any training code is written: the technical metric, the domain metric that justifies deployment at all, and what a false positive and a false negative actually cost. Use a test set disjoint from training and validation, reserved for the final judgement. Compare against a simple baseline — a linear model, or a non-ML heuristic — so that a sophisticated model has to earn its cost. Check robustness against noisy or wrong input. Verify that the loss metric correlates with the business metric it is meant to stand for; if it does not, you are optimising the wrong thing.
+**Offline evaluation** — **model validation** and **model testing** before deployment. Specify the metrics and the test data before any training code is written: the technical metric, the domain metric that justifies deployment at all, and what a false positive and a false negative actually cost. Use a test set disjoint from training and validation, reserved for the final judgement. Compare against a simple baseline — a linear model, or a non-ML heuristic — so a sophisticated model has to earn its cost. Check robustness against noisy input. Verify the loss metric correlates with the business metric it stands for; if it does not, you are optimising the wrong thing.
 
-**Online evaluation** happens in production, and its main instrument is **A/B testing**. Hold out a portion of the population as a control and compare the candidate against the incumbent on business metrics, not only on model metrics. Roll out gradually — canary or blue/green — and have a fall-back plan for model outages written before the first rollout. A shadow deployment, where the candidate scores live traffic without acting on it, lets you compare without exposing users. Keep A/B testing running after launch, not just at release: it is how you detect that a model has drifted below the value of doing nothing.
+**Online evaluation** happens in production, and its main instrument is **A/B testing**. Hold out a control group and compare the candidate against the incumbent on business metrics, not only model metrics. Roll out gradually — canary or blue/green — with a fall-back plan for outages written before the first rollout. A shadow deployment, where the candidate scores live traffic without acting on it, compares without exposing users. Keep A/B testing running after launch: it is how you detect a model has drifted below the value of doing nothing.
 
-Make the deployment decision explicit. Either it is automatic against pre-agreed success criteria, or it is a manual call by domain and ML experts. Document which, and document the outcome. See [Evaluation](phases.md#evaluation) and [Modeling](phases.md#modeling) for what each phase produces.
+Make the deployment decision explicit: automatic against pre-agreed criteria, or a manual call by domain and ML experts. Document which, and the outcome. See [Evaluation](phases.md#evaluation) and [Modeling](phases.md#modeling).
 
 ## Operating a model in production
 
 <a id="continuous-training"></a>
 <a id="machine-learning-operations-mlops"></a>
+<a id="data-science"></a>
 <a id="model-operations"></a>
+<a id="machine-learning"></a>
 
 Machine learning operations is the extension of DevOps to treat data and models as first-class assets alongside code. It sits at the intersection of development, IT operations and machine learning, and it exists because ML systems have three levels of change — data, model, code — where software has one. A change in any of them can invalidate the others.
 
@@ -68,34 +106,47 @@ Validate that incoming data matches the schema and ranges established at trainin
 
 ### Model performance monitoring and degradation
 
+<a id="model-performance-degradation"></a>
 <a id="model-performance-monitoring"></a>
+<a id="data-drift"></a>
+<a id="model-monitoring"></a>
+<a id="model-retraining"></a>
 
-Software works or does not; a model is probabilistic, so you cannot ask whether it "is working". **Monitor performance continuously against thresholds instead.** Track the prediction quality on served data, watching for both sudden drops and slow leaks. Track the age of the model: performance degrades as the world moves away from the training data, which is the ordinary condition of a deployed model rather than a defect. Track numerical stability and computational cost as well; the latter is also your cloud bill.
+Software works or does not; a model is probabilistic, so you cannot ask whether it "is working". **Model monitoring runs continuously against thresholds instead.** Track prediction quality on served data, watching for both sudden drops and slow leaks. Track the age of the model: **model performance degradation** as the world moves away from the training data is the ordinary condition of a deployed model, not a defect. Track numerical stability and compute cost; the latter is also your cloud bill.
 
-Decide in advance what an alert does. In a fully automated setup, a detected performance loss or distribution shift triggers the training pipeline; otherwise it pages a human. Either way, monitoring is what tells you to retrain — see [Deployment](phases.md#deployment) for what the phase must hand over, and [Modeling](phases.md#modeling) for the retraining loop it feeds.
+Decide in advance what an alert does. In a fully automated setup, a detected performance loss or **data drift** triggers **model retraining**; otherwise it pages a human. Either way, monitoring is what tells you to retrain — see [Deployment](phases.md#deployment) for what the phase must hand over, and [Modeling](phases.md#modeling) for the retraining loop it feeds.
 
 ### Model governance
 
-Governance is the part of operations that makes a model accountable: controlling who can access it, putting legal requirements into practice, tracking interactions with the model and its results, and documenting its foundation — stakeholders, business context, training data, feature selection, parameters, evaluation and validation results.
+<a id="model-deployment"></a>
+<a id="model-versioning"></a>
 
-**Scale governance to your risk, not to your ambition.** Regulated domains such as health and finance, and systems that decide access to credit, education or employment, need governance woven into every step of the life cycle. A low-risk internal model in an unregulated domain can treat governance as quality assurance: version every model and dataset so a prediction can be traced back to the exact model that produced it, keep model and data documentation, and log metrics. Datasheets and model cards are the standard shape for that documentation. Even outside regulation, being able to explain why a model made a decision is worth having before someone asks.
+Governance makes a model accountable: controlling access, putting legal requirements into practice, tracking interactions, and documenting its foundation — stakeholders, business context, training data, feature selection, parameters, evaluation results. **Model deployment** without it is a liability nobody has priced.
+
+**Scale governance to your risk, not to your ambition.** Regulated domains, and systems deciding access to credit, education or employment, need governance woven into every step. A low-risk internal model can treat it as quality assurance: **model versioning** for every model and dataset so a prediction traces back to what produced it, model and data documentation, logged metrics. Datasheets and model cards are the standard shape. Even outside regulation, being able to explain a decision is worth having before someone asks. The obligations on the *data* behind all this are in [data governance](data-governance.md).
 
 ## Responsible AI, explainability and ethics
 
+<a id="ai-governance-framework"></a>
+<a id="algorithmic-transparency"></a>
 <a id="explainable-ai"></a>
+<a id="model-bias"></a>
 <a id="responsible-ai"></a>
+<a id="unsupervised-learning"></a>
+<a id="ai-ethics"></a>
 <a id="black-box-model"></a>
+<a id="model-types"></a>
 
-Responsible AI means models that are fair and, where appropriate, transparent — and, more usefully, it is the framework that raises the right question at the right time. Adopt one, because good intentions have repeatedly failed at organisations with no shortage of expertise.
+Responsible AI means models that are fair and, where appropriate, transparent — and an **AI governance framework** is what raises the right question at the right time. Adopt one: good intentions have repeatedly failed at organisations with no shortage of expertise. **AI ethics** is not separate from it; the framework is how the ethics gets asked.
 
-Accountability is a person, not a committee. The project manager is accountable for responsible AI on a project; the leader of the data science function is accountable across projects. The whole team contributes.
+Accountability is a person, not a committee. The project manager is accountable on a project; the leader of the data science function across projects.
 
 Four things to do, in order of how often they are skipped:
 
-- **Evaluate the data for bias explicitly, during exploration, with a domain expert in the room.** An underrepresented segment in training data becomes an underrepresented segment in predictions. Data diversity is a requirement, not a volume problem.
+- **Evaluate the data for bias explicitly, during exploration, with a domain expert in the room.** An underrepresented segment in training data becomes **model bias** in predictions. Data diversity is a requirement, not a volume problem.
 - **Consider the people affected by the model, not just the organisation buying it, at every phase.** Ask what a wrong prediction does to them.
-- **Ask the ethics questions on the record.** Which laws apply. Whether the data is ethically available for this use and valid for it. Whether privacy survives your aggregation and linking. What modeller bias entered through the choice of metric, algorithm or proxy variable. What misinterpretations of the output are likely, and what prevents them. Record the answers; [practices.md](practices.md) carries the fuller treatment of ethics as a project practice.
-- **Decide the transparency requirement before choosing the model.** Many accurate models are **black box models**: they predict well and cannot say why. Explainable AI addresses this, often by interpreting predictions rather than the mechanism that produced them. Where output may disadvantage a subgroup, or where a decision can be challenged, a slightly less accurate but explainable model is the correct choice. Make the trade-off deliberately and write down which way you went and why. Note that **model type** shapes this: supervised, unsupervised and reinforcement models differ in what can be explained, and a model retrained online is harder to pin to a decision than one trained offline in batch.
+- **Ask the ethics questions on the record.** Which laws apply. Whether the data is ethically available for this use. Whether privacy survives your aggregation and linking. What modeller bias entered through the choice of metric, algorithm or proxy variable. What misinterpretations are likely, and what prevents them. [practices.md](practices.md) carries the fuller treatment.
+- **Decide the transparency requirement before choosing the model.** Many accurate models are **black box models**: they predict well and cannot say why, which is exactly what **algorithmic transparency** demands of them. Explainable AI addresses this, often by interpreting predictions rather than the mechanism. Where output may disadvantage a subgroup, or where a decision can be challenged, a slightly less accurate but explainable model is the correct choice. Note that **model types** shape this: supervised, **unsupervised learning** and reinforcement models differ in what can be explained, and a model retrained online is harder to pin to a decision than one trained offline in batch.
 
 ## Roles the AI work adds
 
@@ -105,39 +156,16 @@ An AI product owner or AI product manager sits at the intersection of business, 
 
 This guide is installed in a project where an AI assistant does some of the work, so be explicit about the division.
 
-**Where the assistant helps.** Writing and accelerating data transformation and modelling code; merging datasets and reshaping data for modelling; suggesting feature engineering ideas; summarising what a dataset contains and where its quality problems are; drafting documentation and stakeholder-facing explanations; structuring an evaluation — what to test, what bias to look for, how to report it; and acting as a process aid, keeping meetings on track, capturing action items and drafting retrospective notes. The productivity gain is largest for less experienced practitioners, who get a competent default where they would otherwise get stuck.
+**Where the assistant helps.** Writing data transformation and modelling code; merging and reshaping datasets; suggesting feature engineering; summarising what a dataset contains and where its quality problems are; drafting documentation and stakeholder-facing explanations; structuring an evaluation — what to test, what bias to look for, how to report it; and as a process aid, capturing action items and drafting retrospective notes. The gain is largest for less experienced practitioners, who get a competent default where they would otherwise stall.
 
-**Where it is a liability.** These assistants generate incorrect code that looks correct, so a human in the loop is not a transitional courtesy. Do not let the assistant be the party that *performs* an evaluation and pronounces a model good; it can frame the evaluation, it cannot be the evidence. Do not let it stand in for the domain expert reviewing training data for bias, or for the diverse users whose perspective the human-centred check exists to capture. Do not let it make the deployment decision. Accountability for a model's decisions cannot be delegated to a tool.
+**Where it is a liability.** These assistants generate incorrect code that looks correct, so a human in the loop is not a transitional courtesy. Do not let the assistant *perform* an evaluation and pronounce a model good; it can frame the evaluation, it cannot be the evidence. Do not let it stand in for the domain expert reviewing training data for bias, or for the users the human-centred check exists to capture. Do not let it make the deployment decision — accountability cannot be delegated to a tool.
 
-**A note on dating.** The material behind this section comes from the first years of widely available chat models. Treat any specific claim about what such a model can or cannot do as provisional and re-check it against the assistant actually in the room; treat the division of labour above as the durable part.
+**A note on dating.** This material comes from the first years of widely available chat models. Treat specific claims about capability as provisional and re-check them against the assistant in the room; the division of labour above is the durable part.
 
 ## Sources
 
-- [The GenAI Life Cycle](https://www.datascience-pm.com/the-genai-life-cycle/)
-- [Managing Generative AI Projects](https://www.datascience-pm.com/managing-generative-ai-projects/)
-- [Managing AI Projects: 6 Concepts](https://www.datascience-pm.com/manage-ai-projects/)
-- [What is the AI Life Cycle?](https://www.datascience-pm.com/ai-lifecycle/)
-- [ChatGPT and Data Science Projects](https://www.datascience-pm.com/chatgpt-and-data-science-projects/)
-- [Achieving Responsible AI](https://www.datascience-pm.com/achieving-responsible-ai/)
-- [10 Data Science Ethics Questions](https://www.datascience-pm.com/10-data-science-ethics-questions/)
-- [8 Free Data Science Ethics Courses](https://www.datascience-pm.com/ethics-course/)
-- [What is Machine Learning Operations?](https://www.datascience-pm.com/what-is-machine-learning-operations/)
-- [Data Science Life Cycle](https://www.datascience-pm.com/data-science-life-cycle/)
-- [Data Science Process](https://www.datascience-pm.com/data-science-process/)
-- [Machine Learning Process](https://www.datascience-pm.com/machine-learning-process/)
-- [Why Data Science Projects Fail](https://www.datascience-pm.com/project-failures/)
-- [Data Science Project Roadmap Example](https://www.datascience-pm.com/example-roadmap/)
-- [AI Product Owner](https://www.datascience-pm.com/ai-product-owner/)
-- [What is an AI Product Manager?](https://www.datascience-pm.com/ai-product-manager/)
-- [Data Science Product Manager](https://www.datascience-pm.com/data-science-product-manager/)
-- [MLOps Principles](https://ml-ops.org/content/mlops-principles)
-- [MLOps Motivation](https://ml-ops.org/content/motivation)
-- [ML Model Governance](https://ml-ops.org/content/model-governance)
-- [CRISP-ML(Q): The ML Lifecycle Process](https://ml-ops.org/content/crisp-ml)
-- [Three Levels of ML Software](https://ml-ops.org/content/three-levels-of-ml-software)
-- [End-to-end Machine Learning Workflow](https://ml-ops.org/content/end-to-end-ml-workflow)
-- [MLOps Stack Canvas](https://ml-ops.org/content/mlops-stack-canvas)
-- [Phase Zero: Designing an ML-powered application](https://ml-ops.org/content/phase-zero)
-- [MLOps: A Survey of the Machine Learning Life Cycle](https://www.ml4devs.com/en/articles/mlops-survey-of-machine-learning-life-cycle/)
-- [How to Work Through a Problem Like a Data Scientist](https://machinelearningmastery.com/how-to-work-through-a-problem-like-a-data-scientist/)
-- [Team Data Science Process lifecycle](https://learn.microsoft.com/en-us/azure/architecture/data-science-process/lifecycle)
+- GenAI and AI projects: [GenAI life cycle](https://www.datascience-pm.com/the-genai-life-cycle/), [managing GenAI](https://www.datascience-pm.com/managing-generative-ai-projects/), [6 concepts](https://www.datascience-pm.com/manage-ai-projects/), [AI life cycle](https://www.datascience-pm.com/ai-lifecycle/), [ChatGPT and DS projects](https://www.datascience-pm.com/chatgpt-and-data-science-projects/)
+- Responsible AI: [achieving it](https://www.datascience-pm.com/achieving-responsible-ai/), [10 ethics questions](https://www.datascience-pm.com/10-data-science-ethics-questions/), [ethics courses](https://www.datascience-pm.com/ethics-course/), [model governance](https://ml-ops.org/content/model-governance)
+- MLOps: [what it is](https://www.datascience-pm.com/what-is-machine-learning-operations/), [principles](https://ml-ops.org/content/mlops-principles), [motivation](https://ml-ops.org/content/motivation), [CRISP-ML(Q)](https://ml-ops.org/content/crisp-ml), [three levels](https://ml-ops.org/content/three-levels-of-ml-software), [end-to-end workflow](https://ml-ops.org/content/end-to-end-ml-workflow), [stack canvas](https://ml-ops.org/content/mlops-stack-canvas), [phase zero](https://ml-ops.org/content/phase-zero), [MLOps survey](https://www.ml4devs.com/en/articles/mlops-survey-of-machine-learning-life-cycle/)
+- Analytics types, big data and model work: DAMA-DMBOK 2nd ed., ch. 14 Big Data and Data Science, §1.3, §2.6, §4, §6
+- Roles and process: [AI product owner](https://www.datascience-pm.com/ai-product-owner/), [AI product manager](https://www.datascience-pm.com/ai-product-manager/), [ML process](https://www.datascience-pm.com/machine-learning-process/), [failures](https://www.datascience-pm.com/project-failures/), [TDSP lifecycle](https://learn.microsoft.com/en-us/azure/architecture/data-science-process/lifecycle)

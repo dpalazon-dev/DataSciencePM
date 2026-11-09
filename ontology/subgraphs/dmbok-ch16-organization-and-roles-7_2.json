@@ -1,0 +1,226 @@
+{
+  "doc_id": "dmbok-ch16-organization-and-roles-7_2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 16 Data Management Organization and Role Expectations, §7.2",
+  "leaf_concepts": [
+    "Chief Data Officer",
+    "Chief Information Officer",
+    "Data Steward",
+    "Subject Matter Expert",
+    "Business Process Analyst",
+    "Business Analyst",
+    "Data Architect",
+    "Data Modeler",
+    "Database Administrator",
+    "Data Security Administrator",
+    "Data Integration Architect",
+    "Data Quality Analyst",
+    "Metadata Specialist",
+    "Business Intelligence Architect",
+    "Analytics Developer",
+    "IT Auditor",
+    "Data Management Executive",
+    "Data Stewardship",
+    "Data Quality",
+    "Metadata Management",
+    "Data Standards",
+    "Data Policy",
+    "Enterprise Architecture",
+    "Data Warehouse"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Chief Data Officer"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Chief Information Officer"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Subject Matter Expert"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Management Roles",
+      "Business Process Analyst"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Management Roles",
+      "Business Analyst"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Management Roles",
+      "Data Architect"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Management Roles",
+      "Data Modeler"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Management Roles",
+      "Database Administrator"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Management Roles",
+      "Data Security Administrator"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Management Roles",
+      "Data Integration Architect"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Management Roles",
+      "Data Quality Analyst"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Management Roles",
+      "Metadata Specialist"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Management Roles",
+      "Business Intelligence Architect"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Management Roles",
+      "Analytics Developer"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Management Roles",
+      "IT Auditor"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Management Roles",
+      "Data Management Executive"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Stewardship"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Standards"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Policy"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Enterprise Architecture"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Warehouse"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Steward",
+      "relation": "is a",
+      "tail": "Subject Matter Expert"
+    },
+    {
+      "head": "Data Steward",
+      "relation": "performs",
+      "tail": "Data Stewardship"
+    },
+    {
+      "head": "Data Steward",
+      "relation": "owns",
+      "tail": "Data Quality"
+    },
+    {
+      "head": "Data Quality Analyst",
+      "relation": "measures",
+      "tail": "Data Quality"
+    },
+    {
+      "head": "Metadata Specialist",
+      "relation": "manages",
+      "tail": "Metadata Management"
+    },
+    {
+      "head": "Data Architect",
+      "relation": "designs",
+      "tail": "Data Warehouse"
+    },
+    {
+      "head": "Data Modeler",
+      "relation": "supports",
+      "tail": "Data Architect"
+    },
+    {
+      "head": "Data Security Administrator",
+      "relation": "controls",
+      "tail": "Data Policy"
+    },
+    {
+      "head": "IT Auditor",
+      "relation": "audits",
+      "tail": "Data Quality"
+    },
+    {
+      "head": "Business Intelligence Architect",
+      "relation": "designs",
+      "tail": "Business Intelligence"
+    }
+  ]
+}

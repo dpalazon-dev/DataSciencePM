@@ -1,0 +1,154 @@
+{
+  "doc_id": "dmbok-ch03-data-governance-1_1",
+  "source": "DAMA-DMBOK 2nd ed., ch. 3 Data Governance, §1.1",
+  "leaf_concepts": [
+    "Regulatory Compliance",
+    "Data Quality",
+    "Data Security",
+    "Data Privacy",
+    "Personally Identifiable Information (PII)",
+    "Risk Management",
+    "Master Data Management (MDM)",
+    "Metadata Management",
+    "Business Glossary",
+    "IT Governance",
+    "COBIT",
+    "Organizational Culture",
+    "SDLC",
+    "Data Science",
+    "Operating Framework"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Regulatory Compliance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Security"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Privacy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Personally Identifiable Information (PII)"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Master Data Management (MDM)"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Business Glossary"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "IT Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "COBIT"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Delivery Lifecycle",
+      "SDLC"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Data Science"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Operating Framework"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Regulatory Compliance",
+      "relation": "drives",
+      "tail": "Data Policy"
+    },
+    {
+      "head": "Data Science",
+      "relation": "drives",
+      "tail": "Data Policy"
+    },
+    {
+      "head": "Master Data Management (MDM)",
+      "relation": "requires",
+      "tail": "Data Policy"
+    },
+    {
+      "head": "Data Privacy",
+      "relation": "protects",
+      "tail": "Personally Identifiable Information (PII)"
+    },
+    {
+      "head": "IT Governance",
+      "relation": "distinct from",
+      "tail": "Data Policy"
+    },
+    {
+      "head": "COBIT",
+      "relation": "framework for",
+      "tail": "IT Governance"
+    },
+    {
+      "head": "Organizational Culture",
+      "relation": "constrains",
+      "tail": "Operating Framework"
+    },
+    {
+      "head": "Metadata Management",
+      "relation": "uses",
+      "tail": "Business Glossary"
+    }
+  ]
+}

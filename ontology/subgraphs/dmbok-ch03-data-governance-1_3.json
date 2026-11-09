@@ -1,0 +1,241 @@
+{
+  "doc_id": "dmbok-ch03-data-governance-1_3",
+  "source": "DAMA-DMBOK 2nd ed., ch. 3 Data Governance, §1.3",
+  "leaf_concepts": [
+    "Data-centric Organization",
+    "Data as an Asset",
+    "Data Lifecycle",
+    "Data Stewardship",
+    "Data Policy",
+    "Data Asset Valuation",
+    "Generally Accepted Information Principles",
+    "Data Governance Council",
+    "Data Governance Steering Committee",
+    "Data Governance Office",
+    "Data Stewardship Team",
+    "Centralized Data Governance",
+    "Replicated Data Governance",
+    "Federated Data Governance",
+    "Chief Data Officer",
+    "Data Steward",
+    "Data Owner",
+    "Executive Data Steward",
+    "Business Data Steward",
+    "Technical Data Steward",
+    "Coordinating Data Steward",
+    "Subject Matter Expert",
+    "Business Glossary",
+    "Organizational Culture"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data-centric Organization"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data as an Asset"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data Lifecycle"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Stewardship"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Policy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Asset Valuation"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Generally Accepted Information Principles"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Bodies",
+      "Data Governance Council"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Bodies",
+      "Data Governance Steering Committee"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Bodies",
+      "Data Governance Office"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Bodies",
+      "Data Stewardship Team"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Operating Models",
+      "Centralized Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Operating Models",
+      "Replicated Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Operating Models",
+      "Federated Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Chief Data Officer"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Owner"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Executive Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Business Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Technical Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Coordinating Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Subject Matter Expert"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Business Glossary"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data-centric Organization",
+      "relation": "values",
+      "tail": "Data as an Asset"
+    },
+    {
+      "head": "Data Stewardship",
+      "relation": "manages",
+      "tail": "Data Lifecycle"
+    },
+    {
+      "head": "Data Governance Council",
+      "relation": "part of",
+      "tail": "Operating Framework"
+    },
+    {
+      "head": "Data Stewardship Team",
+      "relation": "reports to",
+      "tail": "Data Governance Council"
+    },
+    {
+      "head": "Federated Data Governance",
+      "relation": "alternative to",
+      "tail": "Centralized Data Governance"
+    },
+    {
+      "head": "Replicated Data Governance",
+      "relation": "alternative to",
+      "tail": "Centralized Data Governance"
+    },
+    {
+      "head": "Data Owner",
+      "relation": "is a",
+      "tail": "Business Data Steward"
+    },
+    {
+      "head": "Business Data Steward",
+      "relation": "is a",
+      "tail": "Data Steward"
+    },
+    {
+      "head": "Technical Data Steward",
+      "relation": "is a",
+      "tail": "Data Steward"
+    },
+    {
+      "head": "Executive Data Steward",
+      "relation": "is a",
+      "tail": "Data Steward"
+    },
+    {
+      "head": "Coordinating Data Steward",
+      "relation": "is a",
+      "tail": "Data Steward"
+    },
+    {
+      "head": "Data Steward",
+      "relation": "owns",
+      "tail": "Business Glossary"
+    },
+    {
+      "head": "Data Asset Valuation",
+      "relation": "uses",
+      "tail": "Generally Accepted Information Principles"
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "doc_id": "dmbok-ch03-data-governance-2_13-2_14",
+  "source": "DAMA-DMBOK 2nd ed., ch. 3 Data Governance, §2.13-2.14",
+  "leaf_concepts": [
+    "Data Standards",
+    "Data Policy",
+    "Business Glossary",
+    "Data Steward",
+    "Data Governance Council",
+    "Data Quality",
+    "Metadata Management",
+    "Master Data Management (MDM)",
+    "Data Security",
+    "SDLC",
+    "Data Science",
+    "Policy Enforcement"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Standards"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Policy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Business Glossary"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Bodies",
+      "Data Governance Council"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Master Data Management (MDM)"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Security"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Delivery Lifecycle",
+      "SDLC"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Data Science"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Policy Enforcement"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Standards",
+      "relation": "implements",
+      "tail": "Data Policy"
+    },
+    {
+      "head": "Data Governance Council",
+      "relation": "approves",
+      "tail": "Data Standards"
+    },
+    {
+      "head": "Data Steward",
+      "relation": "owns",
+      "tail": "Business Glossary"
+    },
+    {
+      "head": "Business Glossary",
+      "relation": "part of",
+      "tail": "Metadata Management"
+    },
+    {
+      "head": "Data Standards",
+      "relation": "governs",
+      "tail": "Data Quality"
+    },
+    {
+      "head": "Data Standards",
+      "relation": "governs",
+      "tail": "Master Data Management (MDM)"
+    },
+    {
+      "head": "Data Standards",
+      "relation": "governs",
+      "tail": "Data Security"
+    },
+    {
+      "head": "Data Standards",
+      "relation": "governs",
+      "tail": "Data Science"
+    },
+    {
+      "head": "Policy Enforcement",
+      "relation": "audits",
+      "tail": "Data Standards"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "doc_id": "dmbok-ch16-organization-and-roles-4_9-4_10",
+  "source": "DAMA-DMBOK 2nd ed., ch. 16 Data Management Organization and Role Expectations, §4.9-4.10",
+  "leaf_concepts": [
+    "Guiding Principles",
+    "Evolution Not Revolution",
+    "Operating Model",
+    "Centralized Operating Model",
+    "Decentralized Operating Model",
+    "Stakeholder Engagement",
+    "Data Policy",
+    "Risk Management"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Critical Success Factors",
+      "Guiding Principles"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Critical Success Factors",
+      "Evolution Not Revolution"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Operating Models",
+      "Operating Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Operating Models",
+      "Centralized Operating Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Operating Models",
+      "Decentralized Operating Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Critical Success Factors",
+      "Stakeholder Engagement"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Policy"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Guiding Principles",
+      "relation": "underpins",
+      "tail": "Data Policy"
+    },
+    {
+      "head": "Guiding Principles",
+      "relation": "guides",
+      "tail": "Operating Model"
+    },
+    {
+      "head": "Evolution Not Revolution",
+      "relation": "reduces",
+      "tail": "Risk Management"
+    },
+    {
+      "head": "Evolution Not Revolution",
+      "relation": "builds",
+      "tail": "Stakeholder Engagement"
+    }
+  ]
+}

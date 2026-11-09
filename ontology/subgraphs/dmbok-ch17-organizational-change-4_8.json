@@ -1,0 +1,86 @@
+{
+  "doc_id": "dmbok-ch17-organizational-change-4_8",
+  "source": "DAMA-DMBOK 2nd ed., ch. 17 Data Management and Organizational Change Management, §4.8",
+  "leaf_concepts": [
+    "Kotter Eight Errors",
+    "Anchoring Change",
+    "Organizational Culture",
+    "Data Governance",
+    "Metadata Management",
+    "Data Quality",
+    "Change Resistance",
+    "Organizational Change Management"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Models",
+      "Kotter Eight Errors"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Anchoring Change"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Resistance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Change Management"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Kotter Eight Errors",
+      "relation": "warns about",
+      "tail": "Anchoring Change"
+    },
+    {
+      "head": "Anchoring Change",
+      "relation": "embeds in",
+      "tail": "Organizational Culture"
+    },
+    {
+      "head": "Organizational Culture",
+      "relation": "sustains",
+      "tail": "Data Governance"
+    },
+    {
+      "head": "Metadata Management",
+      "relation": "requires",
+      "tail": "Anchoring Change"
+    }
+  ]
+}

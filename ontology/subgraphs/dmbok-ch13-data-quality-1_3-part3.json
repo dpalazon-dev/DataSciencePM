@@ -1,0 +1,178 @@
+{
+  "doc_id": "dmbok-ch13-data-quality-1_3-part3",
+  "source": "DAMA-DMBOK 2nd ed., ch. 13 Data Quality, §1.3 (3/3)",
+  "leaf_concepts": [
+    "Validity",
+    "Integrity",
+    "Reasonability",
+    "Redman Dimensions",
+    "Data Quality Dimensions",
+    "Data Cleansing",
+    "Data Enhancement",
+    "Data Parsing",
+    "Data Standardization",
+    "Data Matching",
+    "Data Quality",
+    "Data Lineage",
+    "Metadata Management",
+    "Master Data Management (MDM)",
+    "Data Quality Business Rules",
+    "Preventive Actions",
+    "Corrective Actions",
+    "Data Profiling",
+    "Uniqueness"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Validity"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Integrity"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Reasonability"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Redman Dimensions"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Dimensions"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Cleansing"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Enhancement"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Parsing"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Standardization"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Matching"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Lineage"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Master Data Management (MDM)"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Business Rules"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Quality Techniques",
+      "Preventive Actions"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Quality Techniques",
+      "Corrective Actions"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Profiling"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality Dimensions",
+      "Uniqueness"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Cleansing",
+      "relation": "is a",
+      "tail": "Corrective Actions"
+    },
+    {
+      "head": "Data Enhancement",
+      "relation": "improves",
+      "tail": "Data Quality"
+    },
+    {
+      "head": "Data Parsing",
+      "relation": "precedes",
+      "tail": "Data Standardization"
+    },
+    {
+      "head": "Data Standardization",
+      "relation": "enables",
+      "tail": "Data Matching"
+    },
+    {
+      "head": "Data Matching",
+      "relation": "enforces",
+      "tail": "Uniqueness"
+    },
+    {
+      "head": "Data Enhancement",
+      "relation": "records",
+      "tail": "Data Lineage"
+    },
+    {
+      "head": "Data Matching",
+      "relation": "supports",
+      "tail": "Master Data Management (MDM)"
+    }
+  ]
+}

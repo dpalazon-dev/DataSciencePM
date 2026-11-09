@@ -1,0 +1,263 @@
+{
+  "doc_id": "dmbok-ch03-data-governance-1",
+  "source": "DAMA-DMBOK 2nd ed., ch. 3 Data Governance, §1",
+  "leaf_concepts": [
+    "Data Stewardship",
+    "Data Policy",
+    "Data Standards",
+    "Data Strategy",
+    "Data Quality",
+    "Data Security",
+    "Regulatory Compliance",
+    "Issue Management",
+    "Data Asset Valuation",
+    "Organizational Change Management",
+    "Chief Data Officer",
+    "Data Steward",
+    "Data Owner",
+    "Executive Data Steward",
+    "Coordinating Data Steward",
+    "Business Data Steward",
+    "Data Governance Council",
+    "Data Governance Steering Committee",
+    "Data Governance Office",
+    "Business Glossary",
+    "Data Governance Scorecard",
+    "Operating Framework",
+    "Implementation Roadmap",
+    "Communications Plan",
+    "Data Management Maturity Assessment",
+    "Data as an Asset",
+    "Project Management Office (PMO)",
+    "Data Governance Metrics"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Stewardship"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Policy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Standards"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Data Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Privacy",
+      "Data Security"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Regulatory Compliance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Issue Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Asset Valuation"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Change Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Chief Data Officer"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Owner"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Executive Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Coordinating Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Business Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Bodies",
+      "Data Governance Council"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Bodies",
+      "Data Governance Steering Committee"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Bodies",
+      "Data Governance Office"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Business Glossary"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Data Governance Scorecard"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Operating Framework"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Implementation Roadmap"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Communications Plan"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Data Management Maturity Assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data as an Asset"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Project Management Office (PMO)"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance Metrics"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Stewardship",
+      "relation": "part of",
+      "tail": "Data Policy"
+    },
+    {
+      "head": "Data Policy",
+      "relation": "governs",
+      "tail": "Data Quality"
+    },
+    {
+      "head": "Data Policy",
+      "relation": "governs",
+      "tail": "Data Security"
+    },
+    {
+      "head": "Data Governance Council",
+      "relation": "approves",
+      "tail": "Data Policy"
+    },
+    {
+      "head": "Data Governance Council",
+      "relation": "approves",
+      "tail": "Data Standards"
+    },
+    {
+      "head": "Data Steward",
+      "relation": "performs",
+      "tail": "Data Stewardship"
+    },
+    {
+      "head": "Chief Data Officer",
+      "relation": "sponsors",
+      "tail": "Data Governance Council"
+    },
+    {
+      "head": "Data Governance Steering Committee",
+      "relation": "oversees",
+      "tail": "Data Governance Council"
+    },
+    {
+      "head": "Data Governance Office",
+      "relation": "manages",
+      "tail": "Issue Management"
+    },
+    {
+      "head": "Data Governance Metrics",
+      "relation": "measured by",
+      "tail": "Data Governance Scorecard"
+    },
+    {
+      "head": "Organizational Change Management",
+      "relation": "enables",
+      "tail": "Data Stewardship"
+    },
+    {
+      "head": "Data Asset Valuation",
+      "relation": "quantifies",
+      "tail": "Data as an Asset"
+    }
+  ]
+}

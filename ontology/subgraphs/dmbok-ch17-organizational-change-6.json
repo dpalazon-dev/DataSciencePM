@@ -1,0 +1,72 @@
+{
+  "doc_id": "dmbok-ch17-organizational-change-6",
+  "source": "DAMA-DMBOK 2nd ed., ch. 17 Data Management and Organizational Change Management, §6",
+  "leaf_concepts": [
+    "Formula for Change",
+    "Dissatisfaction with Status Quo",
+    "Change Vision",
+    "Change Resistance",
+    "Stakeholder Analysis",
+    "Organizational Change Management"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Models",
+      "Formula for Change"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Dissatisfaction with Status Quo"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Change Vision"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Resistance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Stakeholder Analysis"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Change Management"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Formula for Change",
+      "relation": "combines",
+      "tail": "Dissatisfaction with Status Quo"
+    },
+    {
+      "head": "Formula for Change",
+      "relation": "combines",
+      "tail": "Change Vision"
+    },
+    {
+      "head": "Formula for Change",
+      "relation": "overcomes",
+      "tail": "Change Resistance"
+    },
+    {
+      "head": "Stakeholder Analysis",
+      "relation": "informs",
+      "tail": "Formula for Change"
+    }
+  ]
+}

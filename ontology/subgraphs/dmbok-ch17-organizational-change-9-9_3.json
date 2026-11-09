@@ -1,0 +1,130 @@
+{
+  "doc_id": "dmbok-ch17-organizational-change-9-9_3",
+  "source": "DAMA-DMBOK 2nd ed., ch. 17 Data Management and Organizational Change Management, §9-9.3",
+  "leaf_concepts": [
+    "Change Communication",
+    "Communications Plan",
+    "Stakeholder Analysis",
+    "Stakeholder Engagement",
+    "Data Management",
+    "Data as an Asset",
+    "Data Valuation",
+    "Data Strategy",
+    "Executive Sponsor",
+    "Risk Management",
+    "Business Case",
+    "Organizational Change Management",
+    "Change Vision"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Change Communication"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Communications Plan"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Stakeholder Analysis"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Stakeholder Engagement"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data as an Asset"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Concepts",
+      "Data Valuation"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Executive Sponsor"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Business Case"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Change Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Change Vision"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Communications Plan",
+      "relation": "uses",
+      "tail": "Stakeholder Analysis"
+    },
+    {
+      "head": "Change Communication",
+      "relation": "conveys",
+      "tail": "Data Valuation"
+    },
+    {
+      "head": "Change Communication",
+      "relation": "conveys",
+      "tail": "Data as an Asset"
+    },
+    {
+      "head": "Communications Plan",
+      "relation": "targets",
+      "tail": "Executive Sponsor"
+    },
+    {
+      "head": "Business Case",
+      "relation": "supports",
+      "tail": "Change Communication"
+    },
+    {
+      "head": "Change Communication",
+      "relation": "aligns with",
+      "tail": "Data Strategy"
+    }
+  ]
+}

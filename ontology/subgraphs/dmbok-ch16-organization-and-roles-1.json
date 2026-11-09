@@ -1,0 +1,59 @@
+{
+  "doc_id": "dmbok-ch16-organization-and-roles-1",
+  "source": "DAMA-DMBOK 2nd ed., ch. 16 Data Management Organization and Role Expectations, §1",
+  "leaf_concepts": [
+    "Data Management Organization",
+    "Data Governance",
+    "Operating Model",
+    "Organizational Culture",
+    "Data Stewardship"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Team Structures",
+      "Data Management Organization"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Operating Models",
+      "Operating Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Stewardship"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Governance",
+      "relation": "guides",
+      "tail": "Data Management Organization"
+    },
+    {
+      "head": "Operating Model",
+      "relation": "structures",
+      "tail": "Data Management Organization"
+    },
+    {
+      "head": "Organizational Culture",
+      "relation": "shapes",
+      "tail": "Operating Model"
+    }
+  ]
+}

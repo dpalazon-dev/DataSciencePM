@@ -1,0 +1,85 @@
+{
+  "doc_id": "dmbok-ch17-organizational-change-5_3",
+  "source": "DAMA-DMBOK 2nd ed., ch. 17 Data Management and Organizational Change Management, §5.3",
+  "leaf_concepts": [
+    "Change Vision",
+    "Data Strategy",
+    "Kotter Eight Stage Process",
+    "Guiding Coalition",
+    "Change Communication",
+    "Data Management",
+    "Business Case",
+    "Key Performance Indicator (KPI)"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Change Vision"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Models",
+      "Kotter Eight Stage Process"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Guiding Coalition"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Change Communication"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Business Case"
+    ],
+    [
+      "Data Science Project Management",
+      "Product Management",
+      "Success Metrics",
+      "Key Performance Indicator (KPI)"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Change Vision",
+      "relation": "aligns with",
+      "tail": "Data Strategy"
+    },
+    {
+      "head": "Guiding Coalition",
+      "relation": "develops",
+      "tail": "Change Vision"
+    },
+    {
+      "head": "Change Vision",
+      "relation": "precedes",
+      "tail": "Change Communication"
+    },
+    {
+      "head": "Change Vision",
+      "relation": "distinct from",
+      "tail": "Business Case"
+    }
+  ]
+}

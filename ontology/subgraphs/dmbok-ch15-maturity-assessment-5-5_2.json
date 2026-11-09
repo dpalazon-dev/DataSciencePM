@@ -1,0 +1,119 @@
+{
+  "doc_id": "dmbok-ch15-maturity-assessment-5-5_2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 15 Data Management Maturity Assessment, §5-5.2",
+  "leaf_concepts": [
+    "Data Management Maturity Assessment",
+    "Risk Management",
+    "Readiness Assessment",
+    "Change Resistance",
+    "Executive Sponsor",
+    "Communications Plan",
+    "Pilot",
+    "Organizational Change Management",
+    "Organizational Culture",
+    "Data Governance",
+    "Implementation Roadmap",
+    "Stakeholder Engagement"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Data Management Maturity Assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Readiness Assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Resistance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Executive Sponsor"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Communications Plan"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Pilot"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Change Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Implementation Roadmap"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Stakeholder Engagement"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Readiness Assessment",
+      "relation": "precedes",
+      "tail": "Data Management Maturity Assessment"
+    },
+    {
+      "head": "Risk Management",
+      "relation": "mitigates",
+      "tail": "Change Resistance"
+    },
+    {
+      "head": "Executive Sponsor",
+      "relation": "champions",
+      "tail": "Data Management Maturity Assessment"
+    },
+    {
+      "head": "Pilot",
+      "relation": "de-risks",
+      "tail": "Data Management Maturity Assessment"
+    },
+    {
+      "head": "Organizational Change Management",
+      "relation": "follows",
+      "tail": "Data Management Maturity Assessment"
+    }
+  ]
+}

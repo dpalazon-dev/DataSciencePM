@@ -1,0 +1,74 @@
+{
+  "doc_id": "dmbok-ch13-data-quality-5_2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 13 Data Quality, §5.2",
+  "leaf_concepts": [
+    "Organizational Change Management",
+    "Organizational Culture",
+    "Change Resistance",
+    "Data Quality Management",
+    "Data Steward",
+    "Data Governance",
+    "Data Quality Improvement"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Change Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Resistance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality Improvement"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Organizational Change Management",
+      "relation": "enables",
+      "tail": "Data Quality Management"
+    },
+    {
+      "head": "Organizational Culture",
+      "relation": "sustains",
+      "tail": "Data Quality Improvement"
+    },
+    {
+      "head": "Data Governance",
+      "relation": "reinforces",
+      "tail": "Organizational Change Management"
+    }
+  ]
+}

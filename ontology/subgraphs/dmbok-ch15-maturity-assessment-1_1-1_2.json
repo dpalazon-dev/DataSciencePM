@@ -1,0 +1,178 @@
+{
+  "doc_id": "dmbok-ch15-maturity-assessment-1_1-1_2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 15 Data Management Maturity Assessment, §1.1-1.2",
+  "leaf_concepts": [
+    "Data Management Maturity Assessment",
+    "Regulatory Compliance",
+    "Data Governance",
+    "Organizational Change Management",
+    "Data Quality",
+    "Master Data Management (MDM)",
+    "Readiness Assessment",
+    "Risk Management",
+    "Implementation Roadmap",
+    "Executive Briefing",
+    "Chief Data Officer",
+    "Data Steward",
+    "Subject Matter Expert",
+    "Data Governance Office",
+    "Communications Plan",
+    "Data Profiling",
+    "Organizational Culture",
+    "Benchmarking",
+    "Data Governance Metrics"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Data Management Maturity Assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Regulatory Compliance"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Change Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Master Data Management (MDM)"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Readiness Assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Implementation Roadmap"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Executive Briefing"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Chief Data Officer"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Subject Matter Expert"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Governance Office"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Communications Plan"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Profiling"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Planning",
+      "Benchmarking"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance Metrics"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Regulatory Compliance",
+      "relation": "drives",
+      "tail": "Data Management Maturity Assessment"
+    },
+    {
+      "head": "Data Governance",
+      "relation": "requires",
+      "tail": "Data Management Maturity Assessment"
+    },
+    {
+      "head": "Data Quality",
+      "relation": "drives",
+      "tail": "Data Management Maturity Assessment"
+    },
+    {
+      "head": "Data Management Maturity Assessment",
+      "relation": "produces",
+      "tail": "Readiness Assessment"
+    },
+    {
+      "head": "Data Management Maturity Assessment",
+      "relation": "produces",
+      "tail": "Executive Briefing"
+    },
+    {
+      "head": "Data Management Maturity Assessment",
+      "relation": "improves",
+      "tail": "Organizational Culture"
+    },
+    {
+      "head": "Benchmarking",
+      "relation": "supports",
+      "tail": "Data Management Maturity Assessment"
+    }
+  ]
+}

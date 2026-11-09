@@ -1,0 +1,144 @@
+{
+  "doc_id": "dmbok-ch16-organization-and-roles-3-3_3",
+  "source": "DAMA-DMBOK 2nd ed., ch. 16 Data Management Organization and Role Expectations, §3-3.3",
+  "leaf_concepts": [
+    "Operating Model",
+    "Decentralized Operating Model",
+    "Network Operating Model",
+    "Centralized Operating Model",
+    "RACI Matrix",
+    "Data Management Organization",
+    "Data Steward",
+    "Data Architect",
+    "Business Analyst",
+    "Executive Sponsor",
+    "Data Stewardship",
+    "Metadata Management",
+    "Data Quality",
+    "Master Data Management (MDM)",
+    "Chief Information Officer"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Operating Models",
+      "Operating Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Operating Models",
+      "Decentralized Operating Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Operating Models",
+      "Network Operating Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Operating Models",
+      "Centralized Operating Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Team Structures",
+      "RACI Matrix"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Team Structures",
+      "Data Management Organization"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Management Roles",
+      "Data Architect"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Management Roles",
+      "Business Analyst"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Executive Sponsor"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Stewardship"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Metadata Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Master Data Management (MDM)"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Chief Information Officer"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Decentralized Operating Model",
+      "relation": "is a",
+      "tail": "Operating Model"
+    },
+    {
+      "head": "Network Operating Model",
+      "relation": "is a",
+      "tail": "Operating Model"
+    },
+    {
+      "head": "Centralized Operating Model",
+      "relation": "is a",
+      "tail": "Operating Model"
+    },
+    {
+      "head": "Network Operating Model",
+      "relation": "uses",
+      "tail": "RACI Matrix"
+    },
+    {
+      "head": "Network Operating Model",
+      "relation": "formalizes",
+      "tail": "Decentralized Operating Model"
+    },
+    {
+      "head": "Centralized Operating Model",
+      "relation": "requires",
+      "tail": "Executive Sponsor"
+    }
+  ]
+}

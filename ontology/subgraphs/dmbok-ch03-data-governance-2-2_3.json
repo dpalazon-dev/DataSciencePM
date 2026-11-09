@@ -1,0 +1,103 @@
+{
+  "doc_id": "dmbok-ch03-data-governance-2-2_3",
+  "source": "DAMA-DMBOK 2nd ed., ch. 3 Data Governance, §2-2.3",
+  "leaf_concepts": [
+    "Data Governance Strategy",
+    "Readiness Assessment",
+    "Business Alignment",
+    "Data Management Maturity Assessment",
+    "Organizational Change Management",
+    "Data Quality",
+    "Data Strategy",
+    "Organizational Culture",
+    "Change Resistance"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Readiness Assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Business Alignment"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Data Management Maturity Assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Change Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Artifacts",
+      "Data Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Change Resistance"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Governance Strategy",
+      "relation": "aligns with",
+      "tail": "Data Strategy"
+    },
+    {
+      "head": "Readiness Assessment",
+      "relation": "uses",
+      "tail": "Data Management Maturity Assessment"
+    },
+    {
+      "head": "Readiness Assessment",
+      "relation": "assesses",
+      "tail": "Change Resistance"
+    },
+    {
+      "head": "Readiness Assessment",
+      "relation": "assesses",
+      "tail": "Organizational Culture"
+    },
+    {
+      "head": "Business Alignment",
+      "relation": "part of",
+      "tail": "Data Governance Strategy"
+    },
+    {
+      "head": "Business Alignment",
+      "relation": "assesses",
+      "tail": "Data Quality"
+    }
+  ]
+}

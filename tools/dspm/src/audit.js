@@ -71,7 +71,7 @@ const RULES = [
     return missing.length
       ? bad("guides", "error", `${missing.length} of ${GUIDE_IDS.length} guides are missing from .claude/dspm/`,
         null, "Run `dspm sync`.")
-      : ok("guides", "error", "All six guides are installed");
+      : ok("guides", "error", "All seven guides are installed");
   },
 
   async function routerBlock(root) {

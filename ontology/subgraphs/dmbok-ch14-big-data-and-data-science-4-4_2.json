@@ -1,0 +1,117 @@
+{
+  "doc_id": "dmbok-ch14-big-data-and-data-science-4-4_2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 14 Big Data and Data Science, §4-4.2",
+  "leaf_concepts": [
+    "Analytic Modeling",
+    "Descriptive Analytics",
+    "Predictive Analytics",
+    "Model Training",
+    "Model Validation",
+    "Model Testing",
+    "Overfitting",
+    "Cross-Validation",
+    "Big Data",
+    "Data Warehouse",
+    "Data Lineage",
+    "Machine Learning"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Model Evaluation",
+      "Analytic Modeling"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Descriptive Analytics"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Predictive Analytics"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Model Evaluation",
+      "Model Training"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Model Evaluation",
+      "Model Validation"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Model Evaluation",
+      "Model Testing"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Model Evaluation",
+      "Overfitting"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Model Evaluation",
+      "Cross-Validation"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Big Data"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Data Warehouse"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Practices",
+      "Data Lineage"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Machine Learning"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Analytic Modeling",
+      "relation": "includes",
+      "tail": "Descriptive Analytics"
+    },
+    {
+      "head": "Analytic Modeling",
+      "relation": "includes",
+      "tail": "Predictive Analytics"
+    },
+    {
+      "head": "Cross-Validation",
+      "relation": "prevents",
+      "tail": "Overfitting"
+    },
+    {
+      "head": "Model Training",
+      "relation": "precedes",
+      "tail": "Model Testing"
+    },
+    {
+      "head": "Model Validation",
+      "relation": "selects",
+      "tail": "Analytic Modeling"
+    }
+  ]
+}

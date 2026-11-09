@@ -1,0 +1,138 @@
+{
+  "doc_id": "dmbok-ch15-maturity-assessment-6-6_2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 15 Data Management Maturity Assessment, §6-6.2",
+  "leaf_concepts": [
+    "Data Governance",
+    "Data Management Maturity Assessment",
+    "Chief Data Officer",
+    "Executive Sponsor",
+    "Data Governance Steering Committee",
+    "Data Governance Metrics",
+    "Maturity Level",
+    "Risk Management",
+    "Continuous Improvement",
+    "Re-assessment",
+    "Key Performance Indicator (KPI)",
+    "Organizational Change Management",
+    "Operating Model",
+    "Maturity Framework"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Data Management Maturity Assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Chief Data Officer"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Executive Sponsor"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Governance Steering Committee"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance Metrics"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Maturity Level"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Risk Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Project Governance",
+      "Continuous Improvement"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Re-assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Product Management",
+      "Success Metrics",
+      "Key Performance Indicator (KPI)"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Change Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Operating Models",
+      "Operating Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Maturity Framework"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Governance",
+      "relation": "oversees",
+      "tail": "Data Management Maturity Assessment"
+    },
+    {
+      "head": "Chief Data Officer",
+      "relation": "sponsors",
+      "tail": "Data Management Maturity Assessment"
+    },
+    {
+      "head": "Data Governance Metrics",
+      "relation": "includes",
+      "tail": "Maturity Level"
+    },
+    {
+      "head": "Data Governance Metrics",
+      "relation": "measures",
+      "tail": "Risk Management"
+    },
+    {
+      "head": "Re-assessment",
+      "relation": "measures",
+      "tail": "Continuous Improvement"
+    },
+    {
+      "head": "Maturity Level",
+      "relation": "reflects",
+      "tail": "Operating Model"
+    }
+  ]
+}

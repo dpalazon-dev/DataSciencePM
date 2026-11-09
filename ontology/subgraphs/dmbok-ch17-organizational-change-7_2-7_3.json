@@ -1,0 +1,99 @@
+{
+  "doc_id": "dmbok-ch17-organizational-change-7_2-7_3",
+  "source": "DAMA-DMBOK 2nd ed., ch. 17 Data Management and Organizational Change Management, §7.2-7.3",
+  "leaf_concepts": [
+    "Diffusion of Innovations",
+    "Stages of Adoption",
+    "Change Communication",
+    "Communications Plan",
+    "Data Steward",
+    "Data Stewardship",
+    "Tipping Point",
+    "Early Adopters",
+    "Early Majority",
+    "Organizational Culture"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Models",
+      "Diffusion of Innovations"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Adoption",
+      "Stages of Adoption"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Change Practices",
+      "Change Communication"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Communications Plan"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Stewardship"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Adoption",
+      "Tipping Point"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Adoption",
+      "Early Adopters"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Adoption",
+      "Early Majority"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Diffusion of Innovations",
+      "relation": "uses",
+      "tail": "Change Communication"
+    },
+    {
+      "head": "Stages of Adoption",
+      "relation": "part of",
+      "tail": "Diffusion of Innovations"
+    },
+    {
+      "head": "Data Stewardship",
+      "relation": "is an innovation in",
+      "tail": "Diffusion of Innovations"
+    },
+    {
+      "head": "Tipping Point",
+      "relation": "between",
+      "tail": "Early Adopters"
+    }
+  ]
+}

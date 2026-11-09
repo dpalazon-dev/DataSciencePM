@@ -9,7 +9,7 @@
  *    unable to disagree with the guide: edit the guide, the scaffold changes.
  *
  * 2. **The router table is parsed out of `knowledge/README.md`.** SCHEMA.md already defines
- *    that file as the index "so an agent can pick without loading all six", which is
+ *    that file as the index "so an agent can pick without loading all seven", which is
  *    exactly what the router block in a project's CLAUDE.md is for. Same job, so same
  *    source rather than a second copy that can fall out of step.
  */
@@ -21,6 +21,7 @@ import path from "node:path";
 export const GUIDE_IDS = [
   "methodology", "phases", "project-structure",
   "roles-and-collaboration", "practices", "ai-assisted-delivery",
+  "data-governance",
 ];
 
 const RAW_BASE = "https://raw.githubusercontent.com/dpalazon-dev/DataSciencePM/main/knowledge";
@@ -51,7 +52,7 @@ export async function resolveSource({ guidesPath, projectRoot } = {}) {
   for (const dir of candidates) {
     if (await exists(path.join(dir, "README.md"))) return { kind: "local", dir };
   }
-  if (guidesPath) throw new Error(`No guides at ${guidesPath} (expected README.md and the six .md files)`);
+  if (guidesPath) throw new Error(`No guides at ${guidesPath} (expected README.md and the seven .md files)`);
   return { kind: "remote", dir: RAW_BASE };
 }
 
@@ -69,7 +70,7 @@ async function readGuideFile(source, name) {
   return lf(await res.text());
 }
 
-/** The six guides plus the README, verbatim. Verbatim matters: SCHEMA.md forbids rewriting. */
+/** The seven guides plus the README, verbatim. Verbatim matters: SCHEMA.md forbids rewriting. */
 export async function loadGuides(source) {
   const names = [...GUIDE_IDS.map((id) => `${id}.md`), "README.md"];
   const entries = await Promise.all(

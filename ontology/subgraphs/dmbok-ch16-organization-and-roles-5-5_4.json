@@ -1,0 +1,124 @@
+{
+  "doc_id": "dmbok-ch16-organization-and-roles-5-5_4",
+  "source": "DAMA-DMBOK 2nd ed., ch. 16 Data Management Organization and Role Expectations, §5-5.4",
+  "leaf_concepts": [
+    "Data Management Organization",
+    "Operating Model",
+    "Data Steward",
+    "Data Governance Steering Committee",
+    "Working Group",
+    "Stakeholder Analysis",
+    "Executive Sponsor",
+    "Subject Matter Expert",
+    "Stakeholder Engagement",
+    "Data Strategy",
+    "Organizational Change Management",
+    "Data Quality"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Team Structures",
+      "Data Management Organization"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Operating Models",
+      "Operating Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Governance Steering Committee"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Team Structures",
+      "Working Group"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Stakeholder Analysis"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Executive Sponsor"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Subject Matter Expert"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Critical Success Factors",
+      "Stakeholder Engagement"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Change Management"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Management Organization",
+      "relation": "staffed by",
+      "tail": "Data Steward"
+    },
+    {
+      "head": "Data Governance Steering Committee",
+      "relation": "governs",
+      "tail": "Data Management Organization"
+    },
+    {
+      "head": "Working Group",
+      "relation": "reports to",
+      "tail": "Data Governance Steering Committee"
+    },
+    {
+      "head": "Stakeholder Analysis",
+      "relation": "identifies",
+      "tail": "Executive Sponsor"
+    },
+    {
+      "head": "Stakeholder Analysis",
+      "relation": "precedes",
+      "tail": "Stakeholder Engagement"
+    },
+    {
+      "head": "Data Strategy",
+      "relation": "executed by",
+      "tail": "Data Management Organization"
+    }
+  ]
+}

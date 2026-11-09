@@ -1,0 +1,55 @@
+{
+  "doc_id": "dmbok-ch15-maturity-assessment-2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 15 Data Management Maturity Assessment, §2",
+  "leaf_concepts": [
+    "Data Management Maturity Assessment",
+    "Maturity Framework",
+    "Subject Matter Expert",
+    "Data Steward",
+    "Organizational Culture"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Data Management Maturity Assessment"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Maturity",
+      "Maturity Framework"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Subject Matter Expert"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Steward"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Organizational Change",
+      "Organizational Culture"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Data Management Maturity Assessment",
+      "relation": "gathers from",
+      "tail": "Subject Matter Expert"
+    },
+    {
+      "head": "Maturity Framework",
+      "relation": "structures",
+      "tail": "Data Management Maturity Assessment"
+    }
+  ]
+}

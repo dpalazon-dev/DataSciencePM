@@ -1,0 +1,148 @@
+{
+  "doc_id": "dmbok-ch16-organization-and-roles-6-6_2",
+  "source": "DAMA-DMBOK 2nd ed., ch. 16 Data Management Organization and Role Expectations, §6-6.2",
+  "leaf_concepts": [
+    "Data Management Organization",
+    "Chief Data Officer",
+    "Data Governance",
+    "Data Governance Office",
+    "Data Governance Council",
+    "Data Quality",
+    "Enterprise Architecture",
+    "Data Strategy",
+    "Data Policy",
+    "Data Standards",
+    "Centralized Operating Model",
+    "Decentralized Operating Model",
+    "Network Operating Model",
+    "Big Data",
+    "Business Intelligence"
+  ],
+  "paths": [
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Team Structures",
+      "Data Management Organization"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Chief Data Officer"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Governance"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Governance Office"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Data Governance Roles",
+      "Data Governance Council"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Quality",
+      "Data Quality"
+    ],
+    [
+      "Data Science Project Management",
+      "Project Practices",
+      "Data Architecture",
+      "Enterprise Architecture"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Strategy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Governance Activities",
+      "Data Policy"
+    ],
+    [
+      "Data Science Project Management",
+      "Data Governance",
+      "Data Standards"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Operating Models",
+      "Centralized Operating Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Operating Models",
+      "Decentralized Operating Model"
+    ],
+    [
+      "Data Science Project Management",
+      "Teams and Roles",
+      "Operating Models",
+      "Network Operating Model"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Big Data"
+    ],
+    [
+      "Data Science Project Management",
+      "AI and ML Project Management",
+      "Analytics Types",
+      "Business Intelligence"
+    ]
+  ],
+  "relations": [
+    {
+      "head": "Chief Data Officer",
+      "relation": "leads",
+      "tail": "Data Management Organization"
+    },
+    {
+      "head": "Chief Data Officer",
+      "relation": "owns",
+      "tail": "Data Strategy"
+    },
+    {
+      "head": "Data Governance",
+      "relation": "sets",
+      "tail": "Data Policy"
+    },
+    {
+      "head": "Data Governance",
+      "relation": "sets",
+      "tail": "Data Standards"
+    },
+    {
+      "head": "Data Governance Office",
+      "relation": "partners with",
+      "tail": "Data Management Organization"
+    },
+    {
+      "head": "Data Management Organization",
+      "relation": "implements",
+      "tail": "Data Policy"
+    },
+    {
+      "head": "Chief Data Officer",
+      "relation": "oversees",
+      "tail": "Business Intelligence"
+    }
+  ]
+}

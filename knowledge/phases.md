@@ -5,8 +5,8 @@ summary: >
   Know what each phase of a data science project produces, what signals that it is
   finished, and where the loop back to an earlier phase belongs.
 applies_to: [any data science project, machine learning projects, generative AI projects]
-concepts: 38
-sources: 39
+concepts: 48
+sources: 51
 maturity: draft
 ---
 
@@ -19,11 +19,10 @@ maturity: draft
   of phases "is not rigid". Loop back deliberately and record which phase you re-entered
   and why; unrecorded loops are how projects drift.
 - **Push one narrow question through every phase — including a crude deployment — before
-  deepening any phase.** The first slice is allowed to be poor. Working horizontally, phase
-  by phase across the whole scope, defers all value and all feedback to the end.
-- **Data preparation is where projects overrun, and its errors propagate into every later
-  phase.** Stop when the data is good enough to test the current hypothesis, not when it is
-  clean.
+  deepening any phase.** The first slice is allowed to be poor. Working horizontally defers
+  all value and all feedback to the end.
+- **Data preparation is where projects overrun, and its errors propagate.** Stop when the
+  data is good enough to test the current hypothesis, not when it is clean.
 - **A model that reaches no user produces nothing.** Deployment is a phase with its own
   tasks and its own plan, not a hand-off at the end of modeling.
 - **Every phase ends in a decision — proceed, iterate, or stop — not just an artefact.**
@@ -31,33 +30,54 @@ maturity: draft
 
 ## Process model phases
 
+<a id="acquire-and-ingest-data"></a>
+<a id="choose-data-sources"></a>
+<a id="configure-and-build"></a>
 <a id="data-engineering"></a>
+<a id="define-big-data-strategy"></a>
+<a id="deploy"></a>
+<a id="deploy-and-monitor"></a>
+<a id="develop-data-science-hypotheses"></a>
 <a id="exploration-and-validation"></a>
 <a id="explore"></a>
+<a id="explore-data-using-models"></a>
+<a id="integrate-and-align-data"></a>
 <a id="interpret"></a>
-<a id="model-deployment"></a>
 <a id="model-engineering"></a>
+<a id="model-operationalization"></a>
 <a id="obtain"></a>
+<a id="operate-and-optimize"></a>
 <a id="scrub"></a>
 
 Most life cycles describe the same work with different names. The vocabulary matters less
 than having one: a shared phase list stops the team skipping a step and lets stakeholders
 see how far along the work is.
 
-| [CRISP-DM](methodology.md#crisp-dm) | [OSEMN](methodology.md#osemn) | [SEMMA](methodology.md#semma) | ML workflow (ml-ops.org) |
-| --- | --- | --- | --- |
-| Business Understanding | — | — | Phase Zero |
-| Data Understanding | Obtain, Explore | Sample, Explore | Data Engineering: ingestion, exploration and validation |
-| Data Preparation | Scrub | Modify | Data Engineering: wrangling, splitting |
-| Modeling | Model | Model | Model Engineering: training, testing, packaging |
-| Evaluation | iNterpret | Assess | Model Evaluation |
-| Deployment | — | — | Model Deployment: serving, monitoring |
+| [CRISP-DM](methodology.md#crisp-dm) | [OSEMN](methodology.md#osemn) | [SEMMA](methodology.md#semma) | ML workflow (ml-ops.org) | [CPMAI](methodology.md#cpmai) |
+| --- | --- | --- | --- | --- |
+| Business Understanding | — | — | Phase Zero | Business Understanding |
+| Data Understanding | Obtain, Explore | Sample, Explore | Data Engineering: ingestion, exploration and validation | Data Understanding |
+| Data Preparation | Scrub | Modify | Data Engineering: wrangling, splitting | Data Preparation |
+| Modeling | Model | Model | Model Engineering: training, testing, packaging | Model Development |
+| Evaluation | iNterpret | Assess | Model Evaluation | Model Evaluation |
+| Deployment | — | — | Model Deployment: serving, monitoring | Model Operationalization |
 
 Read the gaps. OSEMN and SEMMA have no business phase and no deployment phase — they
 describe the technical core of a
 [machine learning life cycle](methodology.md#machine-learning-life-cycle) and assume a
 one-off output. Use them as a task checklist, not a project plan. CRISP-DM covers the ends
-but stops at deployment; the ml-ops.org workflow carries on into operations.
+but stops at deployment; the ml-ops.org workflow and CPMAI's **model operationalization**
+carry on into operations, which is the difference that matters most in practice.
+
+Two life cycles cut the same work differently. [ASUM-DM](methodology.md#asum-dm) uses
+Analyze, Design, **Configure and Build**, Deploy and **Operate and Optimize**, folding
+infrastructure and operations into the sequence rather than leaving them implicit. The
+DMBOK's **data science process** is written from the data side and is the better checklist
+when the data is the hard part: **define big data strategy**, **choose data sources**,
+**acquire and ingest data**, **develop data science hypotheses**,
+**integrate and align data**, **explore data using models**, **deploy and monitor**. It puts
+source selection before hypotheses — the reverse of CRISP-DM, and the right order when you
+do not yet know what data exists.
 
 ### Where the loops actually are
 
@@ -159,9 +179,8 @@ still has to be cleaned, chunked, and embedded before retrieval augmentation wor
 
 ## Modeling
 
+<a id="design"></a>
 <a id="model-packaging"></a>
-<a id="model-testing"></a>
-<a id="model-training"></a>
 
 Frequently the shortest phase, and the one people expect to be longest. Four tasks: select
 techniques, generate the test design, build, and assess.
@@ -249,6 +268,7 @@ research-heavy teams.
 
 ## Iteration-level events
 
+<a id="analyze"></a>
 <a id="daily-scrum"></a>
 <a id="scrum-events"></a>
 <a id="sprint"></a>
@@ -257,76 +277,51 @@ research-heavy teams.
 <a id="sprint-review"></a>
 <a id="capability-based-iteration"></a>
 <a id="create-observe-analyze-cycle"></a>
+<a id="data-driven-scrum-activities"></a>
 <a id="product-increment"></a>
 <a id="data-driven-scrum-events"></a>
 <a id="iteration"></a>
+<a id="iteration-practices"></a>
 
 Phases describe the project; something smaller has to describe the week. Pick a cadence and
-hold to it — teams whose only structure is the phase list run waterfall in practice,
-however agile they consider themselves.
+hold to it — teams whose only structure is the phase list run waterfall in practice. The
+**iteration practices** are the same three whichever framework you pick: fix what an
+iteration ends on, review it with someone outside the team, record what changed.
 
-**Scrum events.** The **Sprint** is a fixed-length mini-project, up to a month, and the
-container for the other four. **Sprint Planning** opens it: the product owner explains the
-top backlog items, the team forecasts what it can deliver and makes an actionable plan
-recorded in the [Sprint Backlog](project-structure.md#sprint-backlog). The **Daily Scrum**
-is a short daily planning meeting during the sprint. **Sprint Review** ends it, demoing the
-[Increment](project-structure.md#increment) to stakeholders and collecting feedback.
-**Sprint Retrospective** follows the review and closes the sprint: how the team can work
-better next time. Reviews and retrospectives are the two ceremonies data science teams most
-often drop, and dropping them removes the feedback that justified the cadence. If sprints
-chafe, the fixes are shorter sprints, smaller work items, backlog spikes for time-boxed
-research, doing the least-understood work first, and relaxing the definition of done for
-exploratory work only. See [Scrum](methodology.md#scrum) for when to use it at all.
+**Scrum events.** The **Sprint** is a fixed-length mini-project, up to a month, containing
+the other four. **Sprint Planning** opens it: the product owner explains the top backlog
+items, the team forecasts what it can deliver and records the plan in the
+[Sprint Backlog](project-structure.md#sprint-backlog). The **Daily Scrum** is a short daily
+planning meeting. **Sprint Review** ends the sprint, demoing the
+[Increment](project-structure.md#increment) to stakeholders. **Sprint Retrospective** closes
+it: how the team can work better next time. Reviews and retrospectives are the two
+ceremonies data science teams most often drop, and dropping them removes the feedback that
+justified the cadence. If sprints chafe: shorter sprints, smaller items, backlog spikes for
+time-boxed research, least-understood work first, and a relaxed definition of done for
+exploratory work only. See [Scrum](methodology.md#scrum).
 
 **Data Driven Scrum events and activities.** A **capability-based iteration** replaces the
-sprint: it ends when the question is answered, not on a date. Iterations may be as short as
-a day, should not exceed a month, and may overlap — the next can start while the current
-one waits on observation. Time-boxed iterations present a false certainty to stakeholders,
-so teams pad their estimates. Meetings stay on a calendar cadence, decoupled from iteration
-boundaries. Every iteration
-runs the **create-observe-analyze cycle**: create an artefact carrying a hypothesis,
-observe measurable outcomes of its use, analyze those observations and plan the next
-iteration. Most life cycles have no explicit analyze step, which is why teams build a second
-model without ever learning how the first one performed. A **Product Increment** is a
-higher-level goal over a fixed period — say three months — delivered by multiple iterations;
-use it to set expectations and prioritize without reintroducing false precision. See
+sprint: it ends when the question is answered, not on a date. Iterations may be as short as a
+day, should not exceed a month, and may overlap. Time-boxed iterations present false
+certainty, so teams pad estimates. Meetings stay on a calendar cadence, decoupled from
+iteration boundaries. The **Data Driven Scrum activities** of every iteration run the
+**create-observe-analyze cycle**: create an artefact carrying a hypothesis, observe
+measurable outcomes of its use, analyze those observations and plan the next iteration. Most
+life cycles have no explicit analyze step, which is why teams build a second model without
+learning how the first performed. A **Product Increment** is a higher-level goal over a fixed
+period delivered by multiple iterations. See
 [Data Driven Scrum](methodology.md#data-driven-scrum).
 
-**How the two levels compose.** Run phases sequentially and create-observe-analyze becomes
-a cycle *inside* each phase. More usefully, run the whole life cycle inside one iteration:
+**How the two levels compose.** Run phases sequentially and create-observe-analyze becomes a
+cycle *inside* each phase. More usefully, run the whole life cycle inside one iteration:
 create spans business understanding through modeling, observe may need a deployment or a
-back-test, and analyze lands in evaluation. Going back to an earlier phase to do this is
-not a failure of the process — it is the process.
+back-test, analyze lands in evaluation. Going back to an earlier phase is not a failure of
+the process — it is the process.
 
 ## Sources
 
-- [What is CRISP-DM?](https://www.datascience-pm.com/crisp-dm-2/)
-- [CRISP-DM for Data Science Teams: 5 Actions to Consider](https://www.datascience-pm.com/crisp-dm-for-data-science-teams-5-actions-to-consider/)
-- [What is a Data Science Life Cycle?](https://www.datascience-pm.com/data-science-life-cycle/)
-- [What is the Data Science Process?](https://www.datascience-pm.com/data-science-process/)
-- [What is a Data Science Workflow?](https://www.datascience-pm.com/data-science-workflow/)
-- [OSEMN Data Science Life Cycle](https://www.datascience-pm.com/osemn/)
-- [What is SEMMA?](https://www.datascience-pm.com/semma/)
-- [SEMMA (Wikipedia)](https://en.wikipedia.org/wiki/SEMMA)
-- [Cross-industry standard process for data mining (Wikipedia)](https://en.wikipedia.org/wiki/Cross-industry_standard_process_for_data_mining)
-- [How To Work Through A Problem Like A Data Scientist](https://machinelearningmastery.com/how-to-work-through-a-problem-like-a-data-scientist/)
-- [Survey of Machine Learning Lifecycle](https://www.ml4devs.com/en/articles/mlops-survey-of-machine-learning-life-cycle/)
-- [End-to-end Machine Learning Workflow](https://ml-ops.org/content/end-to-end-ml-workflow)
-- [Three Levels of ML Software](https://ml-ops.org/content/three-levels-of-ml-software)
-- [CRISP-ML(Q): The ML Lifecycle Process](https://ml-ops.org/content/crisp-ml)
-- [MLOps: Phase Zero](https://ml-ops.org/content/phase-zero)
-- [MLOps Principles](https://ml-ops.org/content/mlops-principles)
-- [Scrum for Data Science](https://www.datascience-pm.com/scrum/)
-- [Data Driven Scrum](https://www.datascience-pm.com/data-driven-scrum/)
-- [Data Driven Agile with Data Driven Scrum](https://www.datascience-pm.com/data-driven-agile/)
-- [Data Driven Scrum: 5 Key Questions](https://www.datascience-pm.com/5-key-questions-when-using-dds/)
-- [What is Agile Business Intelligence?](https://www.datascience-pm.com/agile-business-intelligence/)
-- [What is TDSP?](https://www.datascience-pm.com/tdsp/)
-- [Domino Data Science Life Cycle](https://www.datascience-pm.com/domino-data-science-life-cycle/)
-- [What is a Machine Learning Life Cycle?](https://www.datascience-pm.com/what-is-a-machine-learning-life-cycle/)
-- [What is the AI Life Cycle?](https://www.datascience-pm.com/ai-lifecycle/)
-- [The GenAI Life Cycle](https://www.datascience-pm.com/the-genai-life-cycle/)
-- [Research and Development](https://www.datascience-pm.com/research-and-development/)
-- [Data Science Project Roadmap Example](https://www.datascience-pm.com/example-roadmap/)
-- [Data Science Agility: A Benchmark](https://www.datascience-pm.com/data-science-agility-benchmark/)
-- [Data Science Management: 5 Key Concepts](https://www.datascience-pm.com/data-science-management/)
+- Life cycles and phases: [life cycle](https://www.datascience-pm.com/data-science-life-cycle/), [process](https://www.datascience-pm.com/data-science-process/), [workflow](https://www.datascience-pm.com/data-science-workflow/), [CRISP-DM](https://www.datascience-pm.com/crisp-dm-2/), [OSEMN](https://www.datascience-pm.com/osemn/), [SEMMA](https://www.datascience-pm.com/semma/), [KDD](https://www.datascience-pm.com/kdd-and-data-mining/), [TDSP](https://www.datascience-pm.com/tdsp/), [Domino](https://www.datascience-pm.com/domino-data-science-life-cycle/)
+- ML and AI phases: [ML life cycle](https://www.datascience-pm.com/what-is-a-machine-learning-life-cycle/), [ML process](https://www.datascience-pm.com/machine-learning-process/), [AI life cycle](https://www.datascience-pm.com/ai-lifecycle/), [GenAI life cycle](https://www.datascience-pm.com/the-genai-life-cycle/), [end-to-end ML workflow](https://ml-ops.org/content/end-to-end-ml-workflow), [CRISP-ML(Q)](https://ml-ops.org/content/crisp-ml), [phase zero](https://ml-ops.org/content/phase-zero)
+- ASUM-DM, CPMAI and the DMBOK data science process: [IBM ASUM](https://public.dhe.ibm.com/software/data/sw-library/services/ASUM.pdf), [CPMAI six phases](https://www.icertglobal.com/blog/cpmai-methodology-6-phases-explained); DAMA-DMBOK 2nd ed., ch. 14 Big Data and Data Science, §1.3, §2
+- Iteration: [Scrum](https://www.datascience-pm.com/scrum/), [Data Driven Scrum](https://www.datascience-pm.com/data-driven-scrum/), [data-driven agile](https://www.datascience-pm.com/data-driven-agile/), [5 questions on DDS](https://www.datascience-pm.com/5-key-questions-when-using-dds/), [Kanban](https://www.datascience-pm.com/kanban/), [R&D](https://www.datascience-pm.com/research-and-development/)
+- Deployment and operations: [deployment gap](https://ml-ops.org/content/motivation), [three levels of ML software](https://ml-ops.org/content/three-levels-of-ml-software), [MLOps principles](https://ml-ops.org/content/mlops-principles)
